@@ -119,15 +119,19 @@ html[data-palette="compas"][data-style] h2.section-title::after{width:96px; heig
   background:repeating-linear-gradient(90deg, var(--ink) 0 24px, var(--panel) 24px 48px)}
 }
 @media print{ html[data-palette="compas"] body{background-image:none} }
-/* Bleu de couverture de carte IGN (estimation : à ajuster ici) : menu de gauche et bandeau du haut */
-html[data-palette="compas"]{--ign-bleu:#1F64AE}
-html[data-palette="compas"][data-mode="dark"]{--ign-bleu:#174E88}
-html[data-palette="compas"][data-style] .topbar{background:var(--ign-bleu)}
-html[data-palette="compas"][data-style] .topbar :is(h1,.sub,.version-tag,.credit-tag){color:#fff; opacity:1}
-html[data-palette="compas"][data-style] .topbar :is(.sub,.version-tag,.credit-tag){color:#E3ECF6}
+/* Bleu des couvertures IGN TOP RANDO 25 (#009DE0, relevé sur les visuels de boutique.ign.fr) :
+   menu de gauche et bandeau du haut. Texte foncé, comme sur les couvertures (le blanc serait peu lisible). */
+html[data-palette="compas"]{--ign-bleu:#009DE0; --ign-encre:#0B1F33}
+html[data-palette="compas"][data-style][data-style] .topbar{background:var(--ign-bleu)}
+html[data-palette="compas"][data-style][data-style] .topbar :is(h1,.sub,.version-tag,.credit-tag){color:var(--ign-encre); opacity:1}
 @media (min-width:1000px){
-html[data-palette="compas"][data-style] .rail{background:var(--ign-bleu)}
-html[data-palette="compas"][data-style] .rail-item{color:#EEF3F9}
+html[data-palette="compas"][data-style][data-style] .rail{background:var(--ign-bleu)}
+html[data-palette="compas"][data-style][data-style] .rail-item{color:var(--ign-encre)}
+html[data-palette="compas"][data-style][data-style] .rail-item .ri-num{color:var(--ign-encre)}
+html[data-palette="compas"][data-style][data-style] .rail-item:hover{background:rgba(255,255,255,.18)}
+html[data-palette="compas"][data-style][data-style] .rail-item.active{background:rgba(255,255,255,.32); border-left-color:var(--ign-encre); color:var(--ign-encre)}
+html[data-palette="compas"][data-style][data-style] .rail-head{color:var(--ign-encre); font-weight:800}
+html[data-palette="compas"][data-style][data-style] .rail-sep{background:rgba(11,31,51,.25)}
 }
 </style>
 <style id="themes">''')
@@ -236,7 +240,7 @@ rep('<h2 class="section-title">Nouveautés de cette version (' + art_version + '
     '    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, '
     'qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d\'icône, '
     'de logo et d\'image d\'accueil ; le fond reprend l\'ambiance d\'une carte de randonnée (courbes de niveau, quadrillage, '
-    'barre d\'échelle, menu et bandeau du haut en bleu comme la couverture d\'une carte IGN). Le menu de gauche est rangé '
+    'barre d\'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé '
     'en trois phases : Cadrer, Comprendre, Activer. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
     'l\'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>')
 
