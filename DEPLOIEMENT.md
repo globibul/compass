@@ -1,4 +1,4 @@
-# Déploiement de la Boussole (Gandi, SFTP)
+# Déploiement de Boussole (Gandi, SFTP)
 
 L'application est dans le dossier `compass/`. Le fichier `.github/workflows/deploy.yml`
 l'envoie automatiquement sur l'hébergeur, **par SFTP**, à chaque push sur `main`
@@ -32,6 +32,25 @@ Ne mettez jamais ces valeurs dans un fichier du dépôt, ni dans une conversatio
 Attention : si `FTP_SERVER_DIR` pointe vers le dossier du yoga, les fichiers de la
 boussole (`index.html`, `style.css`…) s'y ajouteront.
 
+### Clé Anthropic : `ANTHROPIC_API_KEY` (secret)
+
+Les agents IA de Boussole appellent Claude. Sur le site, la clé Anthropic est gardée **sur le serveur** :
+
+1. Ajoutez un secret nommé `ANTHROPIC_API_KEY`, avec votre clé (elle commence par `sk-ant-`).
+2. À chaque déploiement, le workflow écrit le fichier `api/config.php` sur le serveur, à partir de ce secret.
+   Ce fichier n'est **jamais** enregistré dans Git, et un `.htaccess` en bloque l'accès depuis le web
+   (s'il est exécuté, il n'affiche rien de toute façon).
+3. Le navigateur appelle `api/claude.php`, qui ajoute la clé et transmet la demande à Anthropic.
+   La clé n'apparaît jamais dans la page.
+
+Sans ce secret, le déploiement envoie le site mais ne touche pas à `api/config.php` (un avertissement l'indique).
+
+### Recommandé : `BOUSSOLE_PASSWORD` (secret)
+
+Sans lui, **toute personne qui connaît l'adresse** peut utiliser l'IA, à vos frais. Avec lui, la page demande
+ce mot de passe au premier appel à l'IA et le garde dans le navigateur. Le serveur limite aussi chaque adresse IP
+à 60 appels par heure. Fixez en plus un plafond de dépenses dans la console Anthropic.
+
 ### Facultatif mais recommandé : `SFTP_KNOWN_HOSTS` (secret)
 
 Sans lui, le déploiement accepte la clé que présente le serveur sans la vérifier
@@ -50,14 +69,15 @@ ssh-keyscan -p 22 ADRESSE_DU_SERVEUR_SFTP
 
 ## 2. Préparer le serveur
 
-Rien à faire : l'application n'utilise ni PHP, ni base de données, ni fichier de
-configuration. Le site doit être servi en **https** : sans cela, les navigateurs
-refusent l'accès aux capteurs et la boussole ne fonctionne pas.
+Rien à faire, si PHP fonctionne (c'est le cas pour le site yoga) et si l'extension `curl` de PHP est
+activée (à vérifier chez Gandi si l'IA répond « Le service a renvoyé une erreur »). Pas de base de données.
+Utilisez le site en **https** : le mot de passe d'accès passe dans chaque appel.
 
 ## 3. Ce que le déploiement envoie
 
 - **Envoyé :** le contenu de `compass/`, seulement les fichiers nouveaux ou modifiés.
-- **Jamais envoyé :** `README.md`.
+- **Jamais envoyé depuis le dépôt :** `README.md`.
+- **Écrit à part :** `api/config.php` (clé Anthropic et mot de passe), à partir des secrets.
 - **Rien n'est supprimé sur le serveur.** Un fichier retiré du dépôt reste en ligne :
   supprimez-le à la main (FileZilla) si besoin.
 

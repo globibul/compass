@@ -1,0 +1,4 @@
+# config.php contient la clé Anthropic : jamais accessible depuis le web.
+<Files "config.php">
+  Require all denied
+</Files>

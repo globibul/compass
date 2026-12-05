@@ -1,53 +1,56 @@
 # Boussole
 
-- `compass/` : l'application (HTML, CSS, JavaScript, sans serveur ni base de données).
-- [DEPLOIEMENT.md](DEPLOIEMENT.md) : mise en ligne automatique sur l'hébergeur (Gandi) par SFTP, même mécanisme que le dépôt `yoga`.
+Diagnostic organisationnel d'après Watzlawick : cadrage de la demande, formulation, diagnostics,
+recadrage, acteurs, boucles systémiques, ateliers, avec des agents IA (Claude).
 
-Version : **V2.2026.12.05.16.09**
+- `compass/` : l'application, mise en ligne telle quelle.
+- [DEPLOIEMENT.md](DEPLOIEMENT.md) : mise en ligne automatique sur l'hébergeur (Gandi) par SFTP, même mécanisme que le dépôt `yoga`, et réglage de la clé Anthropic.
 
-## Fonctionnalités
-
-- Cap en degrés et point cardinal (16 directions, en français)
-- Rose des vents animée, lissage des mesures
-- Prise en charge d'iOS (autorisation « Mouvement et orientation ») et d'Android
-- Position GPS facultative (latitude, longitude, précision)
-- Installable sur l'écran d'accueil et utilisable hors ligne (PWA)
-
-## Limites
-
-- Il faut un appareil équipé d'un magnétomètre (téléphone ou tablette) ; la plupart des ordinateurs n'en ont pas.
-- La page doit être servie en **https**.
-- Le cap est approximatif et peut être faussé par des objets métalliques ou un capteur mal calibré.
+Version : **V32.2026.12.05.16.17**
 
 ## Contenu du dossier `compass/`
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Page de l'application, numéro de version en bas |
-| `style.css` | Mise en forme |
-| `app.js` | Lecture des capteurs, calcul du cap, affichage |
-| `sw.js` | Cache hors ligne (le nom du cache contient le numéro de version) |
-| `manifest.webmanifest`, `icon.svg` | Installation sur l'écran d'accueil |
+| `index.html` | L'application entière (page unique). Source : l'artefact « Boussole » sur claude.ai |
+| `api/claude.php` | Relais vers l'API Anthropic : ajoute la clé gardée sur le serveur |
+| `api/.htaccess` | Interdit l'accès web à `api/config.php` |
+| `api/config.php` | **Absent du dépôt.** Écrit sur le serveur au déploiement (clé, mot de passe) |
+| `sw.js` | Désinstalle le service worker de l'ancienne version (boussole magnétique) |
+
+## Comment l'IA est appelée
+
+- **Dans Claude (artefact)** : par le lien Claude, comme avant.
+- **Sur le site** : par `api/claude.php`, avec la clé du serveur. Si le secret `BOUSSOLE_PASSWORD` est défini, un mot de passe est demandé au premier appel.
+- **Clé personnelle** : dans Réglages IA, une personne peut coller sa propre clé ; les appels partent alors directement du navigateur vers Anthropic, avec sa clé.
+
+## Mettre à jour depuis l'artefact
+
+L'artefact sur claude.ai reste la version de travail. Pour publier une nouvelle version, il faut reporter
+dans `compass/index.html` le passage marqué « Site hébergé » (fonction `callAnthropicApi` et `SITE_PROXY`),
+qui n'existe pas dans l'artefact.
 
 ## Nouvelle version
 
-Format : `VX.Année.mois.jour.heure.minute`. Changez le numéro à trois endroits :
-
-1. `compass/index.html` (ligne « Version … » en bas de page)
-2. `compass/sw.js` (constante `CACHE`, pour que les téléphones récupèrent la nouvelle version)
-3. le haut de ce README, et ajoutez une ligne à l'historique.
+Format : `VX.Année.mois.jour.heure.minute`. Changez le numéro dans `compass/index.html`
+(`versionTag` et section « Nouveautés »), en haut de ce README, et ajoutez une ligne à l'historique.
 
 ## Aperçu sur votre ordinateur
 
 ```bash
-cd compass && python3 -m http.server 8000
+cd compass && php -S localhost:8000
 ```
 
-Puis ouvrir http://localhost:8000 (un ordinateur n'aura en général pas de capteur de boussole).
+Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (jamais à enregistrer dans Git) :
+
+```php
+<?php return ['anthropic_api_key' => 'VOTRE_CLÉ', 'password' => ''];
+```
 
 ## Historique
 
 | Version | Changements |
 |---|---|
-| V2.2026.12.05.16.09 | Déploiement SFTP vers Gandi (même mécanisme que `yoga`) à la place de GitHub Pages ; dossier `site/` renommé `compass/` ; numéro de version affiché |
-| V1.2026.12.05.15.51 | Première version : boussole, position GPS, hors ligne, déploiement GitHub Pages |
+| V32.2026.12.05.16.17 | Le site devient l'application Boussole (artefact V31) ; agents IA via `api/claude.php` et le secret `ANTHROPIC_API_KEY` ; mot de passe d'accès facultatif |
+| V2.2026.12.05.16.09 | Déploiement SFTP vers Gandi (même mécanisme que `yoga`) ; dossier `compass/` |
+| V1.2026.12.05.15.51 | Première version (boussole magnétique, remplacée depuis) |

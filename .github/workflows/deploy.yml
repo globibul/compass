@@ -64,9 +64,33 @@ jobs:
             echo "::warning::Pas de secret SFTP_KNOWN_HOSTS : la clé du serveur n'est pas vérifiée. Voir DEPLOIEMENT.md."
           fi
 
+      # Prépare api/config.php (clé Anthropic, mot de passe facultatif) HORS du dossier du dépôt.
+      # Ce fichier n'est jamais enregistré dans Git ; il est envoyé seul à l'étape suivante.
+      - name: Préparer la configuration de l'IA (clé Anthropic)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BOUSSOLE_PASSWORD: ${{ secrets.BOUSSOLE_PASSWORD }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::Pas de secret ANTHROPIC_API_KEY : la configuration de l'IA sur le serveur n'est pas modifiée."
+            exit 0
+          fi
+          # Échappe \ et ' pour une chaîne PHP entre apostrophes.
+          esc() { local v=${1//\\/\\\\}; printf '%s' "${v//\'/\\\'}"; }
+          umask 077
+          {
+            printf '<?php\nreturn [\n'
+            printf "  'anthropic_api_key' => '%s',\n" "$(esc "$ANTHROPIC_API_KEY")"
+            printf "  'password' => '%s',\n" "$(esc "$BOUSSOLE_PASSWORD")"
+            printf "  'max_calls_per_hour' => 60,\n];\n"
+          } > "$RUNNER_TEMP/config.php"
+          chmod 644 "$RUNNER_TEMP/config.php"   # lisible par PHP sur le serveur ; le .htaccess bloque son accès web
+          echo "CONFIG_FILE=$RUNNER_TEMP/config.php" >> "$GITHUB_ENV"
+          if [ -n "$BOUSSOLE_PASSWORD" ]; then echo "Mot de passe d'accès : activé."; else echo "::warning::Pas de secret BOUSSOLE_PASSWORD : l'IA du site est utilisable par toute personne qui a l'adresse."; fi
+
       # Envoie le contenu de compass/ dans FTP_SERVER_DIR.
       # Seuls les fichiers nouveaux ou modifiés partent. Rien n'est supprimé sur le serveur.
-      # README.md n'est jamais envoyé.
+      # README.md n'est jamais envoyé ; config.php (clé Anthropic) part seul, depuis RUNNER_TEMP.
       - name: Envoyer le dossier compass/ sur le serveur (SFTP)
         env:
           SFTP_HOST: ${{ secrets.FTP_SERVER }}
@@ -75,10 +99,14 @@ jobs:
           SFTP_DIR: ${{ secrets.FTP_SERVER_DIR }}
           SFTP_PORT: ${{ vars.FTP_PORT || '22' }}
         run: |
+          EXTRA=""
+          if [ -n "$CONFIG_FILE" ]; then EXTRA="put -O \"${SFTP_DIR}api/\" \"$CONFIG_FILE\";"; fi
           lftp -c "
             set sftp:auto-confirm $AUTO_CONFIRM;
             set net:max-retries 2;
             set net:timeout 30;
             open -u \"$SFTP_USER\" --env-password -p $SFTP_PORT sftp://$SFTP_HOST;
-            mirror -R --verbose --only-newer --no-perms --parallel=4 --exclude-glob README.md --exclude-glob .git* ./compass/ \"$SFTP_DIR\"
+            mirror -R --verbose --only-newer --no-perms --parallel=4 --exclude-glob README.md --exclude-glob config.php --exclude-glob .git* ./compass/ \"$SFTP_DIR\";
+            $EXTRA
           "
+          rm -f "$RUNNER_TEMP/config.php"
