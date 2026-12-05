@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1720">
+  <meta name="description" content="Boussole en ligne : orientation en temps réel grâce aux capteurs de votre téléphone.">
+  <title>Boussole</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Boussole</h1>
+    </header>
+
+    <section class="readout" aria-live="polite">
+      <div class="heading"><span id="deg">--</span><span class="unit">°</span></div>
+      <div class="cardinal" id="cardinal">—</div>
+    </section>
+
+    <section class="dial-wrap">
+      <div class="lubber" aria-hidden="true"></div>
+      <svg id="dial" class="dial" viewBox="0 0 300 300" role="img" aria-label="Rose des vents">
+        <circle cx="150" cy="150" r="146" class="ring"/>
+        <g id="ticks"></g>
+        <g class="labels">
+          <text x="150" y="44" class="n">N</text>
+          <text x="262" y="158">E</text>
+          <text x="150" y="270">S</text>
+          <text x="38" y="158">O</text>
+        </g>
+        <g class="needle">
+          <polygon points="150,62 162,150 138,150" class="north"/>
+          <polygon points="150,238 162,150 138,150" class="south"/>
+          <circle cx="150" cy="150" r="7" class="hub"/>
+        </g>
+      </svg>
+    </section>
+
+    <p id="status" class="status">Appuyez sur « Démarrer » pour activer la boussole.</p>
+
+    <div class="actions">
+      <button id="start" type="button">Démarrer</button>
+    </div>
+
+    <dl id="position" class="position" hidden>
+      <div><dt>Latitude</dt><dd id="lat">—</dd></div>
+      <div><dt>Longitude</dt><dd id="lon">—</dd></div>
+      <div><dt>Précision</dt><dd id="acc">—</dd></div>
+    </dl>
+
+    <details class="help">
+      <summary>Conseils</summary>
+      <ul>
+        <li>Tenez le téléphone à plat, écran vers le haut.</li>
+        <li>Éloignez-vous des objets métalliques, aimants et appareils électriques.</li>
+        <li>Si la direction semble fausse, calibrez le capteur en décrivant un « 8 » dans l'air avec le téléphone.</li>
+        <li>La direction indiquée est approximative : ne l'utilisez pas pour la navigation où la sécurité est en jeu.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
