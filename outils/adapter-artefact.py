@@ -116,6 +116,50 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .cnv-step{margin-bottom:10px}
 .cnv-help{font-size:.86rem; color:var(--muted); margin:2px 0 6px}
 .cnv-alert{font-size:.86rem; margin:6px 0 0; padding:4px 8px; border-left:3px solid #E0A100; background:color-mix(in srgb, #F2C200 14%, transparent); border-radius:4px}
+/* Carte des territoires */
+.tr-legend{list-style:none; display:flex; flex-wrap:wrap; gap:6px 16px; margin:10px 0 0; padding:0; font-size:.88rem}
+.tr-legend li{display:flex; align-items:center; gap:6px}
+.tr-key{display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--panel); border:3px solid var(--kc)}
+.tr-k-exercice{--kc:#0B7A3B} .tr-k-ia{--kc:#7A3FB8} .tr-k-savoir{--kc:#C26A00} .tr-k-frontiere{--kc:var(--ink); border-style:dashed}
+.tr-chips{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0}
+.tr-chip{border:1.5px solid var(--line); background:var(--panel); color:var(--ink); border-radius:16px; padding:4px 12px; font-size:.88rem; cursor:pointer; box-shadow:inset 4px 0 0 var(--tc)}
+.tr-chip.on{border-color:var(--ink); font-weight:700}
+.tr-chip:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.tr-mapcard{padding:8px}
+.tr-svg{width:100%; height:auto; display:block; border-radius:10px; background:var(--paper); font-family:var(--f-body, sans-serif)}
+.tr-sea{fill:#CFEAF7} html[data-mode="dark"] .tr-sea{fill:#123247}
+.tr-wave{fill:none; stroke:#009DE0; stroke-opacity:.35; stroke-width:1.2}
+.tr-land{fill:var(--tc); fill-opacity:.30}
+.tr-land.on{fill-opacity:.52}
+.tr-hatch{stroke:var(--ink); stroke-opacity:.30; stroke-width:1.4}
+.tr-land.isle{fill-opacity:.85} html[data-mode="dark"] .tr-land.isle{fill-opacity:.55}
+.tr-mist{fill:#fff; fill-opacity:.75} html[data-mode="dark"] .tr-mist{fill:#cfd8e3; fill-opacity:.28}
+.tr-name.sm text{font-size:14px}
+.tr-contour{fill:none; stroke:#B07A4A; stroke-opacity:.35; stroke-width:1}
+html[data-mode="dark"] .tr-contour{stroke:#E0B48A; stroke-opacity:.25}
+.tr-river{fill:none; stroke:#009DE0; stroke-opacity:.55; stroke-width:4; stroke-linecap:round}
+.tr-port{font-size:30px} .tr-sealab{font-size:12px; font-style:italic; fill:#00628C} html[data-mode="dark"] .tr-sealab{fill:#8FD3F2}
+.tr-compass circle{fill:var(--panel); stroke:var(--ink); stroke-width:1.2} .tr-compass path{fill:var(--ink)} .tr-compass path.n{fill:#D62F2F} .tr-compass text{font-size:12px; font-weight:700; fill:var(--ink)}
+.tr-name{cursor:pointer} .tr-name text{font-size:21px; font-weight:800; font-style:italic; letter-spacing:.06em; fill:var(--ink); paint-order:stroke; stroke:var(--paper); stroke-width:5px}
+.tr-name.on text{text-decoration:underline} .tr-name:hover text{fill:#009DE0}
+.tr-name:focus{outline:none} .tr-name:focus-visible text{fill:#009DE0; text-decoration:underline}
+.tr-item{cursor:pointer}
+.tr-dot{fill:var(--panel); stroke:var(--kc); stroke-width:3.5}
+.tr-border .tr-dot{stroke-dasharray:5 3}
+.tr-ico{font-size:17px}
+.tr-lab{font-size:12.5px; font-weight:600; fill:var(--ink); paint-order:stroke; stroke:var(--paper); stroke-width:4px}
+.tr-item:hover .tr-dot, .tr-item:focus-visible .tr-dot{stroke-width:5; fill:color-mix(in srgb, var(--kc) 18%, var(--panel))}
+.tr-item:focus{outline:none}
+.tr-fh{margin:0 0 8px; font-size:1.1rem}
+.tr-dl{display:grid; grid-template-columns:max-content 1fr; gap:6px 14px; margin:0}
+.tr-dl dt{font-weight:700} .tr-dl dd{margin:0}
+@media (max-width:640px){ .tr-dl{grid-template-columns:1fr} .tr-dl dd{margin-bottom:6px} }
+.tr-fsub{margin:14px 0 6px}
+.tr-links{display:flex; flex-wrap:wrap; gap:6px}
+.tr-link{border:1.5px solid var(--line); border-left:5px solid var(--kc); background:var(--panel); color:var(--ink); border-radius:8px; padding:7px 12px; font:inherit; font-size:.92rem; font-weight:600; cursor:pointer; text-align:left}
+.tr-link:hover{border-color:var(--ink); border-left-color:var(--kc)}
+.tr-link:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.tr-link small{color:var(--muted); font-weight:400}
 .mode-toggle{flex-shrink:0; width:30px; height:30px; border-radius:50%; border:1.5px solid var(--line); background:var(--panel); font-size:.95rem; line-height:1; cursor:pointer; padding:0}
 .mode-toggle:hover{border-color:var(--ink)}
 .mode-toggle:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
@@ -176,7 +220,7 @@ html[data-palette="compas"][data-style][data-style] .rail-sub{color:var(--ign-en
 # (ou du site, voir SITE_ITEMS).
 PHASES = [
   (None,                    ['home']),
-  ('Écouter et comprendre', ['/La demande', 'demande', 'formulation',
+  ('Écouter et comprendre', ['territoires', '/La demande', 'demande', 'formulation',
                              '/Diagnostics', 'skill-ishikawa', 'diag', 'skill-diag-ai',
                              'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
                              '/Acteurs', 'skill-stakeholders', 'constel',
@@ -188,7 +232,8 @@ PHASES = [
 ]
 # Écrans propres au site (absents de l'artefact)
 SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateurs'}",
-              'cnv': "{key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'}"}
+              'cnv': "{key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'}",
+              'territoires': "{key:'territoires', icon:'🏞️', num:'', label:'Carte des territoires'}"}
 import re as _re
 m = _re.search(r"const RAIL_ITEMS = \[\n(.*?)\n\];\n", s, _re.S)
 if not m: sys.exit("RAIL_ITEMS introuvable dans l'artefact")
@@ -224,8 +269,8 @@ rep("t.head ? `<div class=\"rail-head\">${t.head}</div>` :",
 rep('''          <button class="hero-btn" onclick="goTo('demande')">Cadrer une demande</button>
           <button class="hero-btn alt" onclick="goTo('cartes')">Boucles systémiques</button>
           <button class="hero-btn alt" onclick="goTo('crozier-q')">Jeux d'acteurs</button>''',
-'''          <button class="hero-btn" onclick="tabClick('demande')" title="Écouter : cadrer la demande">1 · Écouter</button>
-          <button class="hero-btn alt" onclick="tabClick('skill-boucles')" title="Comprendre : identifier les boucles du système">2 · Comprendre</button>
+'''          <button class="hero-btn" onclick="openTerritoires('demande')" title="Écouter : la carte des territoires, en accostant par la demande">1 · Écouter</button>
+          <button class="hero-btn alt" onclick="openTerritoires('watzlawick')" title="Comprendre : la carte des territoires (Watzlawick, Crozier, Schütz, systémique…)">2 · Comprendre</button>
           <button class="hero-btn alt" onclick="tabClick('ateliers')" title="Activer : choisir et animer une série d'ateliers">3 · Activer</button>''')
 
 # 3 quater. Atelier indicateurs (KPI) : écran propre au site, relié aux boucles et aux acteurs ----
@@ -348,6 +393,14 @@ rep('    <h2 class="section-title">Nouveautés de cette version (' + art_version
     'les alertes signalent un piège possible sans rien bloquer. <strong>4.</strong> Copier la synthèse, l\'enregistrer dans le sujet actif ou l\'envoyer à l\'agent CNV (IA). '
     '<strong>5.</strong> Après l\'échange, noter la réaction et décider : poursuivre, ajuster ou arrêter.</p></div>\n\n'
     '    <h2 class="section-title">Nouveautés de cette version (' + art_version + ')</h2>')
+
+# 3 octies. Écouter et comprendre : carte des territoires (page d'arrivée des boutons 1 et 2) ----
+_tdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'territoires')
+rep('  <section class="screen" id="screen-interroger">',
+    open(os.path.join(_tdir, 'section.html'), encoding='utf-8').read() + '  <section class="screen" id="screen-interroger">')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_tdir, 'territoires.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  if(name==='cnv') renderCnv();\n", "  if(name==='cnv') renderCnv();\n  if(name==='territoires') renderTerritoires();\n")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
