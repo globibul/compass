@@ -108,6 +108,22 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .back-btn:hover{background:var(--ink); color:var(--paper)}
 .back-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
 .back-btn[hidden]{display:none}
+/* Écran 16 : introduction, exemples d'atelier, yin-yang */
+.ar-intro-list{list-style:none; margin:8px 0 0; padding:0}
+.ar-intro-list li{margin:4px 0; padding-left:2px}
+.ar-intro-list li > span[aria-hidden]{display:inline-block; min-width:2.2em}
+.ar-ex{border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:12px 0; background:var(--panel)}
+.ar-ex h4{font-size:1.02rem; margin:0 0 4px}
+.ar-ex-ic{font-size:1.3rem; margin-right:4px}
+.ar-ex ol{margin:8px 0 6px 20px}
+.ar-ex li{margin:4px 0}
+.yy-box{display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin:10px 0 12px}
+.yy-box > svg{flex:none}
+.yy-box > div{flex:1 1 280px}
+.yy-list{list-style:none; margin:6px 0 0; padding:0}
+.yy-list li{display:flex; gap:8px; align-items:flex-start; margin:6px 0}
+.yy-list li svg{flex:none; margin-top:2px}
+.ar-table th svg.yy{vertical-align:-6px; margin-right:2px}
 .rail-sub{display:none; font-size:.74rem; font-style:italic; font-weight:600; opacity:.85; padding:8px 18px 2px; color:var(--muted)}
 .rail.open .rail-sub{display:block}
 @media (min-width:1000px){ .rail-sub{display:block} }
@@ -211,6 +227,62 @@ s = s[:_m.end(1)] + ',\n' + (" {id:'a6', name:'A6 · Nos indicateurs', q:'Que no
      "mod:'Carte des indicateurs reliée aux acteurs et aux boucles (écran Atelier indicateurs)', out:'Indicateurs relus comme messages sur le système ; un indicateur à observer autrement', "
      "intent:'Relier chaque indicateur aux acteurs (contributeurs, impactés) et aux boucles systémiques, pour faire des indicateurs un espace de compréhension du système.'},\n") + s[_m.end(2):]
 
+# 3 quinquies. Écran 16 (archétypes) : introduction, ordre des blocs, exemples, yin-yang ----
+_e16 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ecran-16')
+_a = s.index('<section class="screen" id="screen-arch">'); _b = s.index('</section>', _a)
+sec = s[_a:_b]
+_m = _re.search(r'(<h2 class="section-title">16 — [^<]*</h2>\s*)<div class="card" style="border-left:5px solid var\(--brand\);">.*?</div>\s*(?=<details)', sec, _re.S)
+if not _m: sys.exit("Écran 16 : carte « Mode d'emploi » introuvable")
+sec = sec[:_m.start()] + _m.group(1) + open(os.path.join(_e16, 'intro.html'), encoding='utf-8').read() + '    ' + sec[_m.end():]
+_blocks = list(_re.finditer(r'<details class="card ar-bloc"><summary>.*?</details>', sec, _re.S))
+if len(_blocks) < 10: sys.exit("Écran 16 : blocs introuvables")
+for _x, _y in zip(_blocks, _blocks[1:]):
+    if sec[_x.end():_y.start()].strip(): sys.exit("Écran 16 : texte inattendu entre deux blocs")
+_bl = [x.group(0) for x in _blocks]
+_sum = lambda b: _re.sub('<[^>]+>', '', b[:b.index('</summary>')])
+ORDRE_16 = ['Série Enfant', 'Cartes archétypes', 'grande entreprise', '@exemples', 'La persona (Jung)', 'MBTI',
+            'films d', 'Star Wars', 'Grille 4 colonnes', 'mécanisation', 'Psychanalyse des organisations',
+            'animaux', 'dessin animé']
+_out = []
+for key in ORDRE_16:
+    if key == '@exemples':
+        _out.append(open(os.path.join(_e16, 'exemples.html'), encoding='utf-8').read().strip()); continue
+    _f = [b for b in _bl if key in _sum(b)]
+    if len(_f) != 1: sys.exit("Écran 16 : bloc « %s » introuvable ou en double" % key)
+    _out.append(_f[0]); _bl.remove(_f[0])
+if _bl: print("Attention : blocs de l'écran 16 non rangés, mis à la fin :", [_sum(b)[:40] for b in _bl]); _out += _bl
+_out = [_re.sub(r'<summary>(?:N|\d+)\. ', '<summary>%d. ' % (i+1), b, count=1) for i, b in enumerate(_out)]
+
+def _yy(size, ring=None):
+    # Yin-yang (viewBox 100) ; ring = partie entourée de rouge : blanc, noir, point-noir, point-blanc
+    R = {'blanc': (24, 38, 13), 'noir': (76, 62, 13), 'point-noir': (50, 25, 11), 'point-blanc': (50, 75, 11)}
+    r = R.get(ring)
+    return ('<svg class="yy" width="%d" height="%d" viewBox="-3 -3 106 106" aria-hidden="true" focusable="false">'
+            '<circle cx="50" cy="50" r="50" fill="#fff" stroke="#1C1F22" stroke-width="2.5"/>'
+            '<path d="M50 0A50 50 0 0 1 50 100A25 25 0 0 1 50 50A25 25 0 0 0 50 0Z" fill="#1C1F22"/>'
+            '<circle cx="50" cy="25" r="7" fill="#1C1F22"/><circle cx="50" cy="75" r="7" fill="#fff"/>'
+            % (size, size)) + ('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#C71F26" stroke-width="5"/>' % r if r else '') + '</svg>'
+_g = [i for i, b in enumerate(_out) if 'Grille 4 colonnes' in _sum(b)][0]
+gb = _out[_g]
+_p = gb.index('</p>', gb.index('</summary>')) + 4
+gb = gb[:_p] + (
+  '<div class="yy-box">' + _yy(150) + '<div><p><strong>Lire la grille avec le yin et le yang</strong> (lecture proposée, pas une règle) :</p><ul class="yy-list">'
+  '<li>' + _yy(32, 'noir') + '<span><strong>Moitié noire — 1. Ce qui me déplaît</strong> chez l\'autre : souvent une part de moi que je ne veux pas voir.</span></li>'
+  '<li>' + _yy(32, 'blanc') + '<span><strong>Moitié blanche — 2. La lumière</strong> : le contraire de ce qui me déplaît.</span></li>'
+  '<li>' + _yy(32, 'point-noir') + '<span><strong>Point noir dans le blanc — 3. L\'ombre de la lumière</strong> : la qualité poussée à l\'excès.</span></li>'
+  '<li>' + _yy(32, 'point-blanc') + '<span><strong>Point blanc dans le noir — 4. Ce que l\'autre pense de la lumière</strong> : la valeur qu\'il protège en agissant ainsi.</span></li>'
+  '</ul><p style="margin-top:6px">Comme dans le yin et le yang, chaque moitié porte le germe de l\'autre, et une moitié poussée à l\'extrême bascule dans l\'autre. '
+  'Voir le point blanc dans le noir, c\'est déjà un recadrage (Watzlawick).</p></div></div>') + gb[_p:]
+for txt, part in [('4. Ce que la personne pense de la colonne 2', 'point-blanc'), ('2. Contraire de 1 : sa lumière', 'blanc'),
+                  ('1. Ce qui me déplaît chez une personne', 'noir'), ('3. Ombre de la lumière (2 en excès)', 'point-noir')]:
+    if '<th scope="col">' + txt not in gb: sys.exit("Grille 4 colonnes : en-tête « %s » introuvable" % txt)
+    gb = gb.replace('<th scope="col">' + txt, '<th scope="col">' + _yy(22, part) + ' ' + txt, 1)
+_out[_g] = gb
+sec = sec[:_blocks[0].start()] + '\n    '.join(_out) + sec[_blocks[-1].end():]
+s = s[:_a] + sec + s[_b:]
+
+rep("Ouvrir l'écran 16 et un seul des dix blocs.", "Ouvrir l'écran 16 (lire d'abord l'introduction) et un seul bloc.")
+
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
     '    <button class="back-btn" id="backBtn" onclick="navBack()" title="Revenir à l\'écran précédent" '
@@ -277,7 +349,7 @@ rep('<h2 class="section-title">Nouveautés de cette version (' + art_version + '
     'qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d\'icône, '
     'de logo et d\'image d\'accueil ; le fond reprend l\'ambiance d\'une carte de randonnée (courbes de niveau, quadrillage, '
     'barre d\'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé '
-    'en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
+    'en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». L\'écran 16 commence par une introduction illustrée, puis la série Enfant, les cartes archétypes et les personas en entreprise, suivis de trois exemples d\'atelier pour 25 personnes (grande entreprise, Star Wars, hôpital) ; la grille 4 colonnes se lit avec le yin et le yang. Nouvel atelier indicateurs (KPI) relié aux acteurs et aux boucles. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
     'l\'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>')
 
 open(dst, 'w', encoding='utf-8').write(s)
