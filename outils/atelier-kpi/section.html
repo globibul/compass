@@ -1,0 +1,47 @@
+  <!-- ===== ATELIER INDICATEURS (ajouté par le site : outils/atelier-kpi/) ===== -->
+  <section class="screen" id="screen-kpi">
+    <h2 class="section-title">Atelier indicateurs — les KPI, une fenêtre sur le système</h2>
+    <div class="card"><p>Un indicateur n'est pas seulement un chiffre à atteindre : c'est <strong>un message que le système s'envoie à lui-même</strong>. Dans cet atelier, on relie chaque indicateur aux <strong>acteurs</strong> (qui le fait bouger, qui en subit les effets) et aux <strong>boucles systémiques</strong> où il joue. Le but n'est pas de juger les chiffres, mais de <strong>comprendre ce qu'ils font faire</strong>.</p>
+    <div class="row-btns"><button class="btn ghost small" onclick="kpiExample()">Exemple fictif</button><button class="btn ghost small" onclick="kpiAddToSerie()">Ajouter à ma série d'ateliers (A6)</button></div></div>
+    <details class="book-box"><summary>Déroulé proposé (environ 2 h, COPIL ou équipe ; à adapter)</summary>
+      <ol>
+        <li><strong>Lister</strong> les indicateurs réellement suivis (5 à 8 au plus), avec leurs mots à eux.</li>
+        <li><strong>Acteurs</strong> : pour chaque indicateur, qui le fait bouger (contributeurs) et qui en subit les effets (impactés) ?</li>
+        <li><strong>Boucles</strong> : dans quelle boucle l'indicateur joue-t-il, et quel rôle (signal, objectif, ressource, correctif, délai) ?</li>
+        <li><strong>Comportements induits</strong> : « Que fait-on pour faire bouger ce chiffre ? Qu'est-ce que cela évite de regarder ? »</li>
+        <li><strong>Lecture</strong> : à partir de la carte ci-dessous, repérer les questions (contributeurs absents des impactés, acteurs qui subissent sans pouvoir agir, indicateurs qui entretiennent « plus de la même chose »).</li>
+        <li><strong>Engagement</strong> : choisir un indicateur à <strong>observer autrement</strong> pendant deux à quatre semaines, ou un indicateur d'apprentissage à ajouter, puis relire ensemble.</li>
+      </ol>
+    </details>
+
+    <h2 class="section-title">1. Les acteurs</h2>
+    <div class="card">
+      <label class="field-label" for="kpiActorName">Ajouter un acteur (rôle plutôt que nom de personne)</label>
+      <input type="text" id="kpiActorName" maxlength="40" placeholder="Ex : Managers de proximité" onkeydown="if(event.key==='Enter'){event.preventDefault();kpiAddActor();}">
+      <div class="row-btns"><button class="btn small" onclick="kpiAddActor()">Ajouter</button><button class="btn ghost small" onclick="kpiFromConstel()">Reprendre les acteurs de la constellation</button></div>
+      <div id="kpiActors" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+    </div>
+
+    <h2 class="section-title">2. Les indicateurs</h2>
+    <div id="kpiList"></div>
+    <div class="row-btns"><button class="btn" onclick="kpiAdd()">+ Ajouter un indicateur</button></div>
+
+    <h2 class="section-title">3. La carte des indicateurs</h2>
+    <div class="card" id="kpiMap"></div>
+    <div class="card" id="kpiQuestions"></div>
+    <div class="row-btns">
+      <button class="btn" onclick="kpiToAgent()">Envoyer à l'identification des boucles <span class="ia-badge">IA</span></button>
+      <button class="btn ghost small" onclick="kpiCopy()">📋 Copier</button>
+      <button class="btn ghost small" onclick="kpiClear()">Tout effacer</button>
+    </div>
+    <textarea id="kpiOut" class="md-box" rows="8" readonly style="display:none;margin-top:10px"></textarea>
+
+    <details class="book-box"><summary>Lecture Watzlawick, limites et fiabilité</summary>
+      <p><strong>Lecture Watzlawick (hypothèses) :</strong> un indicateur devenu objectif peut nourrir la <em>tentative de solution qui entretient le problème</em> : on agit sur le chiffre plutôt que sur ce qu'il signale, c'est « plus de la même chose » (changement 1). Relire l'indicateur comme un message sur le système, et se demander quelle règle il installe, ouvre la voie à un changement 2.</p>
+      <p style="margin-top:8px"><strong>Repère connu :</strong> la loi de Goodhart, souvent résumée ainsi : un indicateur qui devient un objectif tend à perdre sa valeur de mesure. À utiliser comme question, pas comme verdict.</p>
+      <p style="margin-top:8px"><strong>Ce que la carte ne dit pas :</strong> les questions proposées sont calculées à partir de vos choix (cases cochées) ; ce sont des pistes à vérifier avec les acteurs eux-mêmes, pas des conclusions.</p>
+      <p style="margin-top:8px"><strong>Comment augmenter la fiabilité :</strong> environ 50 % (jugement non mesuré). Confronter la carte aux données réelles (évolution du chiffre dans le temps), la faire relire par les contributeurs <em>et</em> par les impactés, et noter les désaccords plutôt que de les trancher.</p>
+      <p style="margin-top:8px"><strong>Données :</strong> l'atelier est enregistré dans ce navigateur (comme la série d'ateliers) ; il n'est pas inclus dans l'export des sujets. Copiez-le pour le garder ailleurs.</p>
+    </details>
+  </section>
+

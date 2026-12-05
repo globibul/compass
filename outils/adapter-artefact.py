@@ -10,7 +10,7 @@ Ajouts propres au site, réappliqués à chaque nouvelle version de l'artefact :
   4. navigation : bouton ←, bouton Retour du navigateur, une adresse par écran.
 Le script s'arrête avec une erreur si un repère n'est plus trouvé dans l'artefact.
 """
-import re, sys
+import os, re, sys
 
 src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding='utf-8').read()
@@ -108,6 +108,9 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .back-btn:hover{background:var(--ink); color:var(--paper)}
 .back-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
 .back-btn[hidden]{display:none}
+.rail-sub{display:none; font-size:.74rem; font-style:italic; font-weight:600; opacity:.85; padding:8px 18px 2px; color:var(--muted)}
+.rail.open .rail-sub{display:block}
+@media (min-width:1000px){ .rail-sub{display:block} }
 /* Ambiance carte de randonnée (style Compas) */
 html[data-palette="compas"] body{background-image:url(images/topo-clair.svg); background-size:800px; background-attachment:fixed}
 html[data-palette="compas"][data-mode="dark"] body{background-image:url(images/topo-sombre.svg)}
@@ -132,21 +135,27 @@ html[data-palette="compas"][data-style][data-style] .rail-item:hover{background:
 html[data-palette="compas"][data-style][data-style] .rail-item.active{background:rgba(255,255,255,.32); border-left-color:var(--ign-encre); color:var(--ign-encre)}
 html[data-palette="compas"][data-style][data-style] .rail-head{color:var(--ign-encre); font-weight:800}
 html[data-palette="compas"][data-style][data-style] .rail-sep{background:rgba(11,31,51,.25)}
+html[data-palette="compas"][data-style][data-style] .rail-sub{color:var(--ign-encre)}
 }
 </style>
 <style id="themes">''')
 
-# 3 bis. Menu de gauche rangé par phases : Écouter, Comprendre, Activer ------------------
-# (répartition reprise du schéma « Écouter · Comprendre · Activer » de l'accueil)
+# 3 bis. Menu de gauche : « Écouter et comprendre » puis « Activer » ----------------------
+# Une chaîne commençant par « / » est un sous-titre ; les autres sont des écrans de l'artefact
+# (ou du site, voir SITE_ITEMS).
 PHASES = [
-  (None,         ['home']),
-  ('Écouter',    ['demande', 'formulation', 'skill-stakeholders', 'constel', 'skill-ishikawa', 'diag',
-                  'skill-diag-ai', 'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
-                  'interroger', 'toutes', 'cartes', 'skill-boucles', 'arch']),
-  ('Comprendre', ['reframe', 'ateliers', 'u']),
-  ('Activer',    ['skill-paradox-design', 'skill-boucles-actions']),
-  (None,         ['cases', 'settings', 'help']),
+  (None,                    ['home']),
+  ('Écouter et comprendre', ['/La demande', 'demande', 'formulation',
+                             '/Diagnostics', 'skill-ishikawa', 'diag', 'skill-diag-ai',
+                             'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
+                             '/Acteurs', 'skill-stakeholders', 'constel',
+                             '/Boucles et figures', 'toutes', 'cartes', 'skill-boucles', 'arch',
+                             '/Relire', 'interroger', 'reframe']),
+  ('Activer',               ['ateliers', 'kpi', 'skill-boucles-actions', 'skill-paradox-design', 'u', 'cases']),
+  (None,                    ['settings', 'help']),
 ]
+# Écrans propres au site (absents de l'artefact)
+SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateurs'}"}
 import re as _re
 m = _re.search(r"const RAIL_ITEMS = \[\n(.*?)\n\];\n", s, _re.S)
 if not m: sys.exit("RAIL_ITEMS introuvable dans l'artefact")
@@ -154,14 +163,15 @@ items = {}
 for line in m.group(1).split('\n'):
     k = _re.match(r"\s*\{key:'([^']+)'", line)
     if k: items[k.group(1)] = line.strip().rstrip(',')
-# Sans les sous-titres « Acteurs » et « Boucles », leurs numéros (1, 2, 3) prêteraient à confusion
-RELABEL = {'skill-stakeholders': 'Acteurs : cartes', 'constel': 'Acteurs : constellations',
-           'cartes': 'Boucles : cartes', 'skill-boucles': 'Boucles : identification',
-           'skill-boucles-actions': 'Boucles : actions'}
+items.update(SITE_ITEMS)
+# Les sous-titres situent déjà ces écrans : libellés courts, sans les numéros 1, 2, 3 de série
+RELABEL = {'skill-stakeholders': 'Cartes des acteurs', 'constel': 'Constellations',
+           'cartes': 'Cartes + explication', 'skill-boucles': 'Identification des boucles',
+           'skill-boucles-actions': 'Actions à tester'}
 for k, lab in RELABEL.items():
     if k in items:
         items[k] = _re.sub(r"num:'[^']*', label:'[^']*'", "num:'', label:'%s'" % lab, items[k])
-placed = [k for _, ks in PHASES for k in ks]
+placed = [k for _, ks in PHASES for k in ks if not k.startswith('/')]
 missing = [k for k in placed if k not in items]
 if missing: sys.exit("Menu : écrans absents de l'artefact : " + ', '.join(missing))
 extra = [k for k in items if k not in placed]
@@ -171,17 +181,35 @@ for i, (head, ks) in enumerate(PHASES):
     if head: out.append("{head:'%s'}" % head)
     if head == 'Activer' and extra:   # écrans nouveaux de l'artefact, pas encore rangés
         ks = ks + extra
-    out += [items[k] for k in ks]
+    out += ["{sub:'%s'}" % k[1:] if k.startswith('/') else items[k] for k in ks]
 s = s[:m.start(1)] + ',\n'.join('  ' + o for o in out) + s[m.end(1):]
 if extra: print("Attention : écrans non rangés, mis dans Activer :", ', '.join(extra))
+rep("t.head ? `<div class=\"rail-head\">${t.head}</div>` :",
+    "t.head ? `<div class=\"rail-head\">${t.head}</div>` : t.sub ? `<div class=\"rail-sub\">${t.sub}</div>` :")
 
 # 3 ter. Boutons de l'accueil : les trois phases Écouter, Comprendre, Activer --------
 rep('''          <button class="hero-btn" onclick="goTo('demande')">Cadrer une demande</button>
           <button class="hero-btn alt" onclick="goTo('cartes')">Boucles systémiques</button>
           <button class="hero-btn alt" onclick="goTo('crozier-q')">Jeux d'acteurs</button>''',
 '''          <button class="hero-btn" onclick="tabClick('demande')" title="Écouter : cadrer la demande">1 · Écouter</button>
-          <button class="hero-btn alt" onclick="tabClick('ateliers')" title="Comprendre : choisir une série d'ateliers">2 · Comprendre</button>
-          <button class="hero-btn alt" onclick="tabClick('skill-boucles-actions')" title="Activer : actions à tester">3 · Activer</button>''')
+          <button class="hero-btn alt" onclick="tabClick('skill-boucles')" title="Comprendre : identifier les boucles du système">2 · Comprendre</button>
+          <button class="hero-btn alt" onclick="tabClick('ateliers')" title="Activer : choisir et animer une série d'ateliers">3 · Activer</button>''')
+
+# 3 quater. Atelier indicateurs (KPI) : écran propre au site, relié aux boucles et aux acteurs ----
+_kdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'atelier-kpi')
+rep('  <section class="screen" id="screen-interroger">',
+    open(os.path.join(_kdir, 'section.html'), encoding='utf-8').read() + '  <section class="screen" id="screen-interroger">')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_kdir, 'kpi.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  if(name==='ateliers') renderAteliers();\n",
+    "  if(name==='ateliers') renderAteliers();\n  if(name==='kpi') renderKpi();\n")
+rep("  if(key==='ateliers') return wsHasContent();\n",
+    "  if(key==='ateliers') return wsHasContent();\n  if(key==='kpi') return kpiHasContent();\n")
+_m = _re.search(r"( \{id:'a5',[^\n]*?)(,?)\n\];\nlet wsState", s)
+if not _m: sys.exit("WS_LIST (atelier a5) introuvable dans l'artefact")
+s = s[:_m.end(1)] + ',\n' + (" {id:'a6', name:'A6 · Nos indicateurs', q:'Que nous font faire nos indicateurs ? Qui les fait bouger, qui en subit les effets ?', "
+     "mod:'Carte des indicateurs reliée aux acteurs et aux boucles (écran Atelier indicateurs)', out:'Indicateurs relus comme messages sur le système ; un indicateur à observer autrement', "
+     "intent:'Relier chaque indicateur aux acteurs (contributeurs, impactés) et aux boucles systémiques, pour faire des indicateurs un espace de compréhension du système.'},\n") + s[_m.end(2):]
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
@@ -249,7 +277,7 @@ rep('<h2 class="section-title">Nouveautés de cette version (' + art_version + '
     'qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d\'icône, '
     'de logo et d\'image d\'accueil ; le fond reprend l\'ambiance d\'une carte de randonnée (courbes de niveau, quadrillage, '
     'barre d\'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé '
-    'en trois phases : Écouter, Comprendre, Activer, comme les trois boutons de l\'accueil. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
+    'en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
     'l\'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>')
 
 open(dst, 'w', encoding='utf-8').write(s)

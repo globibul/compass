@@ -286,6 +286,9 @@ details.carte summary .ar-ic,.ts-chip .ar-ic{font-size:1.2em;margin-right:.35em}
 .back-btn:hover{background:var(--ink); color:var(--paper)}
 .back-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
 .back-btn[hidden]{display:none}
+.rail-sub{display:none; font-size:.74rem; font-style:italic; font-weight:600; opacity:.85; padding:8px 18px 2px; color:var(--muted)}
+.rail.open .rail-sub{display:block}
+@media (min-width:1000px){ .rail-sub{display:block} }
 /* Ambiance carte de randonnée (style Compas) */
 html[data-palette="compas"] body{background-image:url(images/topo-clair.svg); background-size:800px; background-attachment:fixed}
 html[data-palette="compas"][data-mode="dark"] body{background-image:url(images/topo-sombre.svg)}
@@ -310,6 +313,7 @@ html[data-palette="compas"][data-style][data-style] .rail-item:hover{background:
 html[data-palette="compas"][data-style][data-style] .rail-item.active{background:rgba(255,255,255,.32); border-left-color:var(--ign-encre); color:var(--ign-encre)}
 html[data-palette="compas"][data-style][data-style] .rail-head{color:var(--ign-encre); font-weight:800}
 html[data-palette="compas"][data-style][data-style] .rail-sep{background:rgba(11,31,51,.25)}
+html[data-palette="compas"][data-style][data-style] .rail-sub{color:var(--ign-encre)}
 }
 </style>
 <style id="themes">
@@ -561,8 +565,8 @@ html #actorPage .book-box{margin-bottom:10px}
         <p class="hero-lead">Des outils de cadrage systémique pour accompagner les transformations d'organisation, d'après Watzlawick, Weakland et Fisch.</p>
         <div class="hero-actions">
           <button class="hero-btn" onclick="tabClick('demande')" title="Écouter : cadrer la demande">1 · Écouter</button>
-          <button class="hero-btn alt" onclick="tabClick('ateliers')" title="Comprendre : choisir une série d'ateliers">2 · Comprendre</button>
-          <button class="hero-btn alt" onclick="tabClick('skill-boucles-actions')" title="Activer : actions à tester">3 · Activer</button>
+          <button class="hero-btn alt" onclick="tabClick('skill-boucles')" title="Comprendre : identifier les boucles du système">2 · Comprendre</button>
+          <button class="hero-btn alt" onclick="tabClick('ateliers')" title="Activer : choisir et animer une série d'ateliers">3 · Activer</button>
         </div>
       </div>
       <img class="hero-compass hero-photo" src="images/boussole-photo.jpg" width="530" height="628" alt="Boussole de randonnée transparente, aiguille rouge, cordon jaune">
@@ -1295,6 +1299,53 @@ html #actorPage .book-box{margin-bottom:10px}
     </details>
   </section>
 
+  <!-- ===== ATELIER INDICATEURS (ajouté par le site : outils/atelier-kpi/) ===== -->
+  <section class="screen" id="screen-kpi">
+    <h2 class="section-title">Atelier indicateurs — les KPI, une fenêtre sur le système</h2>
+    <div class="card"><p>Un indicateur n'est pas seulement un chiffre à atteindre : c'est <strong>un message que le système s'envoie à lui-même</strong>. Dans cet atelier, on relie chaque indicateur aux <strong>acteurs</strong> (qui le fait bouger, qui en subit les effets) et aux <strong>boucles systémiques</strong> où il joue. Le but n'est pas de juger les chiffres, mais de <strong>comprendre ce qu'ils font faire</strong>.</p>
+    <div class="row-btns"><button class="btn ghost small" onclick="kpiExample()">Exemple fictif</button><button class="btn ghost small" onclick="kpiAddToSerie()">Ajouter à ma série d'ateliers (A6)</button></div></div>
+    <details class="book-box"><summary>Déroulé proposé (environ 2 h, COPIL ou équipe ; à adapter)</summary>
+      <ol>
+        <li><strong>Lister</strong> les indicateurs réellement suivis (5 à 8 au plus), avec leurs mots à eux.</li>
+        <li><strong>Acteurs</strong> : pour chaque indicateur, qui le fait bouger (contributeurs) et qui en subit les effets (impactés) ?</li>
+        <li><strong>Boucles</strong> : dans quelle boucle l'indicateur joue-t-il, et quel rôle (signal, objectif, ressource, correctif, délai) ?</li>
+        <li><strong>Comportements induits</strong> : « Que fait-on pour faire bouger ce chiffre ? Qu'est-ce que cela évite de regarder ? »</li>
+        <li><strong>Lecture</strong> : à partir de la carte ci-dessous, repérer les questions (contributeurs absents des impactés, acteurs qui subissent sans pouvoir agir, indicateurs qui entretiennent « plus de la même chose »).</li>
+        <li><strong>Engagement</strong> : choisir un indicateur à <strong>observer autrement</strong> pendant deux à quatre semaines, ou un indicateur d'apprentissage à ajouter, puis relire ensemble.</li>
+      </ol>
+    </details>
+
+    <h2 class="section-title">1. Les acteurs</h2>
+    <div class="card">
+      <label class="field-label" for="kpiActorName">Ajouter un acteur (rôle plutôt que nom de personne)</label>
+      <input type="text" id="kpiActorName" maxlength="40" placeholder="Ex : Managers de proximité" onkeydown="if(event.key==='Enter'){event.preventDefault();kpiAddActor();}">
+      <div class="row-btns"><button class="btn small" onclick="kpiAddActor()">Ajouter</button><button class="btn ghost small" onclick="kpiFromConstel()">Reprendre les acteurs de la constellation</button></div>
+      <div id="kpiActors" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+    </div>
+
+    <h2 class="section-title">2. Les indicateurs</h2>
+    <div id="kpiList"></div>
+    <div class="row-btns"><button class="btn" onclick="kpiAdd()">+ Ajouter un indicateur</button></div>
+
+    <h2 class="section-title">3. La carte des indicateurs</h2>
+    <div class="card" id="kpiMap"></div>
+    <div class="card" id="kpiQuestions"></div>
+    <div class="row-btns">
+      <button class="btn" onclick="kpiToAgent()">Envoyer à l'identification des boucles <span class="ia-badge">IA</span></button>
+      <button class="btn ghost small" onclick="kpiCopy()">📋 Copier</button>
+      <button class="btn ghost small" onclick="kpiClear()">Tout effacer</button>
+    </div>
+    <textarea id="kpiOut" class="md-box" rows="8" readonly style="display:none;margin-top:10px"></textarea>
+
+    <details class="book-box"><summary>Lecture Watzlawick, limites et fiabilité</summary>
+      <p><strong>Lecture Watzlawick (hypothèses) :</strong> un indicateur devenu objectif peut nourrir la <em>tentative de solution qui entretient le problème</em> : on agit sur le chiffre plutôt que sur ce qu'il signale, c'est « plus de la même chose » (changement 1). Relire l'indicateur comme un message sur le système, et se demander quelle règle il installe, ouvre la voie à un changement 2.</p>
+      <p style="margin-top:8px"><strong>Repère connu :</strong> la loi de Goodhart, souvent résumée ainsi : un indicateur qui devient un objectif tend à perdre sa valeur de mesure. À utiliser comme question, pas comme verdict.</p>
+      <p style="margin-top:8px"><strong>Ce que la carte ne dit pas :</strong> les questions proposées sont calculées à partir de vos choix (cases cochées) ; ce sont des pistes à vérifier avec les acteurs eux-mêmes, pas des conclusions.</p>
+      <p style="margin-top:8px"><strong>Comment augmenter la fiabilité :</strong> environ 50 % (jugement non mesuré). Confronter la carte aux données réelles (évolution du chiffre dans le temps), la faire relire par les contributeurs <em>et</em> par les impactés, et noter les désaccords plutôt que de les trancher.</p>
+      <p style="margin-top:8px"><strong>Données :</strong> l'atelier est enregistré dans ce navigateur (comme la série d'ateliers) ; il n'est pas inclus dans l'export des sujets. Copiez-le pour le garder ailleurs.</p>
+    </details>
+  </section>
+
   <section class="screen" id="screen-interroger">
     <h2 class="section-title">17 — Interroger le système (questionnaire du coach)</h2>
     <div class="card"><p>Ce questionnaire sert à <strong>formuler des hypothèses sur le système, pas à le juger</strong>. Huit parties : identification, boucles, acteurs, Crozier, culture, constellation, introspection du coach, schémas de répétition. Choisis 2 ou 3 questions par partie : un entretien d'environ 60 à 90 minutes (repère à ajuster) ne permet pas de tout poser.</p>
@@ -1726,7 +1777,7 @@ html #actorPage .book-box{margin-bottom:10px}
     <div class="card"><p><strong>1.</strong> Ouvrir l'écran 16 et un seul des dix blocs. <strong>2.</strong> Partir d'une situation réelle. <strong>3.</strong> Chacun choisit sa figure. <strong>4.</strong> Discuter lumière, ombre et levier, ou remplir la grille 4 colonnes (1, 2, 3, 4) ; les lignes libres ne sont pas enregistrées. <strong>5.</strong> Choisir un essai réversible.</p></div>
 
     <h2 class="section-title">Nouveautés de cette version (V33.2026.12.05.16.47)</h2>
-    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d'icône, de logo et d'image d'accueil ; le fond reprend l'ambiance d'une carte de randonnée (courbes de niveau, quadrillage, barre d'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé en trois phases : Écouter, Comprendre, Activer, comme les trois boutons de l'accueil. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à l'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>
+    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d'icône, de logo et d'image d'accueil ; le fond reprend l'ambiance d'une carte de randonnée (courbes de niveau, quadrillage, barre d'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à l'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>
     <div class="card"><p><strong>Écouter · Comprendre · Activer (renommage) :</strong> les trois phases s'appellent désormais Écouter (ex-Découvrir), Comprendre (ex-Designer) et Activer (ex-Déclencher) : image de l'accueil, cube, écran 18, aide et menu. Les sous-titres des phases ont été reformulés par moi (Écouter : entendre la demande, les acteurs, le système ; Comprendre : relire, puis choisir une série d'ateliers ; Activer : lancer la série, observer, relire) : à valider. Le contenu des cases n'a pas changé.</p>
     <p style="margin-top:8px"><strong>Icônes (nouveau) :</strong> chaque carte a son icône : 9 cartes de boucles, 2 exercices, 12 archétypes, 9 cartes Enfant, 25 personas, 25 films, 25 Star Wars, 16 types MBTI, plus deux nouveaux blocs de l'écran 16 : « 11. Cartes animaux (12) » et « 12. Personas de dessin animé (25) ». Chaque section (écrans 16 et 19) a un pictogramme. Les icônes des archétypes, personas, Enfant, animaux et dessins animés viennent de ton jeu de cartes (canvas Design) ; celles des boucles, exercices, films, Star Wars et MBTI sont mes choix, à ajuster. L'affichage des emojis dépend de l'appareil.</p></div>
 
@@ -2114,32 +2165,36 @@ let activeCaseId = null; // sujet actif : les résultats s'y enregistrent direct
 const RAIL_ITEMS = [
   {key:'home', icon:'🏠', num:'', label:'Accueil'},
   {sep:true},
-  {head:'Écouter'},
+  {head:'Écouter et comprendre'},
+  {sub:'La demande'},
   {key:'demande', icon:'🎯', num:'0', label:'Cadrage demande', ia:true},
   {key:'formulation', icon:'📋', num:'1', label:'Formulation'},
-  {key:'skill-stakeholders', icon:'🗺️', num:'', label:'Acteurs : cartes', ia:true},
-  {key:'constel', icon:'✳️', num:'', label:'Acteurs : constellations'},
+  {sub:'Diagnostics'},
   {key:'skill-ishikawa', icon:'🔍', num:'2', label:'Analyse causale', ia:true},
   {key:'diag', icon:'🧭', num:'3', label:'Diagnostic', ia:true},
   {key:'skill-diag-ai', icon:'🧠', num:'5', label:'Diagnostic IA', ia:true},
   {key:'skill-schutz-watzlawick', icon:'🌍', num:'9', label:'Schütz', ia:true},
   {key:'skill-crozier-watzlawick', icon:'🏛️', num:'10', label:'Crozier', ia:true},
-  {key:'interroger', icon:'❓', num:'17', label:'Interroger le système'},
+  {sub:'Acteurs'},
+  {key:'skill-stakeholders', icon:'🗺️', num:'', label:'Cartes des acteurs', ia:true},
+  {key:'constel', icon:'✳️', num:'', label:'Constellations'},
+  {sub:'Boucles et figures'},
   {key:'toutes', icon:'🗃️', num:'19', label:'Toutes les cartes'},
-  {key:'cartes', icon:'🃏', num:'', label:'Boucles : cartes'},
-  {key:'skill-boucles', icon:'🔁', num:'', label:'Boucles : identification', ia:true},
+  {key:'cartes', icon:'🃏', num:'', label:'Cartes + explication'},
+  {key:'skill-boucles', icon:'🔁', num:'', label:'Identification des boucles', ia:true},
   {key:'arch', icon:'🎴', num:'16', label:'Archétypes & personas'},
-  {sep:true},
-  {head:'Comprendre'},
+  {sub:'Relire'},
+  {key:'interroger', icon:'❓', num:'17', label:'Interroger le système'},
   {key:'reframe', icon:'🔄', num:'4', label:'Recadrage'},
-  {key:'ateliers', icon:'🧩', num:'18', label:'Série d\'ateliers'},
-  {key:'u', icon:'∪', num:'15', label:'Parcours en U'},
   {sep:true},
   {head:'Activer'},
+  {key:'ateliers', icon:'🧩', num:'18', label:'Série d\'ateliers'},
+  {key:'kpi', icon:'📈', num:'', label:'Atelier indicateurs'},
+  {key:'skill-boucles-actions', icon:'🧪', num:'', label:'Actions à tester', ia:true},
   {key:'skill-paradox-design', icon:'🎭', num:'7', label:'Interv. paradoxale', ia:true},
-  {key:'skill-boucles-actions', icon:'🧪', num:'', label:'Boucles : actions', ia:true},
-  {sep:true},
+  {key:'u', icon:'∪', num:'15', label:'Parcours en U'},
   {key:'cases', icon:'🗂️', num:'', label:'Sujets'},
+  {sep:true},
   {key:'settings', icon:'⚙️', num:'', label:'Réglages IA'},
   {key:'help', icon:'❔', num:'', label:'Aide'}
 ];
@@ -2159,7 +2214,7 @@ function rememberScroll(){
 function renderTabs(){
   document.getElementById('rail').innerHTML =
     `<button class="rail-toggle" id="railToggle" onclick="toggleRail()" aria-label="Déplier ou replier la navigation">☰</button>` +
-    RAIL_ITEMS.map(t => t.sep ? '<div class="rail-sep"></div>' : t.head ? `<div class="rail-head">${t.head}</div>` :
+    RAIL_ITEMS.map(t => t.sep ? '<div class="rail-sep"></div>' : t.head ? `<div class="rail-head">${t.head}</div>` : t.sub ? `<div class="rail-sub">${t.sub}</div>` :
       `<button class="rail-item" data-key="${t.key}" onclick="tabClick('${t.key}')" aria-label="${t.num ? t.num + ' — ' : ''}${t.label}"><span class="ri-ico">${t.icon}</span><span class="ri-num">${t.num || ''}</span><span class="ri-label">${t.label}${t.ia ? ' <span class="ia-badge">IA</span>' : ''}</span><span class="tab-dot" style="display:none;"></span></button>`
     ).join('');
 }
@@ -2188,6 +2243,7 @@ function tabHasContent(key){
   if(key==='u') return uHasContent();
   if(key==='interroger') return iqHasContent();
   if(key==='ateliers') return wsHasContent();
+  if(key==='kpi') return kpiHasContent();
   if(key==='constel') return coTokens.length > 0 || !!document.getElementById('coObs').value.trim();
   if(key.startsWith('skill-')){
     if(activeSkill && activeSkill.id===key){
@@ -2269,6 +2325,7 @@ function goTo(name, skipRemember){
   if(name==='constel') coRender();
   if(name==='interroger') renderInterroger();
   if(name==='ateliers') renderAteliers();
+  if(name==='kpi') renderKpi();
   if(name==='toutes') renderToutes();
   if(name==='home'){ refreshHomeCount(); renderHomeSkillsTiles(); }
   if(['home','cases','case-detail','new-case'].includes(name)) refreshActiveCaseSelect();
@@ -4645,6 +4702,208 @@ async function coToAgent(){
   ['pointerup','pointercancel'].forEach(n => b.addEventListener(n, () => coDrag = null));
 })();
 
+/* ============ ATELIER INDICATEURS (ajouté par le site : outils/atelier-kpi/) ============ */
+titles.kpi = ['Atelier indicateurs', 'Relier les KPI aux boucles et aux acteurs'];
+const KPI_ROLES = [
+  ['', '— rôle dans la boucle —'],
+  ['signal', 'Signal : il montre l\'état du système'],
+  ['objectif', 'Objectif : une cible à atteindre'],
+  ['ressource', 'Ressource : ce qui s\'accumule ou s\'épuise'],
+  ['correctif', 'Correctif : il mesure une action de réparation'],
+  ['delai', 'Délai : il réagit tard aux actions'],
+  ['flou', 'Je ne sais pas encore']
+];
+let kpiState = {actors:[], kpis:[]}, kpiLoaded = false, kpiClearArmed = false, kpiSeq = 0;
+function kpiStrip(h){ const d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').trim(); }
+function kpiLoop(i){ return BOUCLES.cards[i]; }
+function kpiLoopName(i){ return kpiStrip(kpiLoop(i).title).replace(/^\d+\.\s*/, ''); }
+function kpiId(){ kpiSeq++; return 'k' + Date.now().toString(36) + kpiSeq; }
+async function kpiLoad(){
+  if(kpiLoaded) return;
+  const v = await storeGet('kpi:state');
+  if(v && typeof v === 'object') kpiState = {actors: Array.isArray(v.actors) ? v.actors : [], kpis: Array.isArray(v.kpis) ? v.kpis : []};
+  kpiLoaded = true;
+}
+function kpiSave(){ storeSet('kpi:state', kpiState); }
+function kpiHasContent(){ return kpiState.actors.length > 0 || kpiState.kpis.length > 0; }
+function kpiNew(){ return {id:kpiId(), name:'', measure:'', values:'', contrib:[], impact:[], loops:[], role:'', effect:''}; }
+function kpiActor(id){ return kpiState.actors.find(a => a.id === id); }
+
+/* --- Acteurs --- */
+function kpiAddActor(name){
+  const el = document.getElementById('kpiActorName');
+  const n = (name !== undefined ? name : el.value).trim();
+  if(!n){ showToast('Écris d\'abord le nom du rôle'); return; }
+  if(kpiState.actors.some(a => a.n.toLowerCase() === n.toLowerCase())){ showToast('Cet acteur est déjà dans la liste'); return; }
+  kpiState.actors.push({id:kpiId(), n});
+  if(name === undefined) el.value = '';
+  kpiSave(); kpiRender(); updateTabs();
+}
+function kpiRemoveActor(id){
+  kpiState.actors = kpiState.actors.filter(a => a.id !== id);
+  kpiState.kpis.forEach(k => { k.contrib = k.contrib.filter(x => x !== id); k.impact = k.impact.filter(x => x !== id); });
+  kpiSave(); kpiRender(); updateTabs();
+}
+function kpiFromConstel(){
+  const names = (typeof coTokens !== 'undefined' ? coTokens : []).map(t => t.n).filter(n => n && n !== 'Moi');
+  if(!names.length){ showToast('La constellation est vide (écran Constellations)'); return; }
+  let added = 0;
+  names.forEach(n => { if(!kpiState.actors.some(a => a.n.toLowerCase() === n.toLowerCase())){ kpiState.actors.push({id:kpiId(), n}); added++; } });
+  kpiSave(); kpiRender(); updateTabs();
+  showToast(added ? added + ' acteur(s) repris de la constellation' : 'Ces acteurs sont déjà dans la liste');
+}
+
+/* --- Indicateurs --- */
+function kpiAdd(){ kpiState.kpis.push(kpiNew()); kpiSave(); kpiRender(); updateTabs();
+  const l = document.querySelectorAll('#kpiList .kpi-card'); if(l.length) l[l.length-1].querySelector('input').focus(); }
+function kpiDel(i){ kpiState.kpis.splice(i, 1); kpiSave(); kpiRender(); updateTabs(); }
+function kpiField(i, f, el){ kpiState.kpis[i][f] = el.value; kpiSave(); kpiRenderMap(); updateTabs(); }
+function kpiToggle(i, list, v){
+  const arr = kpiState.kpis[i][list], j = arr.indexOf(v);
+  if(j >= 0) arr.splice(j, 1); else arr.push(v);
+  kpiSave(); kpiRender();
+}
+
+function kpiChips(i, list, opts){
+  const sel = kpiState.kpis[i][list];
+  if(!opts.length) return '<p style="font-size:.84rem;color:var(--muted)">Ajoute d\'abord des acteurs (étape 1).</p>';
+  return '<div style="display:flex;flex-wrap:wrap;gap:6px">' + opts.map(o => {
+    const on = sel.indexOf(o.v) >= 0;
+    return `<button type="button" class="chip${on ? ' on' : ''}" aria-pressed="${on}" onclick="kpiToggle(${i},'${list}',${typeof o.v === 'number' ? o.v : "'" + o.v + "'"})">${escapeHtml(o.t)}</button>`;
+  }).join('') + '</div>';
+}
+function kpiRender(){
+  const ab = document.getElementById('kpiActors');
+  if(!ab) return;
+  ab.innerHTML = kpiState.actors.length
+    ? kpiState.actors.map(a => `<span class="chip on" style="cursor:default">${escapeHtml(a.n)} <button type="button" onclick="kpiRemoveActor('${a.id}')" aria-label="Retirer ${escapeHtml(a.n)}" style="border:0;background:transparent;cursor:pointer;font-weight:700;color:inherit">×</button></span>`).join('')
+    : '<p style="font-size:.84rem;color:var(--muted)">Aucun acteur pour l\'instant.</p>';
+  const actorOpts = kpiState.actors.map(a => ({v:a.id, t:a.n}));
+  const loopOpts = BOUCLES.cards.map((c, j) => ({v:j, t:kpiLoopName(j)}));
+  const list = document.getElementById('kpiList');
+  if(!kpiState.kpis.length){
+    list.innerHTML = '<div class="card"><p>Aucun indicateur. Ajoute ceux que l\'équipe suit vraiment (5 à 8 au plus), ou regarde l\'exemple fictif.</p></div>';
+  } else list.innerHTML = kpiState.kpis.map((k, i) => {
+    const loopsTxt = k.loops.map(j => { const c = kpiLoop(j);
+      return `<li><strong>${escapeHtml(kpiLoopName(j))}</strong> — ${escapeHtml(kpiStrip(c.q))} <em>(${escapeHtml(kpiStrip(c.w))})</em></li>`; }).join('');
+    return `<div class="card kpi-card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong style="font-size:1.02rem">📈 Indicateur ${i+1}</strong><button class="btn ghost small" onclick="kpiDel(${i})">Retirer</button></div>
+      <label class="field-label" for="kpin_${k.id}">Nom de l'indicateur</label>
+      <input type="text" id="kpin_${k.id}" value="${escapeHtml(k.name)}" oninput="kpiField(${i},'name',this)" placeholder="Ex : délai moyen de traitement des demandes">
+      <label class="field-label" for="kpim_${k.id}">Ce qu'il mesure, et comment il est calculé</label>
+      <textarea id="kpim_${k.id}" rows="2" oninput="kpiField(${i},'measure',this)">${escapeHtml(k.measure)}</textarea>
+      <label class="field-label" for="kpiv_${k.id}">Cible et valeur actuelle (si connues)</label>
+      <input type="text" id="kpiv_${k.id}" value="${escapeHtml(k.values)}" oninput="kpiField(${i},'values',this)" placeholder="Ex : cible 48 h ; aujourd'hui 72 h">
+      <p class="field-label" style="margin-top:10px">Contributeurs : qui fait bouger ce chiffre ?</p>${kpiChips(i, 'contrib', actorOpts)}
+      <p class="field-label" style="margin-top:10px">Impactés : qui en subit les effets ?</p>${kpiChips(i, 'impact', actorOpts)}
+      <p class="field-label" style="margin-top:10px">Boucles systémiques où il joue</p>${kpiChips(i, 'loops', loopOpts)}
+      ${loopsTxt ? '<ul style="margin:8px 0 0 18px;font-size:.88rem">' + loopsTxt + '</ul>' : ''}
+      <label class="field-label" for="kpir_${k.id}">Son rôle dans la boucle</label>
+      <select id="kpir_${k.id}" onchange="kpiField(${i},'role',this)">${KPI_ROLES.map(r => `<option value="${r[0]}"${k.role === r[0] ? ' selected' : ''}>${escapeHtml(r[1])}</option>`).join('')}</select>
+      <label class="field-label" for="kpie_${k.id}">Comportements induits : que fait-on pour faire bouger ce chiffre ? Qu'est-ce que cela évite de regarder ?</label>
+      <textarea id="kpie_${k.id}" rows="2" oninput="kpiField(${i},'effect',this)">${escapeHtml(k.effect)}</textarea>
+    </div>`;
+  }).join('');
+  kpiRenderMap();
+}
+
+/* --- Carte et questions --- */
+function kpiLabel(k, i){ return (k.name || '').trim() || ('Indicateur ' + (i+1)); }
+function kpiQuestionsList(){
+  const Q = [], K = kpiState.kpis, A = kpiState.actors;
+  K.forEach((k, i) => {
+    const n = '« ' + kpiLabel(k, i) + ' »';
+    if(!k.contrib.length) Q.push(n + ' : personne n\'est noté comme contributeur. Qui peut réellement le faire bouger ?');
+    if(!k.impact.length) Q.push(n + ' : personne n\'est noté comme impacté. Qui vit les effets de ce chiffre au quotidien ?');
+    if(k.contrib.length && k.impact.length && !k.contrib.some(x => k.impact.includes(x)))
+      Q.push(n + ' : ceux qui le font bouger ne sont pas ceux qui en subissent les effets. Les impactés ont-ils voix au chapitre ?');
+    if(!k.loops.length) Q.push(n + ' : il n\'est relié à aucune boucle. Que se passe-t-il quand il se dégrade, puis quand on réagit ?');
+    if(k.role === 'objectif' && k.loops.includes(4)) Q.push(n + ' : objectif dans une boucle « Écart au standard ». La cible a-t-elle déjà été baissée sans le dire ?');
+    if(k.role === 'correctif' && (k.loops.includes(6) || k.loops.includes(7))) Q.push(n + ' : il mesure un correctif. Mesure-t-on aussi la solution de fond, ou seulement le soulagement ?');
+    if(k.role === 'objectif' && !k.effect.trim()) Q.push(n + ' : c\'est un objectif, mais les comportements qu\'il induit ne sont pas décrits. Que fait-on pour l\'atteindre ?');
+    if(k.loops.includes(8) || k.role === 'delai') Q.push(n + ' : il réagit avec retard. Que faisons-nous pendant le délai, et à quelle fréquence le regardons-nous ?');
+  });
+  A.forEach(a => {
+    const imp = K.filter(k => k.impact.includes(a.id)).length, con = K.filter(k => k.contrib.includes(a.id)).length;
+    if(imp >= 2 && con === 0) Q.push('« ' + a.n + ' » subit ' + imp + ' indicateurs sans contribuer à aucun. Qu\'est-ce que cela produit chez eux ?');
+    if(K.length && imp === 0 && con === 0) Q.push('« ' + a.n + ' » n\'est relié à aucun indicateur. Est-il absent du tableau de bord, ou de la situation ?');
+  });
+  const used = new Set(); K.forEach(k => k.loops.forEach(j => used.add(j)));
+  used.forEach(j => { const ks = K.filter(k => k.loops.includes(j)); if(ks.length >= 2) Q.push(ks.length + ' indicateurs jouent dans « ' + kpiLoopName(j) + ' ». Ils se renforcent ou se contredisent ?'); });
+  return Q;
+}
+function kpiRenderMap(){
+  const box = document.getElementById('kpiMap'), qb = document.getElementById('kpiQuestions');
+  if(!box) return;
+  const K = kpiState.kpis, A = kpiState.actors;
+  if(!K.length){ box.innerHTML = '<p>La carte apparaîtra quand tu auras ajouté des indicateurs.</p>'; qb.innerHTML = ''; return; }
+  const cell = (k, a) => { const c = k.contrib.includes(a.id), m = k.impact.includes(a.id);
+    return c && m ? '<td style="text-align:center"><strong>C + I</strong></td>' : c ? '<td style="text-align:center">C</td>' : m ? '<td style="text-align:center">I</td>' : '<td></td>'; };
+  const th = 'style="text-align:left;padding:4px 8px;border-bottom:1px solid var(--line)"';
+  let h = '<p style="font-size:.86rem;color:var(--muted)">C = contribue (fait bouger le chiffre) · I = impacté (en subit les effets)</p><div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:.88rem;width:100%"><thead><tr><th ' + th + '>Indicateur</th>' +
+    A.map(a => '<th ' + th + '>' + escapeHtml(a.n) + '</th>').join('') + '<th ' + th + '>Boucles</th><th ' + th + '>Rôle</th></tr></thead><tbody>';
+  K.forEach((k, i) => { h += '<tr style="border-bottom:1px solid var(--line)"><td style="padding:4px 8px"><strong>' + escapeHtml(kpiLabel(k, i)) + '</strong></td>' + A.map(a => cell(k, a)).join('') +
+    '<td style="padding:4px 8px">' + (k.loops.map(j => escapeHtml(kpiLoopName(j))).join(', ') || '—') + '</td><td style="padding:4px 8px">' + escapeHtml((KPI_ROLES.find(r => r[0] === k.role) || ['', ''])[1].split(' :')[0].replace(/^—.*/, '') || '—') + '</td></tr>'; });
+  box.innerHTML = h + '</tbody></table></div>';
+  const Q = kpiQuestionsList();
+  qb.innerHTML = '<p><strong>Questions à poser en atelier</strong> (calculées à partir de tes choix : des pistes, pas des conclusions)</p>' +
+    (Q.length ? '<ul style="margin:6px 0 0 18px">' + Q.map(q => '<li style="margin-bottom:4px">' + escapeHtml(q) + '</li>').join('') + '</ul>' : '<p>Aucune question particulière pour l\'instant.</p>');
+}
+
+/* --- Texte, IA, exemple, effacement --- */
+function kpiText(){
+  const L = ['Atelier indicateurs : relier les KPI aux boucles et aux acteurs'], A = kpiState.actors;
+  const nm = ids => ids.map(id => (kpiActor(id) || {n:'?'}).n).join(', ') || 'non renseigné';
+  if(A.length) L.push('Acteurs : ' + A.map(a => a.n).join(', '));
+  kpiState.kpis.forEach((k, i) => {
+    L.push('\n' + (i+1) + '. ' + kpiLabel(k, i));
+    if(k.measure.trim()) L.push('   Mesure : ' + k.measure.trim());
+    if(k.values.trim()) L.push('   Cible et valeur : ' + k.values.trim());
+    L.push('   Contributeurs : ' + nm(k.contrib));
+    L.push('   Impactés : ' + nm(k.impact));
+    L.push('   Boucles : ' + (k.loops.map(kpiLoopName).join(', ') || 'non renseigné'));
+    if(k.role) L.push('   Rôle dans la boucle : ' + (KPI_ROLES.find(r => r[0] === k.role) || ['', k.role])[1]);
+    if(k.effect.trim()) L.push('   Comportements induits : ' + k.effect.trim());
+  });
+  const Q = kpiQuestionsList();
+  if(Q.length){ L.push('\nQuestions à poser (calculées, à vérifier) :'); Q.forEach(q => L.push('- ' + q)); }
+  return L.join('\n');
+}
+async function kpiCopy(){ if(!kpiState.kpis.length){ showToast('Aucun indicateur à copier'); return; } await uCopy(kpiText(), 'kpiOut'); }
+async function kpiToAgent(){
+  if(!kpiState.kpis.length){ showToast('Ajoute au moins un indicateur'); return; }
+  if(skillRunning){ showToast('Un agent est en cours d’analyse — attends la fin'); return; }
+  const t = 'Voici les indicateurs (KPI) suivis, reliés aux acteurs et aux boucles. Lis-les comme un espace de compréhension du système : quelles boucles ces indicateurs entretiennent-ils, quels comportements induisent-ils, où peut se loger « plus de la même chose », et quel indicateur d\'apprentissage proposer ?\n\n' + kpiText();
+  await openSkill('skill-boucles');
+  const i = document.getElementById('skillInput');
+  i.value = i.value.trim() ? i.value.trim() + '\n\n' + t : t;
+  i.scrollIntoView({block:'center'}); updateTabs(); showToast('Indicateurs ajoutés — relis avant de lancer l’agent');
+}
+function kpiExample(){
+  if(kpiHasContent() && !confirm('Remplacer ton atelier par l\'exemple fictif ?')) return;
+  const a = ['Direction', 'Managers de proximité', 'Équipe support', 'Clients'].map(n => ({id:kpiId(), n}));
+  const [dir, man, sup, cli] = a.map(x => x.id);
+  kpiState = {actors:a, kpis:[
+    {id:kpiId(), name:'Délai moyen de traitement des tickets', measure:'Temps entre l\'ouverture et la clôture d\'un ticket', values:'Cible 48 h ; aujourd\'hui 72 h', contrib:[sup, man], impact:[cli, sup], loops:[6, 7], role:'objectif', effect:'On clôt vite les tickets ; certains sont rouverts quelques jours plus tard.'},
+    {id:kpiId(), name:'Taux de tickets rouverts', measure:'Part des tickets rouverts dans les 15 jours', values:'Non suivi jusqu\'ici', contrib:[sup], impact:[cli], loops:[7], role:'signal', effect:''},
+    {id:kpiId(), name:'Satisfaction client', measure:'Note moyenne de l\'enquête trimestrielle', values:'Cible 8/10 ; aujourd\'hui 6,9', contrib:[sup, man], impact:[dir], loops:[4, 8], role:'signal', effect:'La cible a été ramenée de 8,5 à 8 l\'an dernier.'},
+    {id:kpiId(), name:'Heures de formation de l\'équipe', measure:'Heures par personne et par trimestre', values:'Aujourd\'hui 2 h', contrib:[man, dir], impact:[sup], loops:[0], role:'ressource', effect:'Reportées quand la charge monte.'}
+  ]};
+  kpiSave(); kpiRender(); updateTabs(); showToast('Exemple fictif chargé');
+}
+function kpiClear(){
+  if(!kpiHasContent()){ showToast('Rien à effacer'); return; }
+  if(!kpiClearArmed){ kpiClearArmed = true; showToast('Touche encore « Tout effacer » pour confirmer'); setTimeout(() => { kpiClearArmed = false; }, 5000); return; }
+  kpiClearArmed = false; kpiState = {actors:[], kpis:[]}; kpiSave(); kpiRender(); updateTabs(); showToast('Atelier effacé');
+}
+async function kpiAddToSerie(){
+  await wsLoad();
+  if(wsState.order.indexOf('a6') >= 0){ showToast('A6 est déjà dans ta série'); return; }
+  wsState.order.push('a6'); wsSave(); updateTabs(); showToast('A6 · Nos indicateurs ajouté à ta série');
+}
+async function renderKpi(){ await kpiLoad(); kpiRender(); }
+kpiLoad().then(() => updateTabs());
+
 /* ============ INIT ============ */
 renderCrozierForm();
 renderDiagForm();
@@ -4825,7 +5084,9 @@ const WS_LIST = [
  {id:'a2', name:'A2 · Comment on se voit', q:'Comment nous voyons-nous ?', mod:'Réflexion collective', out:'Image partagée de la situation actuelle', intent:'Obtenir une image partagée de la situation actuelle, dite avec les mots des participants.'},
  {id:'a3', name:'A3 · Le bateau', q:'Où voulons-nous aller ? Quelles sont nos ancres ?', mod:'Cadre standard du « bateau »', out:'Actions de transformation identifiées', intent:'Faire émerger le cap souhaité, les ancres qui retiennent, et des actions de transformation identifiées.'},
  {id:'a4', name:'A4 · Notre temps', q:'Dans quelles activités voulons-nous passer du temps (résolution de problèmes, bons de commande…) ? Comment s\'y prendre ?', mod:'Explicitation par les participants', out:'Choix de temps à consacrer au changement', intent:'Obtenir un choix explicite du temps à consacrer au changement, pour sortir du cercle « je n\'ai pas le temps ».'},
- {id:'a5', name:'A5 · Laisser de la place', q:'Qu\'abandonne-t-on complètement ? Que fait-on moins ? plus ? Qu\'apprend-on de nouveau ?', mod:'Quatre cases, appliquées aux activités et aux comportements', out:'Renoncements et engagements explicites', intent:'Obtenir des renoncements et des engagements explicites, chacun avec un responsable, une date et un point de suivi.'}
+ {id:'a5', name:'A5 · Laisser de la place', q:'Qu\'abandonne-t-on complètement ? Que fait-on moins ? plus ? Qu\'apprend-on de nouveau ?', mod:'Quatre cases, appliquées aux activités et aux comportements', out:'Renoncements et engagements explicites', intent:'Obtenir des renoncements et des engagements explicites, chacun avec un responsable, une date et un point de suivi.'},
+ {id:'a6', name:'A6 · Nos indicateurs', q:'Que nous font faire nos indicateurs ? Qui les fait bouger, qui en subit les effets ?', mod:'Carte des indicateurs reliée aux acteurs et aux boucles (écran Atelier indicateurs)', out:'Indicateurs relus comme messages sur le système ; un indicateur à observer autrement', intent:'Relier chaque indicateur aux acteurs (contributeurs, impactés) et aux boucles systémiques, pour faire des indicateurs un espace de compréhension du système.'},
+
 ];
 let wsState = {order:[], intent:{}, dur:{}, ctx:''}, wsLoaded = false, wsClearArmed = false;
 async function wsLoad(){ if(wsLoaded) return; const v = await storeGet('ws:state'); if(v && typeof v==='object') wsState = Object.assign({order:[], intent:{}, dur:{}, ctx:''}, v); wsLoaded = true; }
