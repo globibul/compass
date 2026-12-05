@@ -1,5 +1,6 @@
 // Service worker : met l'application en cache pour un usage hors ligne.
-const CACHE = 'boussole-v1';
+// Changer ce nom à chaque version pour renouveler le cache hors ligne.
+const CACHE = 'boussole-V2.2026.12.05.16.09';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

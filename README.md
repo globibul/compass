@@ -1,8 +1,9 @@
 # Boussole
 
-Application web de boussole : elle affiche votre cap en temps réel grâce au magnétomètre du téléphone.
+- `compass/` : l'application (HTML, CSS, JavaScript, sans serveur ni base de données).
+- [DEPLOIEMENT.md](DEPLOIEMENT.md) : mise en ligne automatique sur l'hébergeur (Gandi) par SFTP, même mécanisme que le dépôt `yoga`.
 
-Site : https://globibul.github.io/compass/ (une fois GitHub Pages activé, voir plus bas)
+Version : **V2.2026.12.05.16.09**
 
 ## Fonctionnalités
 
@@ -15,32 +16,38 @@ Site : https://globibul.github.io/compass/ (une fois GitHub Pages activé, voir 
 ## Limites
 
 - Il faut un appareil équipé d'un magnétomètre (téléphone ou tablette) ; la plupart des ordinateurs n'en ont pas.
-- La page doit être servie en HTTPS (c'est le cas de GitHub Pages).
+- La page doit être servie en **https**.
 - Le cap est approximatif et peut être faussé par des objets métalliques ou un capteur mal calibré.
 
-## Structure
+## Contenu du dossier `compass/`
 
-```
-site/                      fichiers publiés
-  index.html
-  style.css
-  app.js                   logique de la boussole
-  sw.js                    service worker (hors ligne)
-  manifest.webmanifest
-  icon.svg
-.github/workflows/pages.yml  déploiement automatique sur GitHub Pages
-```
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Page de l'application, numéro de version en bas |
+| `style.css` | Mise en forme |
+| `app.js` | Lecture des capteurs, calcul du cap, affichage |
+| `sw.js` | Cache hors ligne (le nom du cache contient le numéro de version) |
+| `manifest.webmanifest`, `icon.svg` | Installation sur l'écran d'accueil |
 
-## Déploiement
+## Nouvelle version
 
-Chaque push sur `main` publie le dossier `site/` via GitHub Actions.
+Format : `VX.Année.mois.jour.heure.minute`. Changez le numéro à trois endroits :
 
-Activation (une seule fois) : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+1. `compass/index.html` (ligne « Version … » en bas de page)
+2. `compass/sw.js` (constante `CACHE`, pour que les téléphones récupèrent la nouvelle version)
+3. le haut de ce README, et ajoutez une ligne à l'historique.
 
-## Tester en local
+## Aperçu sur votre ordinateur
 
 ```bash
-cd site && python3 -m http.server 8000
+cd compass && python3 -m http.server 8000
 ```
 
-Puis ouvrir http://localhost:8000 (les navigateurs considèrent `localhost` comme sécurisé, mais un ordinateur n'aura en général pas de capteur de boussole).
+Puis ouvrir http://localhost:8000 (un ordinateur n'aura en général pas de capteur de boussole).
+
+## Historique
+
+| Version | Changements |
+|---|---|
+| V2.2026.12.05.16.09 | Déploiement SFTP vers Gandi (même mécanisme que `yoga`) à la place de GitHub Pages ; dossier `site/` renommé `compass/` ; numéro de version affiché |
+| V1.2026.12.05.15.51 | Première version : boussole, position GPS, hors ligne, déploiement GitHub Pages |

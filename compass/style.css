@@ -148,3 +148,5 @@ button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .dial { transition: none !important; }
 }
+
+.version { margin: auto 0 0; font-size: .75rem; color: var(--muted); }
