@@ -66,6 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V33.2026.12.05.16.47 (artefact), site du 05/12 à 19h51 | Mode clair par défaut, même si l'ordinateur est réglé en sombre ; bouton 🌙 / ☀️ dans la barre du haut (choix gardé dans le navigateur) |
 | V33.2026.12.05.16.47 (artefact), site du 05/12 à 19h48 | Fond de carte blanc (mode clair), comme une carte IGN, courbes de niveau conservées |
 | V33.2026.12.05.16.47 (artefact), site du 05/12 à 18h40 | Écran 16 réorganisé : introduction illustrée, puis Série Enfant, Cartes archétypes, Personas en entreprise ; trois exemples d'atelier pour 25 personnes (grande entreprise, Star Wars, hôpital) ; grille 4 colonnes lue avec le yin et le yang |
 | V33.2026.12.05.16.47 (artefact), site du 05/12 à 18h25 | Menu en deux temps : « Écouter et comprendre » (sous-titres La demande, Diagnostics, Acteurs, Boucles et figures, Relire) puis « Activer » ; nouvel **Atelier indicateurs** (KPI reliés aux acteurs contributeurs et impactés et aux boucles systémiques, carte et questions à poser, envoi à l'identification des boucles) ; atelier A6 · Nos indicateurs dans la série ; boutons de l'accueil : Comprendre → Identification des boucles, Activer → Série d'ateliers |

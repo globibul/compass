@@ -108,6 +108,10 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .back-btn:hover{background:var(--ink); color:var(--paper)}
 .back-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
 .back-btn[hidden]{display:none}
+.mode-toggle{flex-shrink:0; width:30px; height:30px; border-radius:50%; border:1.5px solid var(--line); background:var(--panel); font-size:.95rem; line-height:1; cursor:pointer; padding:0}
+.mode-toggle:hover{border-color:var(--ink)}
+.mode-toggle:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.mode-toggle[hidden]{display:none}
 /* Écran 16 : introduction, exemples d'atelier, yin-yang */
 .ar-intro-list{list-style:none; margin:8px 0 0; padding:0}
 .ar-intro-list li{margin:4px 0; padding-left:2px}
@@ -286,6 +290,18 @@ s = s[:_a] + sec + s[_b:]
 
 rep("Ouvrir l'écran 16 et un seul des dix blocs.", "Ouvrir l'écran 16 (lire d'abord l'introduction) et un seul bloc.")
 
+# 3 sexies. Mode clair par défaut, et bouton 🌙 / ☀️ dans la barre du haut ----------------
+rep("let themeSettings = {mode:'auto',", "let themeSettings = {mode:'light',")
+rep('    <button class="demo-toggle" id="demoToggle"',
+    '    <button class="mode-toggle" id="modeToggle" onclick="toggleLightDark()" title="Passer en mode sombre" '
+    'aria-label="Passer en mode sombre">🌙</button>\n    <button class="demo-toggle" id="demoToggle"')
+rep("  if(typeof syncNavbarHeight === 'function') syncNavbarHeight();\n  if(typeof fitLoopFigs === 'function') fitLoopFigs();\n}",
+    "  if(typeof syncNavbarHeight === 'function') syncNavbarHeight();\n  if(typeof fitLoopFigs === 'function') fitLoopFigs();\n"
+    "  const mt = document.getElementById('modeToggle');\n"
+    "  if(mt){ const d = resolved === 'dark', l = d ? 'Passer en mode clair' : 'Passer en mode sombre'; "
+    "mt.textContent = d ? '☀️' : '🌙'; mt.title = l; mt.setAttribute('aria-label', l); mt.hidden = !!fixedMode; }\n}\n"
+    "function toggleLightDark(){ setTheme('mode', document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); }")
+
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
     '    <button class="back-btn" id="backBtn" onclick="navBack()" title="Revenir à l\'écran précédent" '
@@ -352,7 +368,7 @@ rep('<h2 class="section-title">Nouveautés de cette version (' + art_version + '
     'qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d\'icône, '
     'de logo et d\'image d\'accueil ; le fond reprend l\'ambiance d\'une carte de randonnée (courbes de niveau, quadrillage, '
     'barre d\'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé '
-    'en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». L\'écran 16 commence par une introduction illustrée, puis la série Enfant, les cartes archétypes et les personas en entreprise, suivis de trois exemples d\'atelier pour 25 personnes (grande entreprise, Star Wars, hôpital) ; la grille 4 colonnes se lit avec le yin et le yang. Nouvel atelier indicateurs (KPI) relié aux acteurs et aux boucles. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
+    'en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». L\'écran 16 commence par une introduction illustrée, puis la série Enfant, les cartes archétypes et les personas en entreprise, suivis de trois exemples d\'atelier pour 25 personnes (grande entreprise, Star Wars, hôpital) ; la grille 4 colonnes se lit avec le yin et le yang. Nouvel atelier indicateurs (KPI) relié aux acteurs et aux boucles. Le site s\'ouvre en mode clair, sur un fond de carte blanc ; le bouton 🌙 / ☀️ en haut passe du clair au sombre. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
     'l\'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>')
 
 open(dst, 'w', encoding='utf-8').write(s)
