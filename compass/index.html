@@ -269,6 +269,17 @@
 .logo-badge{overflow:hidden; padding:0; background:#fff!important}
 .logo-badge img{width:100%; height:100%; display:block; border-radius:50%}
 .hero-photo{width:280px!important; height:auto!important; background:#fff; border-radius:18px; padding:10px; box-shadow:0 0 0 4px #F2C200}
+/* ===== Ambiance carte de randonnée (style Compas) : courbes de niveau, quadrillage, bandeau de couverture, barre d'échelle ===== */
+html[data-palette="compas"] body{background-image:url(images/topo-clair.svg); background-size:800px; background-attachment:fixed}
+html[data-palette="compas"][data-mode="dark"] body{background-image:url(images/topo-sombre.svg)}
+html[data-palette="compas"] .navbar{background:color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter:blur(3px)}
+html[data-palette="compas"] .topbar{box-shadow:inset 0 6px 0 #C71F26}
+html[data-palette="compas"][data-style] .hero{background:var(--deep) url(images/topo-sombre.svg) 0 0/640px}
+@media (min-width:1000px){
+html[data-palette="compas"][data-style] h2.section-title::after{width:96px; height:6px; border:1px solid var(--ink); box-sizing:content-box;
+  background:repeating-linear-gradient(90deg, var(--ink) 0 24px, var(--panel) 24px 48px)}
+}
+@media print{ html[data-palette="compas"] body{background-image:none} }
 </style>
 <style id="themes">
 html[data-style="decks"]{
@@ -483,7 +494,7 @@ html #actorPage .book-box{margin-bottom:10px}
 
 <div class="topbar">
   <div class="version-block">
-    <span class="version-tag" id="versionTag">V33.2026.12.05.16.33</span>
+    <span class="version-tag" id="versionTag">V34.2026.12.05.16.37</span>
     <span class="credit-tag">B. Chevalier · chevalier.boris@gmail.com</span>
   </div>
   <div class="logo-row" role="link" tabindex="0" title="Retour à l'accueil" aria-label="Boussole : retour à l'accueil" onclick="goTo('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goTo('home');}" style="cursor:pointer;">
@@ -1645,7 +1656,10 @@ html #actorPage .book-box{margin-bottom:10px}
     <h2 class="section-title">16 — Archétypes, personas et ombres : mode d'emploi</h2>
     <div class="card"><p><strong>1.</strong> Ouvrir l'écran 16 et un seul des dix blocs. <strong>2.</strong> Partir d'une situation réelle. <strong>3.</strong> Chacun choisit sa figure. <strong>4.</strong> Discuter lumière, ombre et levier, ou remplir la grille 4 colonnes (1, 2, 3, 4) ; les lignes libres ne sont pas enregistrées. <strong>5.</strong> Choisir un essai réversible.</p></div>
 
-    <h2 class="section-title">Nouveautés de cette version (V33.2026.12.05.16.33)</h2>
+    <h2 class="section-title">Nouveautés de cette version (V34.2026.12.05.16.37)</h2>
+    <div class="card"><p><strong>Ambiance carte de randonnée :</strong> fond à courbes de niveau et quadrillage (dessin original, généré pour Boussole), bandeau rouge en haut comme une couverture de carte, barre d'échelle sous les titres (grand écran), courbes de niveau dans le bandeau d'accueil. Style « Compas » uniquement ; rien à l'impression.</p></div>
+
+    <h2 class="section-title">Version précédente (V33.2026.12.05.16.33)</h2>
     <div class="card"><p><strong>Photo de la boussole :</strong> la boussole de randonnée (plaque transparente, aiguille rouge, cordon jaune) sert d'icône d'onglet et d'écran d'accueil du téléphone, de logo dans l'en-tête et d'image dans le bandeau d'accueil (sur grand écran). Les couleurs du style « Compas », réglage par défaut, viennent de cette même boussole.</p></div>
 
     <h2 class="section-title">Version précédente (V32.2026.12.05.16.17)</h2>

@@ -6,7 +6,7 @@ recadrage, acteurs, boucles systémiques, ateliers, avec des agents IA (Claude).
 - `compass/` : l'application, mise en ligne telle quelle.
 - [DEPLOIEMENT.md](DEPLOIEMENT.md) : mise en ligne automatique sur l'hébergeur (Gandi) par SFTP, même mécanisme que le dépôt `yoga`, et réglage de la clé Anthropic.
 
-Version : **V33.2026.12.05.16.33**
+Version : **V34.2026.12.05.16.37**
 
 ## Contenu du dossier `compass/`
 
@@ -16,7 +16,7 @@ Version : **V33.2026.12.05.16.33**
 | `api/claude.php` | Relais vers l'API Anthropic : ajoute la clé gardée sur le serveur |
 | `api/.htaccess` | Interdit l'accès web à `api/config.php` |
 | `api/config.php` | **Absent du dépôt.** Écrit sur le serveur au déploiement (clé, mot de passe) |
-| `images/` | Photo de la boussole de randonnée (bandeau d'accueil) et icônes tirées de son cadran |
+| `images/` | Photo de la boussole de randonnée (bandeau d'accueil), icônes tirées de son cadran, fonds à courbes de niveau `topo-clair.svg` et `topo-sombre.svg` |
 | `sw.js` | Désinstalle le service worker de l'ancienne version (boussole magnétique) |
 
 ## Comment l'IA est appelée
@@ -30,6 +30,14 @@ Version : **V33.2026.12.05.16.33**
 L'artefact sur claude.ai reste la version de travail. Pour publier une nouvelle version, il faut reporter
 dans `compass/index.html` le passage marqué « Site hébergé » (fonction `callAnthropicApi` et `SITE_PROXY`),
 qui n'existe pas dans l'artefact.
+
+## Fond « carte de randonnée »
+
+Les courbes de niveau sont un dessin original, généré par `outils/fond-topo.py` (Python, numpy et contourpy) :
+
+```bash
+python3 outils/fond-topo.py compass/images
+```
 
 ## Nouvelle version
 
@@ -52,6 +60,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V34.2026.12.05.16.37 | Ambiance carte de randonnée : courbes de niveau et quadrillage en fond, bandeau rouge de couverture, barre d'échelle sous les titres |
 | V33.2026.12.05.16.33 | Photo de la boussole : icônes (onglet, écran d'accueil, logo) et image du bandeau d'accueil |
 | V32.2026.12.05.16.17 | Le site devient l'application Boussole (artefact V31) ; agents IA via `api/claude.php` et le secret `ANTHROPIC_API_KEY` ; mot de passe d'accès facultatif |
 | V2.2026.12.05.16.09 | Déploiement SFTP vers Gandi (même mécanisme que `yoga`) ; dossier `compass/` |
