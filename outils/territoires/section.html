@@ -1,15 +1,16 @@
   <!-- ===== ÉCOUTER ET COMPRENDRE : CARTE DES TERRITOIRES (ajouté par le site : outils/territoires/) ===== -->
   <section class="screen" id="screen-territoires">
     <h2 class="section-title">Écouter et comprendre — la carte des territoires</h2>
-    <div class="card" style="border-left:5px solid var(--brand);">
-      <p><strong>Comment lire cette carte ?</strong> Chaque territoire est une façon de regarder la situation, nommée d'après un auteur ou une approche. On accoste par <strong>⚓ La demande</strong>, puis on circule librement : les territoires n'ont pas de frontière nette, ils se recouvrent en espaces communs, hachurés comme des zones contestées. Au large, dans la brume, une île à part. Sur chaque territoire, des repères ouvrent les outils de Boussole. Touchez le <strong>nom d'un territoire</strong> pour lire sa mini-fiche.</p>
+    <details class="card tr-howto" id="trHowto" open style="border-left:5px solid var(--brand);">
+      <summary><strong>Comment lire cette carte ?</strong> <span class="tr-howto-hint">(toucher pour replier ou déplier)</span></summary>
+      <p>Chaque territoire est une façon de regarder la situation, nommée d'après un auteur ou une approche. On accoste par <strong>⚓ La demande</strong>, puis on circule librement : les territoires n'ont pas de frontière nette, ils se recouvrent en espaces communs, hachurés comme des zones contestées. Au large, dans la brume, une île à part. Sur chaque territoire, des repères ouvrent les outils de Boussole. Touchez le <strong>nom d'un territoire</strong> pour lire sa mini-fiche.</p>
       <ul class="tr-legend" aria-label="Légende">
         <li><span class="tr-key tr-k-exercice" aria-hidden="true"></span> Exercice à remplir</li>
         <li><span class="tr-key tr-k-ia" aria-hidden="true"></span> Agent IA</li>
         <li><span class="tr-key tr-k-savoir" aria-hidden="true"></span> Cartes et connaissances</li>
         <li><span class="tr-key tr-k-frontiere" aria-hidden="true"></span> Dans un espace commun (hachuré) : outil qui relie deux approches</li>
       </ul>
-    </div>
+    </details>
     <div class="tr-chips" id="trChips" role="toolbar" aria-label="Territoires"></div>
     <div class="card tr-mapcard"><div id="trMap"></div></div>
     <div class="card tr-fiche" id="trFiche" aria-live="polite"></div>

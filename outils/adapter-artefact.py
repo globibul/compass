@@ -117,6 +117,10 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .cnv-help{font-size:.86rem; color:var(--muted); margin:2px 0 6px}
 .cnv-alert{font-size:.86rem; margin:6px 0 0; padding:4px 8px; border-left:3px solid #E0A100; background:color-mix(in srgb, #F2C200 14%, transparent); border-radius:4px}
 /* Carte des territoires */
+.tr-howto summary{cursor:pointer; list-style:revert}
+.tr-howto summary:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.tr-howto[open] summary{margin-bottom:6px}
+.tr-howto-hint{font-size:.82rem; color:var(--muted); font-weight:400}
 .tr-legend{list-style:none; display:flex; flex-wrap:wrap; gap:6px 16px; margin:10px 0 0; padding:0; font-size:.88rem}
 .tr-legend li{display:flex; align-items:center; gap:6px}
 .tr-key{display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--panel); border:3px solid var(--kc)}

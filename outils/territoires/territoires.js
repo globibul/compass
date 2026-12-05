@@ -154,4 +154,11 @@ function trRender(){
 function trPick(id){ trSel = id; trRender(); }
 function trGo(k){ tabClick(k); }
 function openTerritoires(focus){ if(focus) trSel = focus; tabClick('territoires'); }
-function renderTerritoires(){ trRender(); }
+/* Le bloc « Comment lire cette carte ? » se replie ; le choix est gardé sur cet appareil. */
+function trHowtoInit(){
+  const d = document.getElementById('trHowto'); if(!d || d.dataset.init) return;
+  d.dataset.init = '1';
+  try{ if(localStorage.getItem('boussole:tr-howto') === 'ferme') d.open = false; }catch(e){}
+  d.addEventListener('toggle', () => { try{ localStorage.setItem('boussole:tr-howto', d.open ? 'ouvert' : 'ferme'); }catch(e){} });
+}
+function renderTerritoires(){ trHowtoInit(); trRender(); }
