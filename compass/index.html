@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Boussole</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icone-192.png">
+<link rel="apple-touch-icon" href="images/icone-180.png">
+<meta name="theme-color" content="#24282C">
 <style>
   :root{
     --ink:#191919;
@@ -262,6 +266,9 @@
   #screen-u .card p, #screen-u .card li{font-size:.86rem; line-height:1.5;}
   #screen-u .card p{margin:0 0 8px;}
   #screen-u .card ul, #screen-u .card ol{margin:4px 0 8px; padding-left:20px;}
+.logo-badge{overflow:hidden; padding:0; background:#fff!important}
+.logo-badge img{width:100%; height:100%; display:block; border-radius:50%}
+.hero-photo{width:280px!important; height:auto!important; background:#fff; border-radius:18px; padding:10px; box-shadow:0 0 0 4px #F2C200}
 </style>
 <style id="themes">
 html[data-style="decks"]{
@@ -476,11 +483,11 @@ html #actorPage .book-box{margin-bottom:10px}
 
 <div class="topbar">
   <div class="version-block">
-    <span class="version-tag" id="versionTag">V32.2026.12.05.16.17</span>
+    <span class="version-tag" id="versionTag">V33.2026.12.05.16.33</span>
     <span class="credit-tag">B. Chevalier · chevalier.boris@gmail.com</span>
   </div>
   <div class="logo-row" role="link" tabindex="0" title="Retour à l'accueil" aria-label="Boussole : retour à l'accueil" onclick="goTo('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goTo('home');}" style="cursor:pointer;">
-    <span class="logo-badge">◈</span>
+    <span class="logo-badge"><img src="images/icone-192.png" alt="" width="38" height="38"></span>
     <h1 id="pageTitle">Boussole</h1>
   </div>
   <div class="sub" id="pageSub">Diagnostic organisationnel — d'après Watzlawick</div>
@@ -513,19 +520,7 @@ html #actorPage .book-box{margin-bottom:10px}
           <button class="hero-btn alt" onclick="goTo('crozier-q')">Jeux d'acteurs</button>
         </div>
       </div>
-      <svg class="hero-compass" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-        <circle cx="120" cy="120" r="112" fill="none" stroke="#2F8A95" stroke-width="3"/>
-        <circle cx="120" cy="120" r="96" fill="none" stroke="rgba(245,242,236,.28)" stroke-width="1"/>
-        <g stroke="rgba(245,242,236,.55)" stroke-width="1.5"><line x1="120" y1="24" x2="120" y2="38" transform="rotate(0 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(10 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(20 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(30 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(40 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(50 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(60 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(70 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(80 120 120)"/><line x1="120" y1="24" x2="120" y2="38" transform="rotate(90 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(100 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(110 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(120 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(130 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(140 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(150 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(160 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(170 120 120)"/><line x1="120" y1="24" x2="120" y2="38" transform="rotate(180 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(190 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(200 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(210 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(220 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(230 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(240 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(250 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(260 120 120)"/><line x1="120" y1="24" x2="120" y2="38" transform="rotate(270 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(280 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(290 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(300 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(310 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(320 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(330 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(340 120 120)"/><line x1="120" y1="26" x2="120" y2="33" transform="rotate(350 120 120)"/></g>
-        <g font-size="15" font-weight="700" fill="#F5F2EC" text-anchor="middle">
-          <text x="120" y="62">N</text><text x="186" y="125">E</text><text x="120" y="194">S</text><text x="54" y="125">O</text>
-        </g>
-        <g class="needle">
-          <polygon points="120,72 108,120 132,120" fill="#D9692B"/>
-          <polygon points="120,168 108,120 132,120" fill="#F5F2EC" fill-opacity=".85"/>
-          <circle cx="120" cy="120" r="7" fill="#1B2333" stroke="#F5F2EC" stroke-width="2"/>
-        </g>
-      </svg>
+      <img class="hero-compass hero-photo" src="images/boussole-photo.jpg" width="530" height="628" alt="Boussole de randonnée transparente, aiguille rouge, cordon jaune">
     </div>
     <h2 class="section-title">Démarche en boucle : Découvrir · Designer · Déclencher</h2>
     <div class="card" style="padding:12px">
@@ -1650,7 +1645,10 @@ html #actorPage .book-box{margin-bottom:10px}
     <h2 class="section-title">16 — Archétypes, personas et ombres : mode d'emploi</h2>
     <div class="card"><p><strong>1.</strong> Ouvrir l'écran 16 et un seul des dix blocs. <strong>2.</strong> Partir d'une situation réelle. <strong>3.</strong> Chacun choisit sa figure. <strong>4.</strong> Discuter lumière, ombre et levier, ou remplir la grille 4 colonnes (1, 2, 3, 4) ; les lignes libres ne sont pas enregistrées. <strong>5.</strong> Choisir un essai réversible.</p></div>
 
-    <h2 class="section-title">Nouveautés de cette version (V32.2026.12.05.16.17)</h2>
+    <h2 class="section-title">Nouveautés de cette version (V33.2026.12.05.16.33)</h2>
+    <div class="card"><p><strong>Photo de la boussole :</strong> la boussole de randonnée (plaque transparente, aiguille rouge, cordon jaune) sert d'icône d'onglet et d'écran d'accueil du téléphone, de logo dans l'en-tête et d'image dans le bandeau d'accueil (sur grand écran). Les couleurs du style « Compas », réglage par défaut, viennent de cette même boussole.</p></div>
+
+    <h2 class="section-title">Version précédente (V32.2026.12.05.16.17)</h2>
     <div class="card"><p><strong>Version en ligne :</strong> Boussole est publiée sur le site (dépôt compass). Sur le site, sans clé personnelle, les agents IA passent par le serveur, qui garde la clé Anthropic : elle n'apparaît jamais dans la page. Si le site est protégé, un mot de passe est demandé au premier appel. Dans Claude, rien ne change (lien Claude).</p></div>
 
     <h2 class="section-title">Version précédente (V31.2026.12.05.09.53)</h2>
