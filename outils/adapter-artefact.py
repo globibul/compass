@@ -136,11 +136,11 @@ html[data-palette="compas"][data-style][data-style] .rail-sep{background:rgba(11
 </style>
 <style id="themes">''')
 
-# 3 bis. Menu de gauche rangé par phases : Cadrer, Comprendre, Activer ------------------
+# 3 bis. Menu de gauche rangé par phases : Écouter, Comprendre, Activer ------------------
 # (répartition reprise du schéma « Écouter · Comprendre · Activer » de l'accueil)
 PHASES = [
   (None,         ['home']),
-  ('Cadrer',     ['demande', 'formulation', 'skill-stakeholders', 'constel', 'skill-ishikawa', 'diag',
+  ('Écouter',    ['demande', 'formulation', 'skill-stakeholders', 'constel', 'skill-ishikawa', 'diag',
                   'skill-diag-ai', 'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
                   'interroger', 'toutes', 'cartes', 'skill-boucles', 'arch']),
   ('Comprendre', ['reframe', 'ateliers', 'u']),
@@ -174,6 +174,14 @@ for i, (head, ks) in enumerate(PHASES):
     out += [items[k] for k in ks]
 s = s[:m.start(1)] + ',\n'.join('  ' + o for o in out) + s[m.end(1):]
 if extra: print("Attention : écrans non rangés, mis dans Activer :", ', '.join(extra))
+
+# 3 ter. Boutons de l'accueil : les trois phases Écouter, Comprendre, Activer --------
+rep('''          <button class="hero-btn" onclick="goTo('demande')">Cadrer une demande</button>
+          <button class="hero-btn alt" onclick="goTo('cartes')">Boucles systémiques</button>
+          <button class="hero-btn alt" onclick="goTo('crozier-q')">Jeux d'acteurs</button>''',
+'''          <button class="hero-btn" onclick="tabClick('demande')" title="Écouter : cadrer la demande">1 · Écouter</button>
+          <button class="hero-btn alt" onclick="tabClick('ateliers')" title="Comprendre : choisir une série d'ateliers">2 · Comprendre</button>
+          <button class="hero-btn alt" onclick="tabClick('skill-boucles-actions')" title="Activer : actions à tester">3 · Activer</button>''')
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
@@ -241,7 +249,7 @@ rep('<h2 class="section-title">Nouveautés de cette version (' + art_version + '
     'qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d\'icône, '
     'de logo et d\'image d\'accueil ; le fond reprend l\'ambiance d\'une carte de randonnée (courbes de niveau, quadrillage, '
     'barre d\'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé '
-    'en trois phases : Cadrer, Comprendre, Activer. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
+    'en trois phases : Écouter, Comprendre, Activer, comme les trois boutons de l\'accueil. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
     'l\'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>')
 
 open(dst, 'w', encoding='utf-8').write(s)

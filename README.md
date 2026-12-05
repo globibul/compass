@@ -34,7 +34,7 @@ python3 outils/adapter-artefact.py artefact.html compass/index.html
 ```
 
 Le script ajoute ce qui n'existe que sur le site : appel de l'IA par `api/claude.php` (`SITE_PROXY`), photo et icônes,
-fond à courbes de niveau, menu et bandeau en bleu, menu rangé en Cadrer / Comprendre / Activer, bouton ← et navigation. Si l'artefact a trop changé pour qu'un de ces ajouts
+fond à courbes de niveau, menu et bandeau en bleu, menu rangé en Écouter / Comprendre / Activer, boutons de l'accueil Écouter / Comprendre / Activer, bouton ← et navigation. Si l'artefact a trop changé pour qu'un de ces ajouts
 trouve sa place, le script s'arrête et indique lequel.
 
 ## Fond « carte de randonnée »
@@ -66,7 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
-| V33.2026.12.05.16.47 (artefact), site du 05/12 à 16h59 | Menu rangé en trois phases : Cadrer, Comprendre, Activer (répartition du schéma de l'accueil) ; menu et bandeau du haut en bleu des couvertures IGN TOP RANDO 25 (#009DE0, relevé sur les visuels de la boutique IGN), texte foncé comme sur les couvertures |
+| V33.2026.12.05.16.47 (artefact), site du 05/12 à 16h59 | Menu rangé en trois phases : Écouter, Comprendre, Activer (répartition du schéma de l'accueil) ; boutons de l'accueil 1 · Écouter (Cadrage demande), 2 · Comprendre (Série d'ateliers), 3 · Activer (Boucles : actions) ; menu et bandeau du haut en bleu des couvertures IGN TOP RANDO 25 (#009DE0, relevé sur les visuels de la boutique IGN), texte foncé comme sur les couvertures |
 | V33.2026.12.05.16.47 (artefact) | Nouvelle version de l'artefact : icônes sur toutes les cartes ; menu latéral bleu, comme le bord d'une carte IGN ; script `outils/adapter-artefact.py`. Le site suit désormais la numérotation de l'artefact |
 | V35.2026.12.05.16.48 | Navigation : bouton ← (écran précédent), bouton Retour du navigateur et geste retour du téléphone, une adresse par écran (#formulation…) |
 | V34.2026.12.05.16.37 | Ambiance carte de randonnée : courbes de niveau et quadrillage en fond, bandeau rouge de couverture, barre d'échelle sous les titres |

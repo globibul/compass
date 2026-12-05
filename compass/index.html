@@ -560,9 +560,9 @@ html #actorPage .book-box{margin-bottom:10px}
         <h1 class="hero-title">Boussole</h1>
         <p class="hero-lead">Des outils de cadrage systémique pour accompagner les transformations d'organisation, d'après Watzlawick, Weakland et Fisch.</p>
         <div class="hero-actions">
-          <button class="hero-btn" onclick="goTo('demande')">Cadrer une demande</button>
-          <button class="hero-btn alt" onclick="goTo('cartes')">Boucles systémiques</button>
-          <button class="hero-btn alt" onclick="goTo('crozier-q')">Jeux d'acteurs</button>
+          <button class="hero-btn" onclick="tabClick('demande')" title="Écouter : cadrer la demande">1 · Écouter</button>
+          <button class="hero-btn alt" onclick="tabClick('ateliers')" title="Comprendre : choisir une série d'ateliers">2 · Comprendre</button>
+          <button class="hero-btn alt" onclick="tabClick('skill-boucles-actions')" title="Activer : actions à tester">3 · Activer</button>
         </div>
       </div>
       <img class="hero-compass hero-photo" src="images/boussole-photo.jpg" width="530" height="628" alt="Boussole de randonnée transparente, aiguille rouge, cordon jaune">
@@ -1726,7 +1726,7 @@ html #actorPage .book-box{margin-bottom:10px}
     <div class="card"><p><strong>1.</strong> Ouvrir l'écran 16 et un seul des dix blocs. <strong>2.</strong> Partir d'une situation réelle. <strong>3.</strong> Chacun choisit sa figure. <strong>4.</strong> Discuter lumière, ombre et levier, ou remplir la grille 4 colonnes (1, 2, 3, 4) ; les lignes libres ne sont pas enregistrées. <strong>5.</strong> Choisir un essai réversible.</p></div>
 
     <h2 class="section-title">Nouveautés de cette version (V33.2026.12.05.16.47)</h2>
-    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d'icône, de logo et d'image d'accueil ; le fond reprend l'ambiance d'une carte de randonnée (courbes de niveau, quadrillage, barre d'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé en trois phases : Cadrer, Comprendre, Activer. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à l'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>
+    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d'icône, de logo et d'image d'accueil ; le fond reprend l'ambiance d'une carte de randonnée (courbes de niveau, quadrillage, barre d'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé en trois phases : Écouter, Comprendre, Activer, comme les trois boutons de l'accueil. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à l'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>
     <div class="card"><p><strong>Écouter · Comprendre · Activer (renommage) :</strong> les trois phases s'appellent désormais Écouter (ex-Découvrir), Comprendre (ex-Designer) et Activer (ex-Déclencher) : image de l'accueil, cube, écran 18, aide et menu. Les sous-titres des phases ont été reformulés par moi (Écouter : entendre la demande, les acteurs, le système ; Comprendre : relire, puis choisir une série d'ateliers ; Activer : lancer la série, observer, relire) : à valider. Le contenu des cases n'a pas changé.</p>
     <p style="margin-top:8px"><strong>Icônes (nouveau) :</strong> chaque carte a son icône : 9 cartes de boucles, 2 exercices, 12 archétypes, 9 cartes Enfant, 25 personas, 25 films, 25 Star Wars, 16 types MBTI, plus deux nouveaux blocs de l'écran 16 : « 11. Cartes animaux (12) » et « 12. Personas de dessin animé (25) ». Chaque section (écrans 16 et 19) a un pictogramme. Les icônes des archétypes, personas, Enfant, animaux et dessins animés viennent de ton jeu de cartes (canvas Design) ; celles des boucles, exercices, films, Star Wars et MBTI sont mes choix, à ajuster. L'affichage des emojis dépend de l'appareil.</p></div>
 
@@ -2114,7 +2114,7 @@ let activeCaseId = null; // sujet actif : les résultats s'y enregistrent direct
 const RAIL_ITEMS = [
   {key:'home', icon:'🏠', num:'', label:'Accueil'},
   {sep:true},
-  {head:'Cadrer'},
+  {head:'Écouter'},
   {key:'demande', icon:'🎯', num:'0', label:'Cadrage demande', ia:true},
   {key:'formulation', icon:'📋', num:'1', label:'Formulation'},
   {key:'skill-stakeholders', icon:'🗺️', num:'', label:'Acteurs : cartes', ia:true},
