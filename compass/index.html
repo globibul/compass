@@ -280,6 +280,10 @@ html[data-palette="compas"][data-style] h2.section-title::after{width:96px; heig
   background:repeating-linear-gradient(90deg, var(--ink) 0 24px, var(--panel) 24px 48px)}
 }
 @media print{ html[data-palette="compas"] body{background-image:none} }
+.back-btn{flex-shrink:0; height:30px; min-width:30px; padding:0 10px; border-radius:15px; border:1.5px solid var(--ink); background:var(--panel); color:var(--ink); font-size:1rem; font-weight:700; line-height:1; cursor:pointer}
+.back-btn:hover{background:var(--ink); color:var(--paper)}
+.back-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.back-btn[hidden]{display:none}
 </style>
 <style id="themes">
 html[data-style="decks"]{
@@ -494,7 +498,7 @@ html #actorPage .book-box{margin-bottom:10px}
 
 <div class="topbar">
   <div class="version-block">
-    <span class="version-tag" id="versionTag">V34.2026.12.05.16.37</span>
+    <span class="version-tag" id="versionTag">V35.2026.12.05.16.48</span>
     <span class="credit-tag">B. Chevalier · chevalier.boris@gmail.com</span>
   </div>
   <div class="logo-row" role="link" tabindex="0" title="Retour à l'accueil" aria-label="Boussole : retour à l'accueil" onclick="goTo('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goTo('home');}" style="cursor:pointer;">
@@ -506,6 +510,7 @@ html #actorPage .book-box{margin-bottom:10px}
 
 <div class="navbar">
   <div class="subject-row">
+    <button class="back-btn" id="backBtn" onclick="navBack()" title="Revenir à l'écran précédent" aria-label="Revenir à l'écran précédent">←</button>
     <label for="activeCaseSelect">Sujet actif</label>
     <select id="activeCaseSelect" onchange="setActiveCase(this.value)"><option value="">— Aucun sujet actif —</option></select>
     <button class="add-case" onclick="openNewCase()" title="Nouveau sujet" aria-label="Nouveau sujet">+</button>
@@ -1656,7 +1661,10 @@ html #actorPage .book-box{margin-bottom:10px}
     <h2 class="section-title">16 — Archétypes, personas et ombres : mode d'emploi</h2>
     <div class="card"><p><strong>1.</strong> Ouvrir l'écran 16 et un seul des dix blocs. <strong>2.</strong> Partir d'une situation réelle. <strong>3.</strong> Chacun choisit sa figure. <strong>4.</strong> Discuter lumière, ombre et levier, ou remplir la grille 4 colonnes (1, 2, 3, 4) ; les lignes libres ne sont pas enregistrées. <strong>5.</strong> Choisir un essai réversible.</p></div>
 
-    <h2 class="section-title">Nouveautés de cette version (V34.2026.12.05.16.37)</h2>
+    <h2 class="section-title">Nouveautés de cette version (V35.2026.12.05.16.48)</h2>
+    <div class="card"><p><strong>Revenir en arrière :</strong> le bouton ← en haut à gauche ramène à l'écran précédent. Le bouton Retour du navigateur, le geste retour du téléphone et Alt+← font de même. Chaque écran a sa propre adresse (par exemple <code>#formulation</code>) : on peut la mettre en favori ou l'envoyer. Pendant qu'un agent IA travaille, le retour est bloqué pour ne pas perdre sa réponse.</p></div>
+
+    <h2 class="section-title">Version précédente (V34.2026.12.05.16.37)</h2>
     <div class="card"><p><strong>Ambiance carte de randonnée :</strong> fond à courbes de niveau et quadrillage (dessin original, généré pour Boussole), bandeau rouge en haut comme une couverture de carte, barre d'échelle sous les titres (grand écran), courbes de niveau dans le bandeau d'accueil. Style « Compas » uniquement ; rien à l'impression.</p></div>
 
     <h2 class="section-title">Version précédente (V33.2026.12.05.16.33)</h2>
@@ -2210,7 +2218,55 @@ function goTo(name, skipRemember){
   renderItemArt(name);
   const k = tabKeyFor(name);
   window.scrollTo(0, (k && scrollPos[k]) || 0);
+  navRecord(name);
 }
+
+/* ============ NAVIGATION : bouton retour et historique du navigateur ============ */
+/* Chaque écran ouvert est ajouté à l'historique : le bouton ← de la barre, le bouton
+   Retour du navigateur, le geste retour du téléphone et Alt+← ramènent à l'écran précédent. */
+let navRestoring = false, navDepth = 0;
+function navKey(name){ return (name === 'skill-run' && activeSkill) ? activeSkill.id : name; }
+function navRecord(name){
+  const key = navKey(name);
+  if(navRestoring){ navRestoring = false; }
+  else {
+    const cur = history.state && history.state.boussole;
+    if(cur !== key){
+      try{
+        if(cur === undefined || cur === null) history.replaceState({boussole:key, depth:0}, '', '#' + key);
+        else history.pushState({boussole:key, depth:(history.state.depth || 0) + 1}, '', '#' + key);
+      }catch(e){}
+    }
+  }
+  navDepth = (history.state && history.state.depth) || 0;
+  const b = document.getElementById('backBtn');
+  if(b) b.hidden = navDepth === 0;
+}
+function navOpen(key){
+  // Écrans qui dépendent d'un état non conservé : on revient à la liste des sujets.
+  if(key === 'case-detail' || key === 'new-case') key = 'cases';
+  if(key.indexOf('skill-') === 0){
+    if(!skills.some(x => x.id === key)) key = 'home';
+    else { openSkill(key); return; }
+  }
+  if(!document.getElementById('screen-' + key) && key !== 'diag' && key !== 'crozier-q') key = 'home';
+  goTo(key);
+}
+function navBack(){
+  if(navDepth > 0) history.back(); else goTo('home');
+}
+window.addEventListener('popstate', e => {
+  const key = e.state && e.state.boussole;
+  if(!key) return;
+  if(typeof skillRunning !== 'undefined' && skillRunning){
+    // Un agent travaille : on reste, pour ne pas perdre sa réponse.
+    showToast('Un agent est en cours d’analyse — attends la fin avant de revenir en arrière');
+    try{ history.pushState({boussole:navKey(currentScreen), depth:navDepth}, '', '#' + navKey(currentScreen)); }catch(_){}
+    return;
+  }
+  navRestoring = true;
+  navOpen(key);
+});
 
 /* ============ CADRAGE DE LA DEMANDE ============ */
 const DEMANDE_TYPES = [
@@ -4755,7 +4811,7 @@ function wsClear(){
 loadTheme();
 refreshHomeCount();
 refreshActiveCaseSelect();
-goTo('home');
+(function(){ const h = decodeURIComponent(location.hash.slice(1)); if(h && h !== 'home'){ try{ history.replaceState({boussole:'home', depth:0}, '', '#home'); }catch(e){} navOpen(h); } else goTo('home'); })();
 </script>
 </body>
 </html>

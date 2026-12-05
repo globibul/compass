@@ -6,7 +6,7 @@ recadrage, acteurs, boucles systémiques, ateliers, avec des agents IA (Claude).
 - `compass/` : l'application, mise en ligne telle quelle.
 - [DEPLOIEMENT.md](DEPLOIEMENT.md) : mise en ligne automatique sur l'hébergeur (Gandi) par SFTP, même mécanisme que le dépôt `yoga`, et réglage de la clé Anthropic.
 
-Version : **V34.2026.12.05.16.37**
+Version : **V35.2026.12.05.16.48**
 
 ## Contenu du dossier `compass/`
 
@@ -60,6 +60,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V35.2026.12.05.16.48 | Navigation : bouton ← (écran précédent), bouton Retour du navigateur et geste retour du téléphone, une adresse par écran (#formulation…) |
 | V34.2026.12.05.16.37 | Ambiance carte de randonnée : courbes de niveau et quadrillage en fond, bandeau rouge de couverture, barre d'échelle sous les titres |
 | V33.2026.12.05.16.33 | Photo de la boussole : icônes (onglet, écran d'accueil, logo) et image du bandeau d'accueil |
 | V32.2026.12.05.16.17 | Le site devient l'application Boussole (artefact V31) ; agents IA via `api/claude.php` et le secret `ANTHROPIC_API_KEY` ; mot de passe d'accès facultatif |
