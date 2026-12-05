@@ -286,6 +286,14 @@ details.carte summary .ar-ic,.ts-chip .ar-ic{font-size:1.2em;margin-right:.35em}
 .back-btn:hover{background:var(--ink); color:var(--paper)}
 .back-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
 .back-btn[hidden]{display:none}
+/* CNV */
+.cnv-loops{display:grid; grid-template-columns:1fr; gap:14px}
+@media (min-width:1300px){ .cnv-loops{grid-template-columns:1fr 1fr} }
+.cnv-h3{font-size:1.05rem; margin:0 0 8px}
+.cnv-fig{margin:4px 0 10px}
+.cnv-step{margin-bottom:10px}
+.cnv-help{font-size:.86rem; color:var(--muted); margin:2px 0 6px}
+.cnv-alert{font-size:.86rem; margin:6px 0 0; padding:4px 8px; border-left:3px solid #E0A100; background:color-mix(in srgb, #F2C200 14%, transparent); border-radius:4px}
 .mode-toggle{flex-shrink:0; width:30px; height:30px; border-radius:50%; border:1.5px solid var(--line); background:var(--panel); font-size:.95rem; line-height:1; cursor:pointer; padding:0}
 .mode-toggle:hover{border-color:var(--ink)}
 .mode-toggle:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
@@ -1370,6 +1378,132 @@ html #actorPage .book-box{margin-bottom:10px}
     </details>
   </section>
 
+  <!-- ===== CNV : DU REPROCHE À LA DEMANDE (ajouté par le site : outils/cnv/) ===== -->
+  <section class="screen" id="screen-cnv">
+    <h2 class="section-title">CNV — du reproche à la demande</h2>
+    <div class="card" style="border-left:5px solid var(--brand);">
+      <p><strong>L'essentiel de la CNV.</strong> La Communication NonViolente sépare ce qui est <strong>observé</strong>, <strong>ressenti</strong>, <strong>nécessaire</strong> et <strong>demandé</strong>. Elle a été développée par le psychologue Marshall Rosenberg à partir des années 1960, sous l'influence notable de Carl Rogers (<a href="https://en.wikipedia.org/wiki/Nonviolent_communication" target="_blank" rel="noopener">Wikipédia, en anglais</a>).</p>
+      <div class="ar-scroll" style="margin-top:10px"><table class="ar-table"><thead><tr><th scope="col">Étape</th><th scope="col">Question à se poser</th><th scope="col">Amorce</th><th scope="col">Piège fréquent</th></tr></thead><tbody>
+        <tr><td><span aria-hidden="true">👁️</span> 1. Observation</td><td>Qu'aurait enregistré une caméra ?</td><td>« Quand je vois, j'entends… »</td><td>Jugement ou généralisation : « toujours », « jamais »</td></tr>
+        <tr><td><span aria-hidden="true">💗</span> 2. Sentiment</td><td>Qu'est-ce que j'éprouve ?</td><td>« Je me sens… »</td><td>Accusation déguisée : « je me sens ignoré »</td></tr>
+        <tr><td><span aria-hidden="true">🌱</span> 3. Besoin</td><td>Qu'est-ce qui compte pour moi ici ?</td><td>« Parce que j'ai besoin de… »</td><td>Confondre le besoin et la solution : « besoin que tu… »</td></tr>
+        <tr><td><span aria-hidden="true">🤝</span> 4. Demande</td><td>Quelle action précise, maintenant ?</td><td>« Serais-tu d'accord pour… ? »</td><td>Exigence, formule vague ou négative</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:10px">Une demande est concrète, positive, et laisse à l'autre la liberté de dire non. La démarche sert à s'exprimer, à écouter l'autre avec les mêmes quatre repères, et à clarifier pour soi avant d'agir.</p>
+      <p style="margin-top:8px;font-size:.86rem;color:var(--muted)">Place dans Boussole : « Écouter et comprendre ». La CNV aide à comprendre la boucle d'interaction ; elle ne devient un outil de changement que si elle modifie cette boucle, pas seulement le vocabulaire.</p>
+    </div>
+
+    <h2 class="section-title">Deux personnages, deux boucles</h2>
+    <div class="card">
+      <p>Le même retard de livraison produit deux boucles selon la façon d'en parler. Camille pilote le projet, Sam est responsable des livraisons ; le cas est fictif.</p>
+      <p style="margin-top:6px"><strong>Usage :</strong> faire d'abord jouer l'exemple dysfonctionnel en binôme, repérer la tentative de solution, puis rejouer avec les étapes 0 à 6 ci-dessous.</p>
+    </div>
+    <div class="cnv-loops">
+      <div class="card"><h3 class="cnv-h3">Exemple dysfonctionnel</h3><div id="cnvLoopBad" class="cnv-fig"></div>
+        <div class="ar-scroll"><table class="ar-table"><thead><tr><th scope="col">Tour</th><th scope="col">Réplique</th><th scope="col">Ce qui dysfonctionne</th></tr></thead><tbody>
+          <tr><td>1. Camille</td><td>« Vous livrez toujours en retard, on ne peut pas compter sur vous. »</td><td>Généralisation et jugement sur la personne</td></tr>
+          <tr><td>2. Sam</td><td>« Si tu ne changeais pas les priorités sans arrêt, on y arriverait. »</td><td>Contre-accusation</td></tr>
+          <tr><td>3. Camille</td><td>« Je me sens trahie parce que tu ne fais aucun effort. »</td><td>Fausse CNV : « trahie » accuse, aucun besoin n'est dit</td></tr>
+          <tr><td>4. Sam</td><td>« Très bien. » (il ne signale plus les risques)</td><td>Retrait ; la discussion s'arrête</td></tr>
+          <tr><td>5. Camille</td><td>« À partir de maintenant, point obligatoire chaque matin. »</td><td>Exigence ; la tentative de solution renforce le retrait</td></tr>
+        </tbody></table></div>
+        <p style="margin-top:8px">Selon <em>Changements</em>, relancer et contrôler davantage est ici la tentative de solution qui entretient le problème. En lecture jungienne, à tester comme hypothèse, chacun peut projeter sur l'autre une part d'ombre.</p>
+      </div>
+      <div class="card"><h3 class="cnv-h3">Boucle conforme CNV</h3><div id="cnvLoopGood" class="cnv-fig"></div>
+        <div class="ar-scroll"><table class="ar-table"><thead><tr><th scope="col">Étape</th><th scope="col">Réplique de Camille</th></tr></thead><tbody>
+          <tr><td>Observation</td><td>« Les deux derniers lots sont arrivés après la date convenue. »</td></tr>
+          <tr><td>Sentiment</td><td>« Je suis inquiète, »</td></tr>
+          <tr><td>Besoin</td><td>« parce que j'ai besoin de fiabilité pour tenir mes engagements. »</td></tr>
+          <tr><td>Demande</td><td>« Serais-tu d'accord pour 20 minutes jeudi, afin de voir ce qui bloque le prochain lot ? »</td></tr>
+        </tbody></table></div>
+        <p style="margin-top:8px">Sam peut répondre : « Pas jeudi. Les priorités ont changé deux fois cette semaine. » Camille accueille ce non, reformule le besoin entendu, puis cherche un autre moment avec lui. La boucle reste une hypothèse tant qu'aucun effet n'est observé.</p>
+      </div>
+    </div>
+
+    <details class="book-box" open><summary>Étapes et questions associées</summary>
+      <div class="ar-scroll"><table class="ar-table"><thead><tr><th scope="col">Étape</th><th scope="col">Ce qu'on fait</th><th scope="col">Question pour soi</th><th scope="col">Question pour l'autre</th></tr></thead><tbody>
+        <tr><td>0. Repérer la boucle</td><td>Décrire l'enchaînement des réactions</td><td>Plus je fais quoi, plus il fait quoi ?</td><td>Qu'est-ce que ma réaction déclenche chez toi ?</td></tr>
+        <tr><td>1. Observation</td><td>Citer un fait daté, sans jugement</td><td>Qu'ai-je vu ou entendu ?</td><td>Voyons-nous les mêmes faits ?</td></tr>
+        <tr><td>2. Sentiment</td><td>Nommer son état, sans accuser</td><td>Qu'est-ce que j'éprouve ?</td><td>Comment vis-tu la situation ?</td></tr>
+        <tr><td>3. Besoin</td><td>Dire ce qui compte, sans imposer la solution</td><td>Qu'est-ce que je cherche à protéger ?</td><td>Qu'est-ce qui est important pour toi ?</td></tr>
+        <tr><td>4. Demande</td><td>Proposer une action précise et refusable</td><td>Qu'est-ce que je demande, pour quand ?</td><td>Es-tu d'accord ? Que proposes-tu ?</td></tr>
+        <tr><td>5. Écoute</td><td>Reformuler la réponse, y compris le non</td><td>Qu'ai-je entendu, au-delà des mots ?</td><td>Est-ce bien cela ?</td></tr>
+        <tr><td>6. Essai et relecture</td><td>Convenir d'un petit pas et d'un indice</td><td>Changement 1 ou changement 2 ?</td><td>Qu'est-ce qui nous montrera que ça change ?</td></tr>
+      </tbody></table></div>
+    </details>
+
+    <details class="book-box"><summary>Lecture Watzlawick et Jung</summary>
+      <p>La CNV devient un outil de changement seulement si elle modifie la boucle d'interaction, pas seulement le vocabulaire. Les rapprochements ci-dessous sont des interprétations de coach : Rosenberg, Watzlawick et Jung relèvent de courants distincts.</p>
+      <div class="ar-scroll"><table class="ar-table"><thead><tr><th scope="col">Concept</th><th scope="col">Application à la CNV</th><th scope="col">Question de contrôle</th></tr></thead><tbody>
+        <tr><td>Changement 1</td><td>Dire le même reproche avec des mots plus doux</td><td>Le jeu entre les personnes reste-t-il identique ?</td></tr>
+        <tr><td>Changement 2</td><td>Passer de « qui a tort » à « quels besoins coexistent »</td><td>La règle de l'échange a-t-elle changé ?</td></tr>
+        <tr><td>Tentative de solution qui entretient le problème</td><td>Expliquer, relancer, justifier : plus de la même chose</td><td>Qu'ai-je déjà essayé qui nourrit la boucle ?</td></tr>
+        <tr><td>Recadrage</td><td>La résistance est lue comme la protection d'un besoin</td><td>Ce nouveau sens est-il crédible pour la personne ?</td></tr>
+        <tr><td>Logique paradoxale</td><td>« Sois authentique » ou « parle sans violence » imposé par la hiérarchie</td><td>Peut-on refuser l'exercice sans coût ?</td></tr>
+        <tr><td>Prescription du symptôme</td><td>Écrire exprès la version la plus accusatrice, puis l'analyser</td><td>Le cadre de jeu est-il clair et protégé ?</td></tr>
+        <tr><td>Niveaux contenu et relation (<em>Une logique de la communication</em>)</td><td>Une phrase correcte peut garder un ton qui disqualifie</td><td>Que dit le message sur la relation ?</td></tr>
+        <tr><td>Utopie, lue à l'envers de <em>Comment réussir à échouer</em></td><td>Ne pas viser une équipe sans conflit</td><td>Quel petit désaccord utile accepte-t-on ?</td></tr>
+        <tr><td>Persona et ombre (Jung)</td><td>La CNV peut devenir un masque poli ; l'agressivité écartée revient autrement</td><td>Qu'est-ce que je m'interdis de dire ?</td></tr>
+      </tbody></table></div>
+    </details>
+
+    <h2 class="section-title">Exercice : « Du reproche à la demande »</h2>
+    <div class="card">
+      <p>En environ 20 minutes (durée à tester), transformer un reproche réel en demande, puis vérifier son effet sur la boucle. Remplir les étapes dans l'ordre ; les alertes signalent un piège possible, <strong>sans rien bloquer</strong>.</p>
+      <div class="row-btns"><button class="btn ghost small" onclick="cnvExample()">Exemple fictif (Camille et Sam)</button></div>
+    </div>
+    <div id="cnvForm"></div>
+
+    <h2 class="section-title">Synthèse</h2>
+    <div class="card" id="cnvSynth"></div>
+    <div class="row-btns">
+      <button class="btn" onclick="cnvToAgent()">Envoyer à l'agent CNV <span class="ia-badge">IA</span></button>
+      <button class="btn ghost small" onclick="cnvCopy()">📋 Copier</button>
+      <button class="btn ghost small" onclick="cnvSaveToCase()">Enregistrer dans le sujet actif</button>
+      <button class="btn ghost small" onclick="cnvClear()">Tout effacer</button>
+    </div>
+    <textarea id="cnvOut" class="md-box" rows="8" readonly style="display:none;margin-top:10px"></textarea>
+
+    <details class="book-box"><summary>Variante en binôme</summary>
+      <p>Le partenaire joue le destinataire et répond librement, y compris par un refus. L'auteur reformule le besoin entendu avant toute nouvelle demande.</p>
+    </details>
+    <details class="book-box"><summary>Pistes d'action en transformation</summary>
+      <ol>
+        <li><strong>Cartographier la boucle avant de reformuler.</strong> Noter qui fait quoi en réponse à quoi (<em>Changements</em>).</li>
+        <li><strong>Commencer par soi.</strong> Le coach ou le manager s'entraîne sur son propre reproche avant de proposer l'outil à une équipe.</li>
+        <li><strong>Garder le volontariat.</strong> Ne pas décréter une charte « CNV obligatoire », qui crée une injonction paradoxale.</li>
+        <li><strong>Essayer sur un irritant modéré.</strong> Un seul interlocuteur, une seule demande, une date de relecture.</li>
+        <li><strong>Traiter le non comme une information.</strong> Explorer le besoin qu'il protège, sans répéter la demande plus fort.</li>
+        <li><strong>Sortir de l'outil si le problème est structurel.</strong> Charge, rôles ou rapports de pouvoir appellent une décision d'organisation, par exemple après une analyse Crozier.</li>
+      </ol>
+    </details>
+    <details class="book-box"><summary>Comment augmenter la fiabilité</summary>
+      <p>Fiabilité estimée : environ 65 % pour l'usage de cet exercice comme aide à la préparation d'un échange. C'est un jugement non mesuré ; l'exercice n'a pas encore été testé.</p>
+      <p style="margin-top:8px">Les preuves restent limitées. Une <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10916228" target="_blank" rel="noopener">revue exploratoire de 2024 en santé</a> retient 7 études hétérogènes, rapporte des bénéfices relationnels et demande des recherches expérimentales plus robustes.</p>
+      <div class="ar-scroll" style="margin-top:8px"><table class="ar-table"><thead><tr><th scope="col">Risque</th><th scope="col">Garde-fou</th></tr></thead><tbody>
+        <tr><td>Formule récitée, perçue comme manipulation</td><td>Reformuler avec les mots habituels de la personne</td></tr>
+        <tr><td>Besoin de l'autre deviné et tenu pour vrai</td><td>Le vérifier par une question ouverte</td></tr>
+        <tr><td>Rapport de pouvoir ou problème structurel masqué</td><td>Examiner rôles, charge et sanctions possibles</td></tr>
+        <tr><td>Contrôles par mots-clés trop naïfs</td><td>Alerte non bloquante ; relecture par un pair</td></tr>
+        <tr><td>Dévoilement émotionnel inconfortable</td><td>Droit de passer le champ « Sentiment » à voix haute</td></tr>
+        <tr><td>Harcèlement, violence, détresse</td><td>Arrêter l'exercice et orienter vers les relais compétents</td></tr>
+        <tr><td>Surinterprétation Watzlawick ou Jung</td><td>Garder les couches séparées, formuler des hypothèses</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Pour gagner en fiabilité : tester avec 3 à 5 praticiens, noter les fausses alertes, puis observer l'indice choisi après l'essai. Les définitions de la CNV sont à recouper avec l'ouvrage de Rosenberg, <em>Nonviolent Communication: A Language of Life</em>.</p>
+    </details>
+    <details class="book-box"><summary>Mode d'emploi et données</summary>
+      <ol>
+        <li>Choisir une situation réelle et modérée.</li>
+        <li>Écrire le reproche brut et ce qui a déjà été essayé.</li>
+        <li>Remplir les quatre étapes ; examiner chaque alerte.</li>
+        <li>Poser une hypothèse sur le besoin de l'autre.</li>
+        <li>Fixer l'essai, sa date et l'indice observable.</li>
+        <li>Après l'échange, noter la réaction et décider : poursuivre, ajuster ou arrêter.</li>
+      </ol>
+      <p style="margin-top:8px"><strong>Données :</strong> l'exercice en cours reste dans ce navigateur. « Enregistrer dans le sujet actif » ajoute la synthèse à l'historique du sujet ; elle est alors incluse dans la sauvegarde JSON des sujets.</p>
+    </details>
+  </section>
+
   <section class="screen" id="screen-interroger">
     <h2 class="section-title">17 — Interroger le système (questionnaire du coach)</h2>
     <div class="card"><p>Ce questionnaire sert à <strong>formuler des hypothèses sur le système, pas à le juger</strong>. Huit parties : identification, boucles, acteurs, Crozier, culture, constellation, introspection du coach, schémas de répétition. Choisis 2 ou 3 questions par partie : un entretien d'environ 60 à 90 minutes (repère à ajuster) ne permet pas de tout poser.</p>
@@ -1852,8 +1986,11 @@ html #actorPage .book-box{margin-bottom:10px}
     <h2 class="section-title">16 — Archétypes, personas et ombres : mode d'emploi</h2>
     <div class="card"><p><strong>1.</strong> Ouvrir l'écran 16 (lire d'abord l'introduction) et un seul bloc. <strong>2.</strong> Partir d'une situation réelle. <strong>3.</strong> Chacun choisit sa figure. <strong>4.</strong> Discuter lumière, ombre et levier, ou remplir la grille 4 colonnes (1, 2, 3, 4) ; les lignes libres ne sont pas enregistrées. <strong>5.</strong> Choisir un essai réversible.</p></div>
 
+    <h2 class="section-title">CNV — du reproche à la demande : mode d'emploi</h2>
+    <div class="card"><p><strong>1.</strong> Menu « Écouter et comprendre », rubrique <em>Dialoguer</em>, ou « Toutes les cartes ». <strong>2.</strong> Lire les deux boucles de Camille et Sam, et les jouer en binôme. <strong>3.</strong> Remplir les 10 étapes de l'exercice : les alertes signalent un piège possible sans rien bloquer. <strong>4.</strong> Copier la synthèse, l'enregistrer dans le sujet actif ou l'envoyer à l'agent CNV (IA). <strong>5.</strong> Après l'échange, noter la réaction et décider : poursuivre, ajuster ou arrêter.</p></div>
+
     <h2 class="section-title">Nouveautés de cette version (V33.2026.12.05.16.47)</h2>
-    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d'icône, de logo et d'image d'accueil ; le fond reprend l'ambiance d'une carte de randonnée (courbes de niveau, quadrillage, barre d'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». L'écran 16 commence par une introduction illustrée, puis la série Enfant, les cartes archétypes et les personas en entreprise, suivis de trois exemples d'atelier pour 25 personnes (grande entreprise, Star Wars, hôpital) ; la grille 4 colonnes se lit avec le yin et le yang. Nouvel atelier indicateurs (KPI) relié aux acteurs et aux boucles. Le site s'ouvre en mode clair, sur un fond de carte blanc ; le bouton 🌙 / ☀️ en haut passe du clair au sombre. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à l'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>
+    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d'icône, de logo et d'image d'accueil ; le fond reprend l'ambiance d'une carte de randonnée (courbes de niveau, quadrillage, barre d'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». L'écran 16 commence par une introduction illustrée, puis la série Enfant, les cartes archétypes et les personas en entreprise, suivis de trois exemples d'atelier pour 25 personnes (grande entreprise, Star Wars, hôpital) ; la grille 4 colonnes se lit avec le yin et le yang. Nouvel atelier indicateurs (KPI) relié aux acteurs et aux boucles. Nouvel écran <strong>CNV : du reproche à la demande</strong> (Écouter et comprendre, rubrique Dialoguer) : l'essentiel de la CNV, deux boucles dessinées (Camille et Sam), lecture Watzlawick et Jung, exercice en 10 étapes avec alertes, synthèse, enregistrement dans le sujet actif et agent IA. Le site s'ouvre en mode clair, sur un fond de carte blanc ; le bouton 🌙 / ☀️ en haut passe du clair au sombre. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à l'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>
     <div class="card"><p><strong>Écouter · Comprendre · Activer (renommage) :</strong> les trois phases s'appellent désormais Écouter (ex-Découvrir), Comprendre (ex-Designer) et Activer (ex-Déclencher) : image de l'accueil, cube, écran 18, aide et menu. Les sous-titres des phases ont été reformulés par moi (Écouter : entendre la demande, les acteurs, le système ; Comprendre : relire, puis choisir une série d'ateliers ; Activer : lancer la série, observer, relire) : à valider. Le contenu des cases n'a pas changé.</p>
     <p style="margin-top:8px"><strong>Icônes (nouveau) :</strong> chaque carte a son icône : 9 cartes de boucles, 2 exercices, 12 archétypes, 9 cartes Enfant, 25 personas, 25 films, 25 Star Wars, 16 types MBTI, plus deux nouveaux blocs de l'écran 16 : « 11. Cartes animaux (12) » et « 12. Personas de dessin animé (25) ». Chaque section (écrans 16 et 19) a un pictogramme. Les icônes des archétypes, personas, Enfant, animaux et dessins animés viennent de ton jeu de cartes (canvas Design) ; celles des boucles, exercices, films, Star Wars et MBTI sont mes choix, à ajuster. L'affichage des emojis dépend de l'appareil.</p></div>
 
@@ -2262,6 +2399,8 @@ const RAIL_ITEMS = [
   {sub:'Relire'},
   {key:'interroger', icon:'❓', num:'17', label:'Interroger le système'},
   {key:'reframe', icon:'🔄', num:'4', label:'Recadrage'},
+  {sub:'Dialoguer'},
+  {key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'},
   {sep:true},
   {head:'Activer'},
   {key:'ateliers', icon:'🧩', num:'18', label:'Série d\'ateliers'},
@@ -2320,6 +2459,7 @@ function tabHasContent(key){
   if(key==='interroger') return iqHasContent();
   if(key==='ateliers') return wsHasContent();
   if(key==='kpi') return kpiHasContent();
+  if(key==='cnv') return cnvHasContent();
   if(key==='constel') return coTokens.length > 0 || !!document.getElementById('coObs').value.trim();
   if(key.startsWith('skill-')){
     if(activeSkill && activeSkill.id===key){
@@ -2402,6 +2542,7 @@ function goTo(name, skipRemember){
   if(name==='interroger') renderInterroger();
   if(name==='ateliers') renderAteliers();
   if(name==='kpi') renderKpi();
+  if(name==='cnv') renderCnv();
   if(name==='toutes') renderToutes();
   if(name==='home'){ refreshHomeCount(); renderHomeSkillsTiles(); }
   if(['home','cases','case-detail','new-case'].includes(name)) refreshActiveCaseSelect();
@@ -3004,6 +3145,12 @@ const skills = [
     name:'Boucles systémiques — lecture Watzlawick et actions à tester',
     desc:"Part d'une hypothèse de boucle (par exemple celle de Boucles 2), la lit avec Palo Alto et propose des questions et des expériences limitées à tester.",
     systemPrompt:"Tu es un consultant formé à l'école de Palo Alto (Watzlawick, Weakland, Fisch — Changements ; Watzlawick — Comment réussir à échouer, ouvrage ironique lu à l'envers ; Watzlawick, Beavin, Jackson — Une logique de la communication) et à la pensée systémique des boucles. On te donne une ou plusieurs hypothèses de boucle (par exemple issues de Boucles 2) ou une situation décrite. Ne rien inventer : ni fait, ni verbatim, ni chiffre, ni source. TÂCHE : 1) rappelle la boucle en quelques lignes (variables, signes, délais) en distinguant les liens observés des liens supposés ; si aucune boucle n'est exploitable, pose 3 questions de clarification et ne conclus pas ; 2) lecture Watzlawick, seulement avec les concepts utiles : tentative de solution qui entretient le problème ; changement de type 1 (agir davantage sans changer la règle) ou de type 2 (modifier la règle) ; « plus de la même chose » et solution utopique (Comment réussir à échouer, lu à l'envers : viser l'inverse) ; escalade symétrique et ponctuation de la séquence si pertinent ; recadrage ; prescription du symptôme seulement avec accord des personnes concernées, dans un cadre sûr et sans risque. Précise que le rapprochement entre boucles ou archétypes et Watzlawick est une mise en relation de travail, pas une filiation établie ; 3) propose deux à trois actions concrètes : d'abord une question à poser, puis une expérience limitée et réversible, avec ce qu'on observera et à quel moment ; 4) indique le fait qui invaliderait l'hypothèse et quand la réviser. Réponds en français, structuré, 350 mots maximum, ton mesuré."
+  },
+  {
+    id:'skill-cnv',
+    name:'CNV — du reproche à la demande',
+    desc:"Relit l'exercice CNV (observation, sentiment, besoin, demande) puis la boucle d'interaction avec Watzlawick, et propose un seul petit essai.",
+    systemPrompt:"Tu es un coach formé à la Communication NonViolente (Marshall Rosenberg) et à l'école de Palo Alto (Watzlawick, Weakland, Fisch — Changements ; Watzlawick — Comment réussir à échouer, ouvrage ironique lu à l'envers ; Watzlawick, Beavin, Jackson — Une logique de la communication). On te donne les champs 1 à 10 de l'exercice « Du reproche à la demande ». Réponds en trois couches séparées : 1) COUCHE CNV : vérifie l'observation, le sentiment, le besoin et la demande ; propose au plus deux reformulations. 2) COUCHE WATZLAWICK : tentative de solution qui entretient le problème, changement 1 ou 2, recadrage, plus de la même chose, prescription du symptôme, logique paradoxale, utopie (Comment réussir à échouer lu à l'envers) ; seulement ce qui s'applique. 3) ARTICULATION : un seul petit essai concret et son indice observable. Règles : ne pas inventer d'intention à la personne absente ; présenter son besoin comme une hypothèse ; ne pas inventer de filiation entre Rosenberg, Watzlawick et Jung ; poser une question si le contexte manque ; signaler tout cas de harcèlement, de violence ou de danger, qui sort de l'exercice et demande d'orienter vers les relais compétents. Réponds en français, structuré, 350 mots maximum, ton mesuré."
   }
 ];
 let activeSkill = null;
@@ -3011,7 +3158,7 @@ let activeSkill = null;
 function renderHomeSkillsTiles(){
   const el = document.getElementById('homeSkillsTiles');
   if(!el) return;
-  const skillIcons = {'skill-diag-ai':'🧠','skill-stakeholders':'🧑‍🤝‍🧑','skill-stakeholder-image':'🗺️','skill-paradox-design':'🎭','skill-scale-check':'📐','skill-schutz-watzlawick':'🌍','skill-crozier-watzlawick':'🏛️','skill-boucles':'🔁','skill-boucles-actions':'🧪'};
+  const skillIcons = {'skill-cnv':'🕊️','skill-diag-ai':'🧠','skill-stakeholders':'🧑‍🤝‍🧑','skill-stakeholder-image':'🗺️','skill-paradox-design':'🎭','skill-scale-check':'📐','skill-schutz-watzlawick':'🌍','skill-crozier-watzlawick':'🏛️','skill-boucles':'🔁','skill-boucles-actions':'🧪'};
   const numberLabels = {'skill-diag-ai':'5','skill-stakeholders':'Acteurs 1','skill-stakeholder-image':'Acteurs 1 (dessin)','skill-paradox-design':'7','skill-scale-check':'3','skill-schutz-watzlawick':'9','skill-crozier-watzlawick':'10','skill-boucles':'Boucles 2','skill-boucles-actions':'Boucles 3'};
   const remaining = skills.filter(s => s.id !== 'skill-ishikawa' && s.id !== 'skill-stakeholder-image' && s.id !== 'skill-stakeholders' && s.id !== 'skill-scale-check' && !s.id.startsWith('skill-boucles'));
   el.innerHTML = remaining.map(s => `
@@ -4983,6 +5130,172 @@ async function kpiAddToSerie(){
 async function renderKpi(){ await kpiLoad(); kpiRender(); }
 kpiLoad().then(() => updateTabs());
 
+/* ============ CNV : DU REPROCHE À LA DEMANDE (ajouté par le site : outils/cnv/) ============ */
+titles.cnv = ['CNV — du reproche à la demande', 'Observation, sentiment, besoin, demande, lus avec Watzlawick'];
+const CNV_FIELDS = [
+  {k:'situation', n:'1. Situation', l:'Qui, quand, enjeu', h:'Choisir un cas récent et d\'intensité modérée.', rows:2},
+  {k:'reproche', n:'2. Reproche brut', l:'La phrase telle qu\'elle vient', h:'Ne rien corriger.', rows:2},
+  {k:'deja', n:'3. Déjà essayé', l:'Tentatives et réaction obtenue', h:'« Plus je…, plus l\'autre… »', rows:2},
+  {k:'obs', n:'4. Observation', l:'Fait daté et vérifiable', h:'Test de la caméra : qu\'aurait-elle enregistré ?', rows:2},
+  {k:'sent', n:'5. Sentiment', l:'Un à trois mots', h:'Tu peux passer ce champ à voix haute.', rows:1, chips:['inquiet', 'frustré', 'déçu', 'perplexe', 'fatigué']},
+  {k:'besoin', n:'6. Besoin', l:'Ce qui compte pour toi', h:'Un besoin ne dépend pas d\'une personne précise.', rows:1, chips:['clarté', 'fiabilité', 'autonomie', 'reconnaissance', 'coopération']},
+  {k:'demande', n:'7. Demande', l:'Action, délai, ouverture au non', h:'« Serais-tu d\'accord pour… ? »', rows:2},
+  {k:'autre', n:'8. Besoin de l\'autre', l:'Hypothèse à vérifier', h:'« Peut-être cherche-t-il à… »', rows:1},
+  {k:'ecart', n:'9. Écart avec le déjà essayé', l:'En quoi est-ce différent ?', h:'Changement 1 (mêmes règles, autres mots) ou changement 2 (la règle de l\'échange change) ?', rows:2, choice:true},
+  {k:'essai', n:'10. Essai', l:'Quand et à qui', h:'Un seul petit pas.', rows:1, indice:true}
+];
+const CNV_EMPTY = () => ({situation:'', reproche:'', deja:'', obs:'', sent:'', besoin:'', demande:'', autre:'', ecart:'', ecartType:'', essai:'', indice:'', relecture:'', decision:''});
+let cnvState = CNV_EMPTY(), cnvLoaded = false, cnvClearArmed = false;
+async function cnvLoad(){ if(cnvLoaded) return; const v = await storeGet('cnv:state'); if(v && typeof v === 'object') cnvState = Object.assign(CNV_EMPTY(), v); cnvLoaded = true; }
+function cnvSave(){ storeSet('cnv:state', cnvState); }
+function cnvHasContent(){ return Object.keys(cnvState).some(k => String(cnvState[k] || '').trim()); }
+
+/* --- Contrôles automatiques : des alertes, jamais un blocage --- */
+function cnvAlerts(k){
+  const v = (cnvState[k] || '').trim(), low = v.toLowerCase(), A = [];
+  if(['situation', 'reproche', 'deja', 'autre'].includes(k) && !v) A.push('Champ vide.');
+  if(k === 'obs' && /\b(toujours|jamais|encore)\b/.test(low)) A.push('« toujours », « jamais » ou « encore » : une généralisation ? Garde un fait daté.');
+  if(k === 'sent' && /(\bque\b|\bqu['’]|ignor[ée]|trahi|manipul[ée])/.test(low)) A.push('Ce mot décrit peut-être ce que l\'autre fait (« ignoré », « trahi »…) ou une pensée (« que ») plutôt qu\'un sentiment.');
+  if(k === 'besoin' && /\b(que tu|que vous|qu['’](il|elle|ils|elles|on))\b/.test(low)) A.push('« que tu… », « qu\'il… » : c\'est peut-être une solution attendue de l\'autre, pas un besoin.');
+  if(k === 'demande' && /(\barr[eê]te|\bne\b[^.?!]{0,40}\bplus\b|\bn['’][^.?!]{0,40}\bplus\b|\bil faut\b)/.test(low)) A.push('« arrête », « ne… plus », « il faut » : une exigence ou une formule négative ? Dis ce que tu demandes, et laisse la place au non.');
+  if(k === 'ecart' && !cnvState.ecartType) A.push('Aucun choix coché : changement 1 ou changement 2 ?');
+  if(k === 'essai'){
+    const dated = /\d|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain|aujourd|semaine|mois|soir|matin|prochain/.test(low);
+    if(!v || !dated) A.push('Date manquante : quand aura lieu l\'essai ?');
+    if(!(cnvState.indice || '').trim()) A.push('Indice manquant : qu\'est-ce qui montrera que quelque chose change ?');
+  }
+  return A;
+}
+function cnvAlertHtml(k){ const A = cnvAlerts(k); return A.map(a => '<p class="cnv-alert">⚠️ ' + escapeHtml(a) + '</p>').join(''); }
+
+function cnvRender(){
+  const f = document.getElementById('cnvForm'); if(!f) return;
+  f.innerHTML = CNV_FIELDS.map(x => {
+    let h = `<div class="card cnv-step"><label class="field-label" for="cnv_${x.k}"><strong>${escapeHtml(x.n)}</strong> — ${escapeHtml(x.l)}</label>
+      <p class="cnv-help">${escapeHtml(x.h)}</p>`;
+    if(x.choice) h += `<div class="row-btns" role="group" aria-label="Changement 1 ou 2">${[['c1', 'Changement 1'], ['c2', 'Changement 2'], ['nsp', 'Je ne sais pas encore']].map(c =>
+      `<button type="button" class="chip${cnvState.ecartType === c[0] ? ' on' : ''}" aria-pressed="${cnvState.ecartType === c[0]}" onclick="cnvSetEcart('${c[0]}')">${c[1]}</button>`).join('')}</div>`;
+    h += `<textarea id="cnv_${x.k}" rows="${x.rows}" oninput="cnvField('${x.k}',this)">${escapeHtml(cnvState[x.k])}</textarea>`;
+    if(x.chips) h += `<div class="row-btns">${x.chips.map(c => `<button type="button" class="chip" onclick="cnvAddWord('${x.k}','${c}')">+ ${c}</button>`).join('')}</div>`;
+    if(x.indice) h += `<label class="field-label" for="cnv_indice">Indice observable</label><input type="text" id="cnv_indice" value="${escapeHtml(cnvState.indice)}" oninput="cnvField('indice',this)" placeholder="Ex : un risque signalé avant l'échéance">`;
+    return h + `<div id="cnvA_${x.k}">${cnvAlertHtml(x.k)}</div></div>`;
+  }).join('') +
+  `<div class="card cnv-step"><label class="field-label" for="cnv_relecture"><strong>Après l'échange</strong> — réaction observée</label>
+    <textarea id="cnv_relecture" rows="2" oninput="cnvField('relecture',this)" placeholder="Ce que l'autre a répondu, ce qui a changé ou non">${escapeHtml(cnvState.relecture)}</textarea>
+    <div class="row-btns" role="group" aria-label="Décision">${['Poursuivre', 'Ajuster', 'Arrêter'].map(d => `<button type="button" class="chip${cnvState.decision === d ? ' on' : ''}" aria-pressed="${cnvState.decision === d}" onclick="cnvSetDecision('${d}')">${d}</button>`).join('')}</div></div>`;
+  cnvRenderSynth();
+}
+function cnvField(k, el){
+  cnvState[k] = el.value; cnvSave();
+  const target = k === 'indice' ? 'essai' : k, box = document.getElementById('cnvA_' + target);
+  if(box) box.innerHTML = cnvAlertHtml(target);
+  cnvRenderSynth(); updateTabs();
+}
+function cnvAddWord(k, w){
+  const cur = (cnvState[k] || '').trim();
+  if(cur.toLowerCase().split(/[,;]\s*/).includes(w)) return;
+  cnvState[k] = cur ? cur + ', ' + w : w; cnvSave(); cnvRender(); updateTabs();
+}
+function cnvSetEcart(t){ cnvState.ecartType = cnvState.ecartType === t ? '' : t; cnvSave(); cnvRender(); updateTabs(); }
+function cnvSetDecision(d){ cnvState.decision = cnvState.decision === d ? '' : d; cnvSave(); cnvRender(); updateTabs(); }
+
+/* --- Synthèse --- */
+function cnvBare(t){ return String(t || '').trim().replace(/^[«"“]\s*/, '').replace(/\s*[»"”]$/, '').replace(/[.]$/, '').trim(); }
+function cnvPhrase(){
+  const o = cnvBare(cnvState.obs), s = cnvBare(cnvState.sent), b = cnvBare(cnvState.besoin);
+  let d = cnvBare(cnvState.demande).replace(/^serais[- ]tu d['’]accord pour\s*/i, '').replace(/\s*\?$/, '');
+  if(!o && !s && !b && !d) return '';
+  const lc = x => x ? x.charAt(0).toLowerCase() + x.slice(1) : x;
+  return '« Quand ' + (lc(o) || '[observation]') + ', je me sens ' + (s || '[sentiment]') + ', parce que j\'ai besoin de ' + (b || '[besoin]') + '. Serais-tu d\'accord pour ' + (d || '[demande]') + ' ? »';
+}
+function cnvRenderSynth(){
+  const el = document.getElementById('cnvSynth'); if(!el) return;
+  const p = cnvPhrase(), r = cnvBare(cnvState.reproche);
+  const alerts = CNV_FIELDS.reduce((n, x) => n + cnvAlerts(x.k).length, 0);
+  el.innerHTML = (r ? '<p><strong>Reproche brut :</strong> « ' + escapeHtml(r) + ' »</p>' : '') +
+    (p ? '<p style="margin-top:6px"><strong>Version CNV :</strong> ' + escapeHtml(p) + '</p>' : '<p>La synthèse apparaîtra quand tu auras rempli les étapes 4 à 7.</p>') +
+    (cnvState.autre.trim() ? '<p style="margin-top:6px"><strong>Besoin de l\'autre (hypothèse à vérifier) :</strong> ' + escapeHtml(cnvState.autre.trim()) + '</p>' : '') +
+    (cnvState.essai.trim() || cnvState.indice.trim() ? '<p style="margin-top:6px"><strong>Essai :</strong> ' + escapeHtml(cnvState.essai.trim() || '—') + (cnvState.indice.trim() ? ' · <strong>indice :</strong> ' + escapeHtml(cnvState.indice.trim()) : '') + '</p>' : '') +
+    (alerts ? '<p class="cnv-help" style="margin-top:6px">' + alerts + ' alerte(s) à examiner ci-dessus (elles ne bloquent rien).</p>' : '');
+}
+function cnvText(){
+  const L = ['CNV — du reproche à la demande'];
+  CNV_FIELDS.forEach(x => {
+    let v = (cnvState[x.k] || '').trim();
+    if(x.choice) v = ({c1:'Changement 1', c2:'Changement 2', nsp:'Je ne sais pas encore'}[cnvState.ecartType] || 'non choisi') + (v ? ' — ' + v : '');
+    L.push(x.n + ' : ' + (v || '—'));
+    if(x.indice) L.push('    Indice observable : ' + ((cnvState.indice || '').trim() || '—'));
+  });
+  const p = cnvPhrase(); if(p) L.push('\nVersion CNV : ' + p);
+  if(cnvState.relecture.trim() || cnvState.decision) L.push('Après l\'échange : ' + (cnvState.relecture.trim() || '—') + (cnvState.decision ? ' (décision : ' + cnvState.decision + ')' : ''));
+  const A = []; CNV_FIELDS.forEach(x => cnvAlerts(x.k).forEach(a => A.push(x.n + ' : ' + a)));
+  if(A.length){ L.push('\nAlertes (contrôles par mots-clés, à examiner) :'); A.forEach(a => L.push('- ' + a)); }
+  return L.join('\n');
+}
+async function cnvCopy(){ if(!cnvHasContent()){ showToast('Rien à copier'); return; } await uCopy(cnvText(), 'cnvOut'); }
+async function cnvToAgent(){
+  if(!cnvHasContent()){ showToast('Remplis d\'abord quelques étapes'); return; }
+  if(skillRunning){ showToast('Un agent est en cours d’analyse — attends la fin'); return; }
+  await openSkill('skill-cnv');
+  const i = document.getElementById('skillInput');
+  i.value = cnvText(); i.scrollIntoView({block:'center'}); updateTabs(); showToast('Exercice ajouté — relis avant de lancer l’agent');
+}
+async function cnvSaveToCase(){
+  if(!cnvHasContent()){ showToast('Rien à enregistrer'); return; }
+  if(!activeCaseId){ showToast('Choisis d\'abord un sujet actif en haut de la page'); return; }
+  const data = await getCaseData(activeCaseId) || {entries:[]};
+  data.entries.push({kind:'note', text: cnvText(), date: new Date().toISOString()});
+  await saveCaseData(activeCaseId, data); await touchCaseUpdatedAt(activeCaseId);
+  showToast('Synthèse CNV ajoutée à l\'historique du sujet');
+}
+function cnvExample(){
+  if(cnvHasContent() && !confirm('Remplacer ton exercice par l\'exemple fictif ?')) return;
+  cnvState = Object.assign(CNV_EMPTY(), {
+    situation: 'Camille (pilote du projet) et Sam (responsable des livraisons), cette semaine ; enjeu : le prochain lot.',
+    reproche: 'Vous livrez toujours en retard, on ne peut pas compter sur vous.',
+    deja: 'Relances plus fréquentes ; l\'équipe répond de moins en moins. Plus je relance, moins Sam signale les risques.',
+    obs: 'Les deux derniers lots sont arrivés après la date convenue.',
+    sent: 'inquiète', besoin: 'fiabilité, pour tenir mes propres engagements',
+    demande: 'Serais-tu d\'accord pour 20 minutes jeudi, afin de voir ce qui bloque le prochain lot ?',
+    autre: 'Priorités stables', ecartType: 'c2', ecart: 'Je ne relance plus : je demande un échange court pour comprendre ce qui bloque.',
+    essai: 'Jeudi, avec Sam', indice: 'Un risque signalé avant l\'échéance'
+  });
+  cnvSave(); cnvRender(); updateTabs(); showToast('Exemple fictif chargé');
+}
+function cnvClear(){
+  if(!cnvHasContent()){ showToast('Rien à effacer'); return; }
+  if(!cnvClearArmed){ cnvClearArmed = true; showToast('Touche encore « Tout effacer » pour confirmer'); setTimeout(() => { cnvClearArmed = false; }, 5000); return; }
+  cnvClearArmed = false; cnvState = CNV_EMPTY(); cnvSave(); cnvRender(); updateTabs(); showToast('Exercice effacé');
+}
+
+/* --- Deux boucles dessinées (Camille et Sam) --- */
+function cnvLoopSvg(good){
+  const edge = 'var(--muted)', ink = 'var(--ink)', c1 = '#2E7DB8', c2 = '#B5652A', frame = good ? '#2E8B57' : '#C71F26';
+  const person = (cx, c, long) => `<g fill="${c}" fill-opacity="0.14" stroke="${c}" stroke-width="2">` +
+    (long ? `<path d="M${cx-30} 108C${cx-36} 40 ${cx+36} 40 ${cx+30} 108Z"/>` : `<path d="M${cx-22} 74Q${cx} 40 ${cx+22} 74Z"/>`) +
+    `<circle cx="${cx}" cy="86" r="23"/><path d="M${cx-38} 150Q${cx-36} 112 ${cx} 112Q${cx+36} 112 ${cx+38} 150Z"/>` +
+    (good ? `<path d="M${cx-9} 94Q${cx} 103 ${cx+9} 94" fill="none"/><circle cx="${cx-8}" cy="84" r="1.5"/><circle cx="${cx+8}" cy="84" r="1.5"/>`
+          : `<path d="M${cx-14} 77l10 4M${cx+14} 77l-10 4M${cx-9} 99Q${cx} 91 ${cx+9} 99" fill="none"/><circle cx="${cx-8}" cy="86" r="1.5"/><circle cx="${cx+8}" cy="86" r="1.5"/>`) + '</g>';
+  const box = (x, y, w, a, b) => `<rect x="${x}" y="${y}" width="${w}" height="68" rx="8" fill="var(--panel)" stroke="${frame}" stroke-width="1.5"/>` +
+    `<text x="${x + w/2}" y="${y+29}" text-anchor="middle" font-weight="600" fill="${ink}">${a}</text><text x="${x + w/2}" y="${y+49}" text-anchor="middle" fill="${ink}">${b}</text>`;
+  const id = good ? 'cnvArrG' : 'cnvArrB';
+  const T = good
+    ? ['Boucle conforme CNV : la demande ouvre le dialogue', ['1. Camille exprime O, S, B, D', 'Fait, inquiétude, fiabilité, demande'], ['2. Sam répond librement', 'Il dit ce qui bloque, ou non'], ['3. Camille reformule et vérifie', '« Tu as besoin de priorités stables ? »'], ['4. Un essai est convenu', 'Puis relu sur un fait observé'], 'la confiance peut croître']
+    : ['Boucle dysfonctionnelle : plus Camille relance, moins Sam parle', ['1. Camille reproche', '« Vous livrez toujours en retard »'], ['2. Sam se sent attaqué', 'Il se justifie, contre-attaque'], ['3. Sam se retire', 'Il signale de moins en moins les risques'], ['4. Camille s\'inquiète', 'Elle relance et contrôle plus'], 'plus de la même chose'];
+  return `<svg viewBox="0 0 760 400" role="img" aria-label="${T[0]}" font-size="13" style="width:100%;height:auto;display:block">` +
+    `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${edge}"/></marker></defs>` +
+    `<text x="24" y="28" font-size="15" font-weight="600" fill="${ink}">${T[0]}</text>` +
+    person(100, c1, true) + `<text x="100" y="170" text-anchor="middle" font-weight="600" fill="${ink}">Camille, projet</text>` +
+    person(660, c2, false) + `<text x="660" y="170" text-anchor="middle" font-weight="600" fill="${ink}">Sam, livraisons</text>` +
+    `<g fill="none" stroke="${edge}" stroke-width="1.5"><path d="M530 106H560V192" marker-end="url(#${id})"/><path d="M560 260V346H530" marker-end="url(#${id})"/><path d="M230 346H200V260" marker-end="url(#${id})"/><path d="M200 192V106H230" marker-end="url(#${id})"/></g>` +
+    box(230, 72, 300, T[1][0], T[1][1]) + box(468, 192, 268, T[2][0], T[2][1]) + box(230, 312, 300, T[3][0], T[3][1]) + box(24, 192, 268, T[4][0], T[4][1]) +
+    `<text x="380" y="222" text-anchor="middle" font-weight="600" fill="${ink}">Boucle R</text><text x="380" y="242" text-anchor="middle" font-size="11.5" fill="var(--muted)">${T[5]}</text></svg>`;
+}
+(function(){ const b = document.getElementById('cnvLoopBad'), g = document.getElementById('cnvLoopGood');
+  if(b) b.innerHTML = cnvLoopSvg(false); if(g) g.innerHTML = cnvLoopSvg(true); })();
+async function renderCnv(){ await cnvLoad(); cnvRender(); }
+cnvLoad();
+
 /* ============ INIT ============ */
 renderCrozierForm();
 renderDiagForm();
@@ -5266,6 +5579,7 @@ function tsListFor(nm){
   return null;
 }
 function tsItemIcon(x, famName){
+  if(x.kind === 'cnv') return '🕊️';
   if(x.kind === 'carte') return TS_ICON_BOUCLES[x.i] || '';
   if(x.kind === 'worked') return TS_ICON_EXOS[x.i] || '';
   const L = tsListFor(famName); if(!L || !x.c) return '';
@@ -5302,6 +5616,10 @@ function tsBuild(){
   // Exercices
   const fe = fam('exercices', 'Exercices avec corrigé', '2 cas fictifs : fiche participants (7 étapes, environ 45 minutes en groupes de 3 ou 4) et corrigé animateur (environ 60 minutes). Écran 13.');
   WORKED.cases.forEach((c,i) => TS_ITEMS.push({fam:fe, label:tsClean(c.title), sub:'Corrigé animateur · 3 boucles dessinées', kind:'worked', i}));
+  // CNV (ajouté par le site)
+  const fcnv = fam('cnv', 'CNV : du reproche à la demande', 'Observation, sentiment, besoin, demande ; deux boucles dessinées (Camille et Sam) et un exercice en 10 étapes avec alertes. Écran CNV.');
+  TS_ITEMS.push({fam:fcnv, label:'Exercice « Du reproche à la demande »', sub:'10 étapes, alertes non bloquantes, synthèse, agent IA', kind:'cnv'});
+  TS_ITEMS.push({fam:fcnv, label:'Deux personnages, deux boucles', sub:'Boucle dysfonctionnelle et boucle conforme CNV', kind:'cnv'});
   // Écran 16 : blocs et cartes
   document.querySelectorAll('#screen-arch details.ar-bloc').forEach((d,bi) => {
     const sumEl = d.querySelector('summary'); const rel = sumEl.querySelector('.ar-rel');
@@ -5337,6 +5655,7 @@ function tsRender(){
 function tsFlash(el){ if(!el) return; el.scrollIntoView({behavior:'smooth', block:'center'}); el.style.outline = '3px solid var(--focus,#0A66C2)'; el.style.outlineOffset = '3px'; setTimeout(() => { el.style.outline = ''; }, 2200); }
 function tsOpen(idx){
   const x = TS_ITEMS[idx]; if(!x) return;
+  if(x.kind === 'cnv'){ goTo('cnv'); return; }
   if(x.kind === 'carte'){ goTo('cartes'); setTimeout(() => openCarte(x.i), 250); }
   else if(x.kind === 'worked'){ goTo('cartes'); setTimeout(() => { const d = document.querySelector('#cartesWorked details.wc[data-c="' + x.i + '"]'); if(d){ d.open = true; tsFlash(d); } }, 350); }
   else { goTo('arch'); setTimeout(() => { const b = document.querySelector('#screen-arch details.ar-bloc[data-tsb="' + x.b + '"]'); if(b){ b.open = true; tsFlash(x.c ? document.querySelector('#screen-arch [data-ts="' + x.c + '"]') : b); } }, 250); }

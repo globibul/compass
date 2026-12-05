@@ -33,7 +33,7 @@ L'artefact sur claude.ai reste la version de travail. Enregistrez son HTML (par 
 python3 outils/adapter-artefact.py artefact.html compass/index.html
 ```
 
-Le script ajoute ce qui n'existe que sur le site, dont l'**Atelier indicateurs** (`outils/atelier-kpi/`) et les ajouts de l'écran 16 (`outils/ecran-16/` : introduction, exemples d'atelier ; ordre des blocs et yin-yang dans le script) : appel de l'IA par `api/claude.php` (`SITE_PROXY`), photo et icônes,
+Le script ajoute ce qui n'existe que sur le site, dont l'**Atelier indicateurs** (`outils/atelier-kpi/`), l'écran **CNV** (`outils/cnv/`) et les ajouts de l'écran 16 (`outils/ecran-16/` : introduction, exemples d'atelier ; ordre des blocs et yin-yang dans le script) : appel de l'IA par `api/claude.php` (`SITE_PROXY`), photo et icônes,
 fond à courbes de niveau, menu et bandeau en bleu, menu rangé en Écouter / Comprendre / Activer, boutons de l'accueil Écouter / Comprendre / Activer, bouton ← et navigation. Si l'artefact a trop changé pour qu'un de ces ajouts
 trouve sa place, le script s'arrête et indique lequel.
 
@@ -66,6 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V33.2026.12.05.16.47 (artefact), site du 05/12 à 23h46 | Nouvel écran **CNV : du reproche à la demande** (Écouter et comprendre, rubrique Dialoguer), d'après la fiche CNV V2.2026.12.05.23.28 : l'essentiel de la CNV, deux boucles dessinées (Camille et Sam), étapes et questions, lecture Watzlawick et Jung, exercice en 10 étapes avec alertes non bloquantes, synthèse, enregistrement dans le sujet actif, agent IA « CNV », carte dans Toutes les cartes, aide |
 | V33.2026.12.05.16.47 (artefact), site du 05/12 à 19h51 | Mode clair par défaut, même si l'ordinateur est réglé en sombre ; bouton 🌙 / ☀️ dans la barre du haut (choix gardé dans le navigateur) |
 | V33.2026.12.05.16.47 (artefact), site du 05/12 à 19h48 | Fond de carte blanc (mode clair), comme une carte IGN, courbes de niveau conservées |
 | V33.2026.12.05.16.47 (artefact), site du 05/12 à 18h40 | Écran 16 réorganisé : introduction illustrée, puis Série Enfant, Cartes archétypes, Personas en entreprise ; trois exemples d'atelier pour 25 personnes (grande entreprise, Star Wars, hôpital) ; grille 4 colonnes lue avec le yin et le yang |

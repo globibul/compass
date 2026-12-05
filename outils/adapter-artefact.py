@@ -108,6 +108,14 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .back-btn:hover{background:var(--ink); color:var(--paper)}
 .back-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
 .back-btn[hidden]{display:none}
+/* CNV */
+.cnv-loops{display:grid; grid-template-columns:1fr; gap:14px}
+@media (min-width:1300px){ .cnv-loops{grid-template-columns:1fr 1fr} }
+.cnv-h3{font-size:1.05rem; margin:0 0 8px}
+.cnv-fig{margin:4px 0 10px}
+.cnv-step{margin-bottom:10px}
+.cnv-help{font-size:.86rem; color:var(--muted); margin:2px 0 6px}
+.cnv-alert{font-size:.86rem; margin:6px 0 0; padding:4px 8px; border-left:3px solid #E0A100; background:color-mix(in srgb, #F2C200 14%, transparent); border-radius:4px}
 .mode-toggle{flex-shrink:0; width:30px; height:30px; border-radius:50%; border:1.5px solid var(--line); background:var(--panel); font-size:.95rem; line-height:1; cursor:pointer; padding:0}
 .mode-toggle:hover{border-color:var(--ink)}
 .mode-toggle:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
@@ -173,12 +181,14 @@ PHASES = [
                              'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
                              '/Acteurs', 'skill-stakeholders', 'constel',
                              '/Boucles et figures', 'toutes', 'cartes', 'skill-boucles', 'arch',
-                             '/Relire', 'interroger', 'reframe']),
+                             '/Relire', 'interroger', 'reframe',
+                             '/Dialoguer', 'cnv']),
   ('Activer',               ['ateliers', 'kpi', 'skill-boucles-actions', 'skill-paradox-design', 'u', 'cases']),
   (None,                    ['settings', 'help']),
 ]
 # Écrans propres au site (absents de l'artefact)
-SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateurs'}"}
+SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateurs'}",
+              'cnv': "{key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'}"}
 import re as _re
 m = _re.search(r"const RAIL_ITEMS = \[\n(.*?)\n\];\n", s, _re.S)
 if not m: sys.exit("RAIL_ITEMS introuvable dans l'artefact")
@@ -302,6 +312,43 @@ rep("  if(typeof syncNavbarHeight === 'function') syncNavbarHeight();\n  if(type
     "mt.textContent = d ? '☀️' : '🌙'; mt.title = l; mt.setAttribute('aria-label', l); mt.hidden = !!fixedMode; }\n}\n"
     "function toggleLightDark(){ setTheme('mode', document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); }")
 
+# 3 septies. CNV : du reproche à la demande (écran, agent IA, carte, aide) -------------------
+_cdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cnv')
+rep('  <section class="screen" id="screen-interroger">',
+    open(os.path.join(_cdir, 'section.html'), encoding='utf-8').read() + '  <section class="screen" id="screen-interroger">')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_cdir, 'cnv.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  if(name==='kpi') renderKpi();\n", "  if(name==='kpi') renderKpi();\n  if(name==='cnv') renderCnv();\n")
+rep("  if(key==='kpi') return kpiHasContent();\n", "  if(key==='kpi') return kpiHasContent();\n  if(key==='cnv') return cnvHasContent();\n")
+_skill = ("  },\n  {\n    id:'skill-cnv',\n    name:'CNV — du reproche à la demande',\n"
+  "    desc:\"Relit l'exercice CNV (observation, sentiment, besoin, demande) puis la boucle d'interaction avec Watzlawick, et propose un seul petit essai.\",\n"
+  "    systemPrompt:\"Tu es un coach formé à la Communication NonViolente (Marshall Rosenberg) et à l'école de Palo Alto (Watzlawick, Weakland, Fisch — Changements ; "
+  "Watzlawick — Comment réussir à échouer, ouvrage ironique lu à l'envers ; Watzlawick, Beavin, Jackson — Une logique de la communication). "
+  "On te donne les champs 1 à 10 de l'exercice « Du reproche à la demande ». Réponds en trois couches séparées : "
+  "1) COUCHE CNV : vérifie l'observation, le sentiment, le besoin et la demande ; propose au plus deux reformulations. "
+  "2) COUCHE WATZLAWICK : tentative de solution qui entretient le problème, changement 1 ou 2, recadrage, plus de la même chose, prescription du symptôme, logique paradoxale, utopie (Comment réussir à échouer lu à l'envers) ; seulement ce qui s'applique. "
+  "3) ARTICULATION : un seul petit essai concret et son indice observable. "
+  "Règles : ne pas inventer d'intention à la personne absente ; présenter son besoin comme une hypothèse ; ne pas inventer de filiation entre Rosenberg, Watzlawick et Jung ; "
+  "poser une question si le contexte manque ; signaler tout cas de harcèlement, de violence ou de danger, qui sort de l'exercice et demande d'orienter vers les relais compétents. "
+  "Réponds en français, structuré, 350 mots maximum, ton mesuré.\"\n  }\n];\nlet activeSkill")
+rep("  }\n];\nlet activeSkill", _skill)
+rep("const skillIcons = {", "const skillIcons = {'skill-cnv':'🕊️',")
+rep("  WORKED.cases.forEach((c,i) => TS_ITEMS.push({fam:fe, label:tsClean(c.title), sub:'Corrigé animateur · 3 boucles dessinées', kind:'worked', i}));\n",
+    "  WORKED.cases.forEach((c,i) => TS_ITEMS.push({fam:fe, label:tsClean(c.title), sub:'Corrigé animateur · 3 boucles dessinées', kind:'worked', i}));\n"
+    "  // CNV (ajouté par le site)\n"
+    "  const fcnv = fam('cnv', 'CNV : du reproche à la demande', 'Observation, sentiment, besoin, demande ; deux boucles dessinées (Camille et Sam) et un exercice en 10 étapes avec alertes. Écran CNV.');\n"
+    "  TS_ITEMS.push({fam:fcnv, label:'Exercice « Du reproche à la demande »', sub:'10 étapes, alertes non bloquantes, synthèse, agent IA', kind:'cnv'});\n"
+    "  TS_ITEMS.push({fam:fcnv, label:'Deux personnages, deux boucles', sub:'Boucle dysfonctionnelle et boucle conforme CNV', kind:'cnv'});\n")
+rep("  if(x.kind === 'carte'){ goTo('cartes');", "  if(x.kind === 'cnv'){ goTo('cnv'); return; }\n  if(x.kind === 'carte'){ goTo('cartes');")
+rep("  if(x.kind === 'carte') return TS_ICON_BOUCLES[x.i] || '';", "  if(x.kind === 'cnv') return '🕊️';\n  if(x.kind === 'carte') return TS_ICON_BOUCLES[x.i] || '';")
+rep('    <h2 class="section-title">Nouveautés de cette version (' + art_version + ')</h2>',
+    '    <h2 class="section-title">CNV — du reproche à la demande : mode d\'emploi</h2>\n'
+    '    <div class="card"><p><strong>1.</strong> Menu « Écouter et comprendre », rubrique <em>Dialoguer</em>, ou « Toutes les cartes ». '
+    '<strong>2.</strong> Lire les deux boucles de Camille et Sam, et les jouer en binôme. <strong>3.</strong> Remplir les 10 étapes de l\'exercice : '
+    'les alertes signalent un piège possible sans rien bloquer. <strong>4.</strong> Copier la synthèse, l\'enregistrer dans le sujet actif ou l\'envoyer à l\'agent CNV (IA). '
+    '<strong>5.</strong> Après l\'échange, noter la réaction et décider : poursuivre, ajuster ou arrêter.</p></div>\n\n'
+    '    <h2 class="section-title">Nouveautés de cette version (' + art_version + ')</h2>')
+
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
     '    <button class="back-btn" id="backBtn" onclick="navBack()" title="Revenir à l\'écran précédent" '
@@ -368,7 +415,7 @@ rep('<h2 class="section-title">Nouveautés de cette version (' + art_version + '
     'qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d\'icône, '
     'de logo et d\'image d\'accueil ; le fond reprend l\'ambiance d\'une carte de randonnée (courbes de niveau, quadrillage, '
     'barre d\'échelle, menu et bandeau du haut en bleu des couvertures de cartes IGN TOP RANDO 25). Le menu de gauche est rangé '
-    'en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». L\'écran 16 commence par une introduction illustrée, puis la série Enfant, les cartes archétypes et les personas en entreprise, suivis de trois exemples d\'atelier pour 25 personnes (grande entreprise, Star Wars, hôpital) ; la grille 4 colonnes se lit avec le yin et le yang. Nouvel atelier indicateurs (KPI) relié aux acteurs et aux boucles. Le site s\'ouvre en mode clair, sur un fond de carte blanc ; le bouton 🌙 / ☀️ en haut passe du clair au sombre. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
+    'en deux temps : « Écouter et comprendre » (avec des sous-titres) puis « Activer ». L\'écran 16 commence par une introduction illustrée, puis la série Enfant, les cartes archétypes et les personas en entreprise, suivis de trois exemples d\'atelier pour 25 personnes (grande entreprise, Star Wars, hôpital) ; la grille 4 colonnes se lit avec le yin et le yang. Nouvel atelier indicateurs (KPI) relié aux acteurs et aux boucles. Nouvel écran <strong>CNV : du reproche à la demande</strong> (Écouter et comprendre, rubrique Dialoguer) : l\'essentiel de la CNV, deux boucles dessinées (Camille et Sam), lecture Watzlawick et Jung, exercice en 10 étapes avec alertes, synthèse, enregistrement dans le sujet actif et agent IA. Le site s\'ouvre en mode clair, sur un fond de carte blanc ; le bouton 🌙 / ☀️ en haut passe du clair au sombre. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
     'l\'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>')
 
 open(dst, 'w', encoding='utf-8').write(s)
