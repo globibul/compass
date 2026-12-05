@@ -308,6 +308,9 @@ details.carte summary .ar-ic,.ts-chip .ar-ic{font-size:1.2em;margin-right:.35em}
 /* Ambiance carte de randonnée (style Compas) */
 html[data-palette="compas"] body{background-image:url(images/topo-clair.svg); background-size:800px; background-attachment:fixed}
 html[data-palette="compas"][data-mode="dark"] body{background-image:url(images/topo-sombre.svg)}
+/* Fond de carte blanc, comme une carte IGN (mode clair) */
+html[data-palette="compas"]:not([data-mode="dark"]) body{background-color:#fff}
+html[data-palette="compas"]:not([data-mode="dark"]) .navbar{background:rgba(255,255,255,.92)}
 html[data-palette="compas"] .navbar{background:color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter:blur(3px)}
 html[data-palette="compas"] .topbar{box-shadow:inset 0 6px 0 #C71F26}
 html[data-palette="compas"][data-style] .hero{background:var(--deep) url(images/topo-sombre.svg) 0 0/640px}
