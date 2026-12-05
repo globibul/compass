@@ -120,29 +120,29 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .tr-legend{list-style:none; display:flex; flex-wrap:wrap; gap:6px 16px; margin:10px 0 0; padding:0; font-size:.88rem}
 .tr-legend li{display:flex; align-items:center; gap:6px}
 .tr-key{display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--panel); border:3px solid var(--kc)}
-.tr-k-exercice{--kc:#0B7A3B} .tr-k-ia{--kc:#7A3FB8} .tr-k-savoir{--kc:#C26A00} .tr-k-frontiere{--kc:var(--ink); border-style:dashed}
+.tr-k-exercice{--kc:#5E7F4F} .tr-k-ia{--kc:#7A6290} .tr-k-savoir{--kc:#B07A3A} .tr-k-frontiere{--kc:var(--ink); border-style:dashed}
 .tr-chips{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0}
 .tr-chip{border:1.5px solid var(--line); background:var(--panel); color:var(--ink); border-radius:16px; padding:4px 12px; font-size:.88rem; cursor:pointer; box-shadow:inset 4px 0 0 var(--tc)}
 .tr-chip.on{border-color:var(--ink); font-weight:700}
 .tr-chip:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
 .tr-mapcard{padding:8px}
 .tr-svg{width:100%; height:auto; display:block; border-radius:10px; background:var(--paper); font-family:var(--f-body, sans-serif)}
-.tr-sea{fill:#CFEAF7} html[data-mode="dark"] .tr-sea{fill:#123247}
-.tr-wave{fill:none; stroke:#009DE0; stroke-opacity:.35; stroke-width:1.2}
-.tr-land{fill:var(--tc); fill-opacity:.30}
-.tr-land.on{fill-opacity:.52}
+.tr-sea{fill:#DDE4DF} html[data-mode="dark"] .tr-sea{fill:#22302E}
+.tr-wave{fill:none; stroke:#7E978F; stroke-opacity:.45; stroke-width:1.2}
+.tr-land{fill:var(--tc); fill-opacity:.34}
+.tr-land.on{fill-opacity:.55}
 .tr-hatch{stroke:var(--ink); stroke-opacity:.30; stroke-width:1.4}
 .tr-land.isle{fill-opacity:.85} html[data-mode="dark"] .tr-land.isle{fill-opacity:.55}
 .tr-mist{fill:#fff; fill-opacity:.75} html[data-mode="dark"] .tr-mist{fill:#cfd8e3; fill-opacity:.28}
 .tr-name.sm text{font-size:14px}
 .tr-contour{fill:none; stroke:#B07A4A; stroke-opacity:.35; stroke-width:1}
 html[data-mode="dark"] .tr-contour{stroke:#E0B48A; stroke-opacity:.25}
-.tr-river{fill:none; stroke:#009DE0; stroke-opacity:.55; stroke-width:4; stroke-linecap:round}
-.tr-port{font-size:30px} .tr-sealab{font-size:12px; font-style:italic; fill:#00628C} html[data-mode="dark"] .tr-sealab{fill:#8FD3F2}
-.tr-compass circle{fill:var(--panel); stroke:var(--ink); stroke-width:1.2} .tr-compass path{fill:var(--ink)} .tr-compass path.n{fill:#D62F2F} .tr-compass text{font-size:12px; font-weight:700; fill:var(--ink)}
+.tr-river{fill:none; stroke:#8CA3A8; stroke-opacity:.7; stroke-width:4; stroke-linecap:round}
+.tr-port{font-size:30px} .tr-sealab{font-size:12px; font-style:italic; fill:#55706A} html[data-mode="dark"] .tr-sealab{fill:#A9C2BB}
+.tr-compass circle{fill:var(--panel); stroke:var(--ink); stroke-width:1.2} .tr-compass path{fill:var(--ink)} .tr-compass path.n{fill:#A6452F} .tr-compass text{font-size:12px; font-weight:700; fill:var(--ink)}
 .tr-name{cursor:pointer} .tr-name text{font-size:21px; font-weight:800; font-style:italic; letter-spacing:.06em; fill:var(--ink); paint-order:stroke; stroke:var(--paper); stroke-width:5px}
-.tr-name.on text{text-decoration:underline} .tr-name:hover text{fill:#009DE0}
-.tr-name:focus{outline:none} .tr-name:focus-visible text{fill:#009DE0; text-decoration:underline}
+.tr-name.on text{text-decoration:underline} .tr-name:hover text{fill:#8A5A2B}
+.tr-name:focus{outline:none} .tr-name:focus-visible text{fill:#8A5A2B; text-decoration:underline}
 .tr-item{cursor:pointer}
 .tr-dot{fill:var(--panel); stroke:var(--kc); stroke-width:3.5}
 .tr-border .tr-dot{stroke-dasharray:5 3}
