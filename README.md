@@ -6,7 +6,7 @@ recadrage, acteurs, boucles systémiques, ateliers, avec des agents IA (Claude).
 - `compass/` : l'application, mise en ligne telle quelle.
 - [DEPLOIEMENT.md](DEPLOIEMENT.md) : mise en ligne automatique sur l'hébergeur (Gandi) par SFTP, même mécanisme que le dépôt `yoga`, et réglage de la clé Anthropic.
 
-Version : **V35.2026.12.05.16.48**
+Version : **V33.2026.12.05.16.47** (numéro de l'artefact)
 
 ## Contenu du dossier `compass/`
 
@@ -27,9 +27,15 @@ Version : **V35.2026.12.05.16.48**
 
 ## Mettre à jour depuis l'artefact
 
-L'artefact sur claude.ai reste la version de travail. Pour publier une nouvelle version, il faut reporter
-dans `compass/index.html` le passage marqué « Site hébergé » (fonction `callAnthropicApi` et `SITE_PROXY`),
-qui n'existe pas dans l'artefact.
+L'artefact sur claude.ai reste la version de travail. Enregistrez son HTML (par exemple `artefact.html`), puis :
+
+```bash
+python3 outils/adapter-artefact.py artefact.html compass/index.html
+```
+
+Le script ajoute ce qui n'existe que sur le site : appel de l'IA par `api/claude.php` (`SITE_PROXY`), photo et icônes,
+fond à courbes de niveau, menu bleu, bouton ← et navigation. Si l'artefact a trop changé pour qu'un de ces ajouts
+trouve sa place, le script s'arrête et indique lequel.
 
 ## Fond « carte de randonnée »
 
@@ -41,8 +47,8 @@ python3 outils/fond-topo.py compass/images
 
 ## Nouvelle version
 
-Format : `VX.Année.mois.jour.heure.minute`. Changez le numéro dans `compass/index.html`
-(`versionTag` et section « Nouveautés »), en haut de ce README, et ajoutez une ligne à l'historique.
+Format : `VX.Année.mois.jour.heure.minute`. Depuis V33.2026.12.05.16.47, le site reprend le numéro de l'artefact
+(affiché dans l'application). Changez-le en haut de ce README et ajoutez une ligne à l'historique.
 
 ## Aperçu sur votre ordinateur
 
@@ -60,6 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V33.2026.12.05.16.47 (artefact) | Nouvelle version de l'artefact : icônes sur toutes les cartes ; menu latéral bleu, comme le bord d'une carte IGN ; script `outils/adapter-artefact.py`. Le site suit désormais la numérotation de l'artefact |
 | V35.2026.12.05.16.48 | Navigation : bouton ← (écran précédent), bouton Retour du navigateur et geste retour du téléphone, une adresse par écran (#formulation…) |
 | V34.2026.12.05.16.37 | Ambiance carte de randonnée : courbes de niveau et quadrillage en fond, bandeau rouge de couverture, barre d'échelle sous les titres |
 | V33.2026.12.05.16.33 | Photo de la boussole : icônes (onglet, écran d'accueil, logo) et image du bandeau d'accueil |
