@@ -119,13 +119,57 @@ html[data-palette="compas"][data-style] h2.section-title::after{width:96px; heig
   background:repeating-linear-gradient(90deg, var(--ink) 0 24px, var(--panel) 24px 48px)}
 }
 @media print{ html[data-palette="compas"] body{background-image:none} }
-/* Menu de gauche en bleu, comme le bord d'une carte de randonnée */
+/* Bleu de couverture de carte IGN (estimation : à ajuster ici) : menu de gauche et bandeau du haut */
+html[data-palette="compas"]{--ign-bleu:#1F64AE}
+html[data-palette="compas"][data-mode="dark"]{--ign-bleu:#174E88}
+html[data-palette="compas"][data-style] .topbar{background:var(--ign-bleu)}
+html[data-palette="compas"][data-style] .topbar :is(h1,.sub,.version-tag,.credit-tag){color:#fff; opacity:1}
+html[data-palette="compas"][data-style] .topbar :is(.sub,.version-tag,.credit-tag){color:#E3ECF6}
 @media (min-width:1000px){
-html[data-palette="compas"][data-style] .rail{background:#0F4C81}
-html[data-palette="compas"][data-mode="dark"][data-style] .rail{background:#0B3A63}
+html[data-palette="compas"][data-style] .rail{background:var(--ign-bleu)}
+html[data-palette="compas"][data-style] .rail-item{color:#EEF3F9}
 }
 </style>
 <style id="themes">''')
+
+# 3 bis. Menu de gauche rangé par phases : Cadrer, Comprendre, Activer ------------------
+# (répartition reprise du schéma « Écouter · Comprendre · Activer » de l'accueil)
+PHASES = [
+  (None,         ['home']),
+  ('Cadrer',     ['demande', 'formulation', 'skill-stakeholders', 'constel', 'skill-ishikawa', 'diag',
+                  'skill-diag-ai', 'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
+                  'interroger', 'toutes', 'cartes', 'skill-boucles', 'arch']),
+  ('Comprendre', ['reframe', 'ateliers', 'u']),
+  ('Activer',    ['skill-paradox-design', 'skill-boucles-actions']),
+  (None,         ['cases', 'settings', 'help']),
+]
+import re as _re
+m = _re.search(r"const RAIL_ITEMS = \[\n(.*?)\n\];\n", s, _re.S)
+if not m: sys.exit("RAIL_ITEMS introuvable dans l'artefact")
+items = {}
+for line in m.group(1).split('\n'):
+    k = _re.match(r"\s*\{key:'([^']+)'", line)
+    if k: items[k.group(1)] = line.strip().rstrip(',')
+# Sans les sous-titres « Acteurs » et « Boucles », leurs numéros (1, 2, 3) prêteraient à confusion
+RELABEL = {'skill-stakeholders': 'Acteurs : cartes', 'constel': 'Acteurs : constellations',
+           'cartes': 'Boucles : cartes', 'skill-boucles': 'Boucles : identification',
+           'skill-boucles-actions': 'Boucles : actions'}
+for k, lab in RELABEL.items():
+    if k in items:
+        items[k] = _re.sub(r"num:'[^']*', label:'[^']*'", "num:'', label:'%s'" % lab, items[k])
+placed = [k for _, ks in PHASES for k in ks]
+missing = [k for k in placed if k not in items]
+if missing: sys.exit("Menu : écrans absents de l'artefact : " + ', '.join(missing))
+extra = [k for k in items if k not in placed]
+out = []
+for i, (head, ks) in enumerate(PHASES):
+    if i: out.append("{sep:true}")
+    if head: out.append("{head:'%s'}" % head)
+    if head == 'Activer' and extra:   # écrans nouveaux de l'artefact, pas encore rangés
+        ks = ks + extra
+    out += [items[k] for k in ks]
+s = s[:m.start(1)] + ',\n'.join('  ' + o for o in out) + s[m.end(1):]
+if extra: print("Attention : écrans non rangés, mis dans Activer :", ', '.join(extra))
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
@@ -192,7 +236,8 @@ rep('<h2 class="section-title">Nouveautés de cette version (' + art_version + '
     '    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, '
     'qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d\'icône, '
     'de logo et d\'image d\'accueil ; le fond reprend l\'ambiance d\'une carte de randonnée (courbes de niveau, quadrillage, '
-    'barre d\'échelle, menu bleu comme le bord d\'une carte). Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
+    'barre d\'échelle, menu et bandeau du haut en bleu comme la couverture d\'une carte IGN). Le menu de gauche est rangé '
+    'en trois phases : Cadrer, Comprendre, Activer. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à '
     'l\'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>')
 
 open(dst, 'w', encoding='utf-8').write(s)

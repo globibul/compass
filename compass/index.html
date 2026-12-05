@@ -297,10 +297,15 @@ html[data-palette="compas"][data-style] h2.section-title::after{width:96px; heig
   background:repeating-linear-gradient(90deg, var(--ink) 0 24px, var(--panel) 24px 48px)}
 }
 @media print{ html[data-palette="compas"] body{background-image:none} }
-/* Menu de gauche en bleu, comme le bord d'une carte de randonnée */
+/* Bleu de couverture de carte IGN (estimation : à ajuster ici) : menu de gauche et bandeau du haut */
+html[data-palette="compas"]{--ign-bleu:#1F64AE}
+html[data-palette="compas"][data-mode="dark"]{--ign-bleu:#174E88}
+html[data-palette="compas"][data-style] .topbar{background:var(--ign-bleu)}
+html[data-palette="compas"][data-style] .topbar :is(h1,.sub,.version-tag,.credit-tag){color:#fff; opacity:1}
+html[data-palette="compas"][data-style] .topbar :is(.sub,.version-tag,.credit-tag){color:#E3ECF6}
 @media (min-width:1000px){
-html[data-palette="compas"][data-style] .rail{background:#0F4C81}
-html[data-palette="compas"][data-mode="dark"][data-style] .rail{background:#0B3A63}
+html[data-palette="compas"][data-style] .rail{background:var(--ign-bleu)}
+html[data-palette="compas"][data-style] .rail-item{color:#EEF3F9}
 }
 </style>
 <style id="themes">
@@ -1717,7 +1722,7 @@ html #actorPage .book-box{margin-bottom:10px}
     <div class="card"><p><strong>1.</strong> Ouvrir l'écran 16 et un seul des dix blocs. <strong>2.</strong> Partir d'une situation réelle. <strong>3.</strong> Chacun choisit sa figure. <strong>4.</strong> Discuter lumière, ombre et levier, ou remplir la grille 4 colonnes (1, 2, 3, 4) ; les lignes libres ne sont pas enregistrées. <strong>5.</strong> Choisir un essai réversible.</p></div>
 
     <h2 class="section-title">Nouveautés de cette version (V33.2026.12.05.16.47)</h2>
-    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d'icône, de logo et d'image d'accueil ; le fond reprend l'ambiance d'une carte de randonnée (courbes de niveau, quadrillage, barre d'échelle, menu bleu comme le bord d'une carte). Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à l'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>
+    <div class="card"><p><strong>Version en ligne (site) :</strong> sur le site, les agents IA passent par le serveur, qui garde la clé Anthropic (mot de passe demandé si le site est protégé). La photo de la boussole sert d'icône, de logo et d'image d'accueil ; le fond reprend l'ambiance d'une carte de randonnée (courbes de niveau, quadrillage, barre d'échelle, menu et bandeau du haut en bleu comme la couverture d'une carte IGN). Le menu de gauche est rangé en trois phases : Cadrer, Comprendre, Activer. Le bouton ← en haut, le bouton Retour du navigateur et le geste retour du téléphone ramènent à l'écran précédent ; chaque écran a sa propre adresse (par exemple <code>#formulation</code>).</p></div>
     <div class="card"><p><strong>Écouter · Comprendre · Activer (renommage) :</strong> les trois phases s'appellent désormais Écouter (ex-Découvrir), Comprendre (ex-Designer) et Activer (ex-Déclencher) : image de l'accueil, cube, écran 18, aide et menu. Les sous-titres des phases ont été reformulés par moi (Écouter : entendre la demande, les acteurs, le système ; Comprendre : relire, puis choisir une série d'ateliers ; Activer : lancer la série, observer, relire) : à valider. Le contenu des cases n'a pas changé.</p>
     <p style="margin-top:8px"><strong>Icônes (nouveau) :</strong> chaque carte a son icône : 9 cartes de boucles, 2 exercices, 12 archétypes, 9 cartes Enfant, 25 personas, 25 films, 25 Star Wars, 16 types MBTI, plus deux nouveaux blocs de l'écran 16 : « 11. Cartes animaux (12) » et « 12. Personas de dessin animé (25) ». Chaque section (écrans 16 et 19) a un pictogramme. Les icônes des archétypes, personas, Enfant, animaux et dessins animés viennent de ton jeu de cartes (canvas Design) ; celles des boucles, exercices, films, Star Wars et MBTI sont mes choix, à ajuster. L'affichage des emojis dépend de l'appareil.</p></div>
 
@@ -2104,38 +2109,31 @@ let activeCaseId = null; // sujet actif : les résultats s'y enregistrent direct
 
 const RAIL_ITEMS = [
   {key:'home', icon:'🏠', num:'', label:'Accueil'},
+  {sep:true},
+  {head:'Cadrer'},
   {key:'demande', icon:'🎯', num:'0', label:'Cadrage demande', ia:true},
   {key:'formulation', icon:'📋', num:'1', label:'Formulation'},
+  {key:'skill-stakeholders', icon:'🗺️', num:'', label:'Acteurs : cartes', ia:true},
+  {key:'constel', icon:'✳️', num:'', label:'Acteurs : constellations'},
   {key:'skill-ishikawa', icon:'🔍', num:'2', label:'Analyse causale', ia:true},
   {key:'diag', icon:'🧭', num:'3', label:'Diagnostic', ia:true},
-  {key:'reframe', icon:'🔄', num:'4', label:'Recadrage'},
   {key:'skill-diag-ai', icon:'🧠', num:'5', label:'Diagnostic IA', ia:true},
-  {key:'skill-paradox-design', icon:'🎭', num:'7', label:'Interv. paradoxale', ia:true},
   {key:'skill-schutz-watzlawick', icon:'🌍', num:'9', label:'Schütz', ia:true},
   {key:'skill-crozier-watzlawick', icon:'🏛️', num:'10', label:'Crozier', ia:true},
-  {sep:true},
-  {head:'Interroger'},
   {key:'interroger', icon:'❓', num:'17', label:'Interroger le système'},
-  {sep:true},
-  {head:'Acteurs'},
-  {key:'skill-stakeholders', icon:'🗺️', num:'1', label:'Cartes des acteurs', ia:true},
-  {key:'constel', icon:'✳️', num:'2', label:'Constellations'},
-  {sep:true},
-  {head:'Cartes'},
   {key:'toutes', icon:'🗃️', num:'19', label:'Toutes les cartes'},
-  {sep:true},
-  {head:'Boucles'},
-  {key:'cartes', icon:'🃏', num:'1', label:'Cartes + explication'},
-  {key:'skill-boucles', icon:'🔁', num:'2', label:'Identification', ia:true},
-  {key:'skill-boucles-actions', icon:'🧪', num:'3', label:'Actions', ia:true},
-  {sep:true},
-  {head:'Figures'},
+  {key:'cartes', icon:'🃏', num:'', label:'Boucles : cartes'},
+  {key:'skill-boucles', icon:'🔁', num:'', label:'Boucles : identification', ia:true},
   {key:'arch', icon:'🎴', num:'16', label:'Archétypes & personas'},
   {sep:true},
   {head:'Comprendre'},
+  {key:'reframe', icon:'🔄', num:'4', label:'Recadrage'},
   {key:'ateliers', icon:'🧩', num:'18', label:'Série d\'ateliers'},
-  {sep:true},
   {key:'u', icon:'∪', num:'15', label:'Parcours en U'},
+  {sep:true},
+  {head:'Activer'},
+  {key:'skill-paradox-design', icon:'🎭', num:'7', label:'Interv. paradoxale', ia:true},
+  {key:'skill-boucles-actions', icon:'🧪', num:'', label:'Boucles : actions', ia:true},
   {sep:true},
   {key:'cases', icon:'🗂️', num:'', label:'Sujets'},
   {key:'settings', icon:'⚙️', num:'', label:'Réglages IA'},
