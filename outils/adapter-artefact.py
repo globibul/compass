@@ -116,6 +116,17 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .cnv-step{margin-bottom:10px}
 .cnv-help{font-size:.86rem; color:var(--muted); margin:2px 0 6px}
 .cnv-alert{font-size:.86rem; margin:6px 0 0; padding:4px 8px; border-left:3px solid #E0A100; background:color-mix(in srgb, #F2C200 14%, transparent); border-radius:4px}
+/* Constellations : plateau à côté de l'analyse */
+.co-split.on{display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,36%); gap:16px; align-items:start}
+.co-split.on > #skillOutput{grid-column:1; grid-row:1; min-width:0}
+.co-split.on > #coPin{grid-column:2; grid-row:1; position:sticky; top:calc(var(--navbar-h) + 12px); max-height:calc(100vh - var(--navbar-h) - 24px); overflow:auto}
+@media (max-width:900px){ .co-split.on{display:flex; flex-direction:column-reverse} .co-split.on > #coPin{position:static; max-height:none} }
+.co-pin{margin:0; padding:10px 12px}
+.co-pin summary{cursor:pointer}
+.co-pin-date{font-size:.8rem; color:var(--muted); font-weight:400}
+.co-pin-svg{width:100%; max-width:380px; display:block; margin:8px auto 4px}
+.co-pin-list{font-size:.85rem; margin:4px 0 4px 1.2em; padding:0; columns:2}
+.co-pin-obs{font-size:.85rem; margin:6px 0}
 /* Carte des territoires */
 .tr-howto summary{cursor:pointer; list-style:revert}
 .tr-howto summary:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
@@ -405,6 +416,18 @@ rep('  <section class="screen" id="screen-interroger">',
 rep('/* ============ INIT ============ */',
     open(os.path.join(_tdir, 'territoires.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
 rep("  if(name==='cnv') renderCnv();\n", "  if(name==='cnv') renderCnv();\n  if(name==='territoires') renderTerritoires();\n")
+
+# 3 nonies. Constellations : plateau conservé et affiché à côté de l'analyse « Cartes des acteurs » ----
+_pdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'constel-plateau')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_pdir, 'plateau.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  if(name==='constel') coRender();", "  if(name==='constel') coEnsureLoaded().then(coRender);\n  if(name==='skill-run') coPinRender();")
+rep("  updateTabs();\n}\nfunction coAdd(){", "  updateTabs(); coPersist();\n}\nfunction coAdd(){")
+rep('id="coObs" rows="4" oninput="updateTabs()"', 'id="coObs" rows="4" oninput="updateTabs();coPersist()"')
+rep("  const t = coText();\n  await openSkill('skill-stakeholders');", "  const t = coText();\n  coSnapshot();\n  await openSkill('skill-stakeholders');")
+rep('    <div id="skillOutput"></div>', '    <div class="co-split" id="coSplit"><div id="skillOutput"></div><aside id="coPin" hidden></aside></div>')
+rep("<p><strong>Données :</strong> le plateau reste en mémoire tant que la page est ouverte ; il n'est ni enregistré ni inclus dans l'export. Copiez-le pour le garder.</p>",
+    "<p><strong>Données :</strong> le plateau et les observations sont gardés sur cet appareil, même après fermeture de la page ; ils ne sont pas inclus dans l'export JSON. Copiez-les pour les partager. Quand vous l'envoyez à l'analyse, une copie du plateau reste affichée à côté de l'analyse.</p>")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
