@@ -1,0 +1,47 @@
+  <!-- ===== GRILLE SERA : ÉCOUTER EN 4 DIMENSIONS (ajouté par le site : outils/sera/) ===== -->
+  <section class="screen" id="screen-sera">
+    <h2 class="section-title">Grille SERA — écouter en 4 dimensions</h2>
+    <div class="card" style="border-left:5px solid var(--brand);">
+      <p><strong>Sens, Énergie, Relations, Apprentissages.</strong> Quatre dimensions toujours présentes, qui s'influencent les unes les autres : on les regarde ensemble, jamais isolément. La grille sert à <strong>orienter l'écoute</strong> pendant un entretien ; ce n'est pas une théorie ni un diagnostic.</p>
+      <div id="seraFig" class="sera-fig"></div>
+      <p class="hint" style="margin-top:6px">Modèle issu d'un ouvrage de coaching d'organisation : <em>La transformation permanente. Une introduction au coaching d'organisation</em> (P. Dugois, Ph. Béon, Th. Gauthron, éditions EMS), qui l'attribue à Patrick Dugois. Référence repérée en ligne, à vérifier dans l'ouvrage. Questions et icônes reprises de la présentation « Avancer ensemble ».</p>
+    </div>
+
+    <details class="book-box" open><summary>Mode d'emploi de l'entretien</summary>
+      <ol>
+        <li><strong>Cadre</strong> : confidentialité, les propos ne sont pas attribués nominativement ; droit de ne pas répondre.</li>
+        <li><strong>Questions</strong> : 10 questions réparties en 3-2-3-2. Elles peuvent être adaptées à la personne, sans changer leur intention : favoriser une réflexion personnelle et un échange.</li>
+        <li><strong>Écoute</strong> : privilégier « ce qui se passe » et « ce qui a été essayé » plutôt que « pourquoi ».</li>
+        <li><strong>Règle de l'intervieweur</strong> : noter le fait observé séparément de l'interprétation (marquée comme hypothèse).</li>
+        <li><strong>Lecture</strong> : pour chaque dimension, indiquer si elle apparaît comme une ressource, une tension ou une piste à explorer.</li>
+      </ol>
+    </details>
+
+    <div class="card">
+      <div class="sera-who">
+        <div><label class="field-label" for="sera_qui">Personne interviewée (rôle, jamais le nom)</label><input type="text" id="sera_qui" maxlength="80" placeholder="Ex. : infirmière de nuit, cadre de santé…" oninput="seraSet('qui', this.value)"></div>
+        <div><label class="field-label" for="sera_niveau">Niveau</label><select id="sera_niveau" onchange="seraSet('niveau', this.value)"><option value="">— choisir —</option><option>CODIR</option><option>Encadrement</option><option>Terrain</option><option>Autre</option></select></div>
+        <div><label class="field-label" for="sera_date">Date</label><input type="date" id="sera_date" onchange="seraSet('date', this.value)"></div>
+      </div>
+    </div>
+
+    <div id="seraForm"></div>
+
+    <h2 class="section-title">Synthèse SERA</h2>
+    <div class="card" id="seraSynth"></div>
+    <div class="row-btns">
+      <button class="btn" onclick="seraToAgent()">Envoyer à l'analyse SERA <span class="ia-badge">IA</span></button>
+      <button class="btn ghost small" onclick="seraCopy()">📋 Copier</button>
+      <button class="btn ghost small" onclick="seraSaveToCase()">Enregistrer dans le sujet actif</button>
+      <button class="btn ghost small" onclick="seraExample()">Exemple fictif</button>
+      <button class="btn ghost small" id="seraReset" onclick="seraClear()">Nouvel entretien (vider)</button>
+    </div>
+    <textarea id="seraOut" class="md-box" rows="8" readonly style="display:none;margin-top:10px"></textarea>
+
+    <details class="book-box"><summary>Lecture Palo Alto et fiabilité</summary>
+      <p><strong>Liens avec Watzlawick</strong> (notes de la présentation) : Q2 est un recadrage ; Q5 relève de l'ultrasolution (<em>Comment réussir à échouer</em>, lu à l'envers) ; Q9 cherche la tentative de solution qui entretient le problème (<em>Changements</em>).</p>
+      <p><strong>Fiabilité :</strong> environ 50 % (jugement non mesuré). Un entretien donne un point de vue : croiser les trois niveaux (CODIR, encadrement, terrain) et plusieurs personnes avant toute conclusion.</p>
+      <p><strong>Données :</strong> l'entretien en cours est gardé sur cet appareil. « Enregistrer dans le sujet actif » l'ajoute à l'historique du sujet (inclus dans l'export JSON) ; « Nouvel entretien » vide la grille.</p>
+    </details>
+  </section>
+

@@ -143,6 +143,31 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .md-table th, .md-table td{border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top}
 .md-table th{background:color-mix(in srgb, var(--ink) 6%, transparent)}
 #skillMarkdownView{margin-top:8px}
+/* Grille SERA */
+.sera-fig{margin:12px auto 0; max-width:520px}
+.sera-svg{width:100%; height:auto; display:block}
+.sera-link{stroke:var(--muted); stroke-width:2; stroke-dasharray:5 4}
+.sera-arrow{fill:var(--muted)}
+.sera-core{fill:var(--panel); stroke:var(--ink); stroke-width:1.5}
+.sera-core-t{font-size:20px; font-weight:800; letter-spacing:.12em; fill:var(--ink)}
+.sera-node{cursor:pointer} .sera-node:focus{outline:none} .sera-node:focus-visible circle, .sera-node:hover circle{stroke:var(--focus); stroke-width:4}
+.sera-nom{font-size:18px; font-weight:700; fill:var(--ink)} .sera-l{font-size:22px; font-weight:900}
+.sera-who{display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px}
+@media (max-width:700px){ .sera-who{grid-template-columns:1fr} }
+.sera-dim summary{cursor:pointer; display:flex; align-items:center; gap:10px; flex-wrap:wrap; list-style:revert}
+.sera-badge{display:inline-flex; width:34px; height:34px; border-radius:50%; align-items:center; justify-content:center; flex-shrink:0}
+.sera-badge img{width:20px; height:20px}
+.sera-sub{font-size:.85rem; color:var(--muted); font-style:italic}
+.sera-q{margin:12px 0 4px; padding-top:8px; border-top:1px solid var(--line)}
+.sera-qt{margin:0 0 6px} .sera-qt b{color:#1F7A70; margin-right:4px}
+html[data-mode="dark"] .sera-qt b{color:#5CC2B5}
+.sera-tag{display:inline-block; font-size:.75rem; padding:1px 8px; border-radius:10px; border:1px solid var(--line); color:var(--muted); margin-left:4px; vertical-align:middle}
+.sera-2col{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:700px){ .sera-2col{grid-template-columns:1fr} }
+.sera-synth{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px}
+@media (max-width:700px){ .sera-synth{grid-template-columns:1fr 1fr} }
+.sera-cell{display:flex; flex-direction:column; gap:4px; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--panel); font-size:.9rem}
+.sera-lect{font-size:.82rem; color:var(--muted)} .sera-lect.ressource{color:#3F7A3A; font-weight:700} .sera-lect.tension{color:#A6452F; font-weight:700} .sera-lect.explorer{color:#8A6A1F; font-weight:700}
 /* Carte des territoires */
 .tr-howto summary{cursor:pointer; list-style:revert}
 .tr-howto summary:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
@@ -251,7 +276,7 @@ html[data-palette="compas"][data-style][data-style] .rail-sub{color:var(--ign-en
 # (ou du site, voir SITE_ITEMS).
 PHASES = [
   (None,                    ['home']),
-  ('Écouter et comprendre', ['territoires', '/La demande', 'demande', 'formulation',
+  ('Écouter et comprendre', ['territoires', '/La demande', 'demande', 'formulation', 'sera',
                              '/Diagnostics', 'skill-ishikawa', 'diag', 'skill-diag-ai',
                              'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
                              '/Acteurs', 'skill-stakeholders', 'constel',
@@ -264,7 +289,8 @@ PHASES = [
 # Écrans propres au site (absents de l'artefact)
 SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateurs'}",
               'cnv': "{key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'}",
-              'territoires': "{key:'territoires', icon:'🏞️', num:'', label:'Carte des territoires'}"}
+              'territoires': "{key:'territoires', icon:'🏞️', num:'', label:'Carte des territoires'}",
+              'sera': "{key:'sera', icon:'👂', num:'', label:'Grille SERA (entretien)', ia:true}"}
 import re as _re
 m = _re.search(r"const RAIL_ITEMS = \[\n(.*?)\n\];\n", s, _re.S)
 if not m: sys.exit("RAIL_ITEMS introuvable dans l'artefact")
@@ -458,6 +484,26 @@ rep('''      <textarea id="skillMarkdownText" class="md-box" rows="12" readonly>
       <textarea id="skillMarkdownText" class="md-box" rows="12" readonly style="display:none"></textarea>''')
 rep("    document.getElementById('skillMarkdownText').value = skillMarkdown(lastSkillResult);",
     "    document.getElementById('skillMarkdownText').value = skillMarkdown(lastSkillResult);\n    document.getElementById('skillMarkdownView').innerHTML = mdRender(skillMarkdown(lastSkillResult));")
+
+# 3 undecies. Grille SERA (Sens, Énergie, Relations, Apprentissages) : entretien, image, agent IA ----
+_sdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sera')
+rep('  <section class="screen" id="screen-interroger">',
+    open(os.path.join(_sdir, 'section.html'), encoding='utf-8').read() + '  <section class="screen" id="screen-interroger">')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_sdir, 'sera.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  if(name==='cnv') renderCnv();\n", "  if(name==='cnv') renderCnv();\n  if(name==='sera') renderSera();\n")
+rep("  if(key==='cnv') return cnvHasContent();\n", "  if(key==='cnv') return cnvHasContent();\n  if(key==='sera') return seraHasContent();\n")
+rep("  }\n];\nlet activeSkill", ("  },\n  {\n    id:'skill-sera',\n    name:'SERA — relecture d\\'un entretien',\n"
+  "    desc:\"Relit un entretien selon Sens, Énergie, Relations, Apprentissages : faits et hypothèses, liens entre dimensions, lecture Watzlawick, questions de relance.\",\n"
+  "    systemPrompt:\"Tu es un coach d'organisation. On te donne un entretien noté avec la grille SERA (Sens, Énergie, Relations, Apprentissages), modèle de coaching d'organisation présenté comme une carte qui oriente l'écoute, pas comme une théorie. "
+  "Pour chaque question, l'intervieweur a séparé les faits (mots exacts) de ses hypothèses. Réponds en quatre parties : "
+  "1) PAR DIMENSION : ce que disent les faits, ce qui reste hypothèse, et si la dimension paraît ressource, tension ou à explorer. "
+  "2) LIENS : comment les dimensions s'influencent ici (par exemple une tension de relations qui explique une fuite d'énergie) ; au plus trois liens, formulés comme hypothèses. "
+  "3) LECTURE WATZLAWICK : Q2 est un recadrage, Q5 peut révéler une ultrasolution (Comment réussir à échouer, lu à l'envers), Q9 la tentative de solution qui entretient le problème (plus de la même chose) ; seulement ce qui s'applique. "
+  "4) SUITE : trois questions de relance et une hypothèse à vérifier auprès d'un autre niveau (CODIR, encadrement ou terrain). "
+  "Règles : un entretien est un point de vue ; ne rien conclure sur l'organisation entière ; ne pas attribuer d'intention aux absents ; ne jamais nommer de personne ; poser une question si le contexte manque ; "
+  "signaler toute souffrance, violence ou harcèlement, qui sort de l'exercice et demande d'orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré.\"\n  }\n];\nlet activeSkill"))
+rep("const skillIcons = {", "const skillIcons = {'skill-sera':'👂',")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
