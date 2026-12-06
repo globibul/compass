@@ -1,0 +1,33 @@
+  <!-- ===== HABITUS : LIRE CE QUI VA DE SOI (territoire Bourdieu ; ajouté par le site : outils/habitus/) ===== -->
+  <section class="screen" id="screen-habitus">
+    <h2 class="section-title">Habitus — lire ce qui va de soi</h2>
+    <div class="card" style="border-left:5px solid #6F8C8A;">
+      <p><strong>Le territoire Bourdieu.</strong> L'<strong>habitus</strong> désigne l'ensemble des <strong>dispositions</strong> (manières de faire, de parler, de juger, de se tenir) acquises au fil d'une trajectoire : famille, formation, métier, institution. Il fait paraître <strong>naturel</strong> ce qui a été appris. Il se forme dans des conditions d'existence, produit des pratiques, et ces pratiques reconduisent souvent les conditions qui l'ont formé : une boucle.</p>
+      <div id="hbFig" class="am-fig"></div>
+      <p class="hint" style="margin-top:6px">Repères : Pierre Bourdieu, <em>Le Sens pratique</em> (1980), où l'habitus est défini comme un système de « dispositions durables et transposables » ; <em>La Distinction</em> (1979) pour les capitaux et les goûts. Formulations résumées ici, à vérifier dans les ouvrages.</p>
+    </div>
+    <details class="book-box" open><summary>Règles de prudence</summary>
+      <ul>
+        <li>On décrit des <strong>dispositions</strong> et des <strong>positions</strong>, jamais la valeur des personnes.</li>
+        <li>Pas de fatalisme : un habitus est durable, pas immuable ; les trajectoires bougent.</li>
+        <li>Ne pas réduire quelqu'un à son origine sociale : rester sur ce qui s'observe dans la situation.</li>
+        <li>Mon propre habitus d'intervenant colore ma lecture : le noter aussi.</li>
+      </ul>
+    </details>
+    <div id="hbForm"></div>
+    <h2 class="section-title">Synthèse</h2>
+    <div class="card" id="hbSynth"></div>
+    <div class="row-btns">
+      <button class="btn" onclick="hbToAgent()">Envoyer à l'analyse <span class="ia-badge">IA</span></button>
+      <button class="btn ghost small" onclick="hbCopy()">📋 Copier</button>
+      <button class="btn ghost small" onclick="hbSaveToCase()">Enregistrer dans le sujet actif</button>
+      <button class="btn ghost small" onclick="hbExample()">Exemple fictif</button>
+      <button class="btn ghost small" id="hbReset" onclick="hbClear()">Vider</button>
+    </div>
+    <textarea id="hbOut" class="md-box" rows="8" readonly style="display:none;margin-top:10px"></textarea>
+    <details class="book-box"><summary>Fiabilité et données</summary>
+      <p><strong>Fiabilité :</strong> environ 45 % (jugement non mesuré) : les dispositions se déduisent de pratiques observées ; croiser plusieurs situations et plusieurs personnes avant de conclure.</p>
+      <p><strong>Données :</strong> l'exercice est gardé sur cet appareil ; « Enregistrer dans le sujet actif » l'ajoute à l'historique du sujet (inclus dans l'export JSON).</p>
+    </details>
+  </section>
+

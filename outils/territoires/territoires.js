@@ -70,6 +70,7 @@ const TR_ITEMS = [
   {k:'skill-schutz-watzlawick', ico:'🌍', lab:'Schütz × Watzlawick', kind:'ia', t:'schutz', b:'watzlawick', x:470, y:226, up:true},
   {k:'skill-crozier-watzlawick', ico:'🏛️', lab:'Crozier × Watzlawick', kind:'ia', t:'crozier', b:'watzlawick', x:600, y:262, up:true},
   {k:'skill-stakeholders', ico:'🗺️', lab:'Cartes des acteurs', kind:'ia', t:'crozier', x:728, y:160},
+  {k:'habitus', ico:'🎓', lab:'Habitus', kind:'exercice', t:'bourdieu', x:915, y:200},
   {k:'constel', ico:'✳️', lab:'Jetons', kind:'exercice', t:'constellations', x:62, y:560},
   {k:'skill-boucles', ico:'🔁', lab:'Identification des boucles', kind:'ia', t:'systemique', x:450, y:500},
   {k:'cartes', ico:'🃏', lab:'Cartes + explication', kind:'savoir', t:'systemique', x:620, y:500},

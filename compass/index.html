@@ -357,6 +357,9 @@ html[data-mode="dark"] .pc-obj{fill:#3A332A} html[data-mode="dark"] .pc-tool .pc
 .pc-check input{margin-top:3px; width:18px; height:18px; flex-shrink:0; accent-color:#7F8F5B}
 .pc-check.on span{color:var(--muted); text-decoration:line-through}
 .am-fig{margin:12px auto 0; max-width:560px}
+.hb-link{fill:none; stroke:var(--muted); stroke-width:2.2} .hb-arrow{fill:var(--muted)}
+.hb-r{font-size:26px; font-weight:900; fill:#6F8C8A}
+.hb-synth{grid-template-columns:repeat(3, 1fr)}
 .am-svg{width:100%; height:auto; display:block}
 .am-wave{fill:none; stroke:#6F8C8A; stroke-width:2}
 .am-ice-top{fill:#F3EEE4; stroke:#A7A39B; stroke-width:1.5}
@@ -1774,6 +1777,39 @@ html #actorPage .book-box{margin-bottom:10px}
     <p class="hint" style="margin-top:8px">Check-lists : première version rédigée pour Boussole, <strong>à valider et à compléter</strong> selon ta pratique. Elles aident à ne rien oublier ; elles ne remplacent pas le jugement de l'intervenant.</p>
   </section>
 
+  <!-- ===== HABITUS : LIRE CE QUI VA DE SOI (territoire Bourdieu ; ajouté par le site : outils/habitus/) ===== -->
+  <section class="screen" id="screen-habitus">
+    <h2 class="section-title">Habitus — lire ce qui va de soi</h2>
+    <div class="card" style="border-left:5px solid #6F8C8A;">
+      <p><strong>Le territoire Bourdieu.</strong> L'<strong>habitus</strong> désigne l'ensemble des <strong>dispositions</strong> (manières de faire, de parler, de juger, de se tenir) acquises au fil d'une trajectoire : famille, formation, métier, institution. Il fait paraître <strong>naturel</strong> ce qui a été appris. Il se forme dans des conditions d'existence, produit des pratiques, et ces pratiques reconduisent souvent les conditions qui l'ont formé : une boucle.</p>
+      <div id="hbFig" class="am-fig"></div>
+      <p class="hint" style="margin-top:6px">Repères : Pierre Bourdieu, <em>Le Sens pratique</em> (1980), où l'habitus est défini comme un système de « dispositions durables et transposables » ; <em>La Distinction</em> (1979) pour les capitaux et les goûts. Formulations résumées ici, à vérifier dans les ouvrages.</p>
+    </div>
+    <details class="book-box" open><summary>Règles de prudence</summary>
+      <ul>
+        <li>On décrit des <strong>dispositions</strong> et des <strong>positions</strong>, jamais la valeur des personnes.</li>
+        <li>Pas de fatalisme : un habitus est durable, pas immuable ; les trajectoires bougent.</li>
+        <li>Ne pas réduire quelqu'un à son origine sociale : rester sur ce qui s'observe dans la situation.</li>
+        <li>Mon propre habitus d'intervenant colore ma lecture : le noter aussi.</li>
+      </ul>
+    </details>
+    <div id="hbForm"></div>
+    <h2 class="section-title">Synthèse</h2>
+    <div class="card" id="hbSynth"></div>
+    <div class="row-btns">
+      <button class="btn" onclick="hbToAgent()">Envoyer à l'analyse <span class="ia-badge">IA</span></button>
+      <button class="btn ghost small" onclick="hbCopy()">📋 Copier</button>
+      <button class="btn ghost small" onclick="hbSaveToCase()">Enregistrer dans le sujet actif</button>
+      <button class="btn ghost small" onclick="hbExample()">Exemple fictif</button>
+      <button class="btn ghost small" id="hbReset" onclick="hbClear()">Vider</button>
+    </div>
+    <textarea id="hbOut" class="md-box" rows="8" readonly style="display:none;margin-top:10px"></textarea>
+    <details class="book-box"><summary>Fiabilité et données</summary>
+      <p><strong>Fiabilité :</strong> environ 45 % (jugement non mesuré) : les dispositions se déduisent de pratiques observées ; croiser plusieurs situations et plusieurs personnes avant de conclure.</p>
+      <p><strong>Données :</strong> l'exercice est gardé sur cet appareil ; « Enregistrer dans le sujet actif » l'ajoute à l'historique du sujet (inclus dans l'export JSON).</p>
+    </details>
+  </section>
+
   <section class="screen" id="screen-interroger">
     <h2 class="section-title">17 — Interroger le système (questionnaire du coach)</h2>
     <div class="card"><p>Ce questionnaire sert à <strong>formuler des hypothèses sur le système, pas à le juger</strong>. Huit parties : identification, boucles, acteurs, Crozier, culture, constellation, introspection du coach, schémas de répétition. Choisis 2 ou 3 questions par partie : un entretien d'environ 60 à 90 minutes (repère à ajuster) ne permet pas de tout poser.</p>
@@ -2663,6 +2699,7 @@ const RAIL_ITEMS = [
   {key:'skill-crozier-watzlawick', icon:'🏛️', num:'10', label:'Crozier', ia:true},
   {sub:'Acteurs'},
   {key:'skill-stakeholders', icon:'🗺️', num:'', label:'Cartes des acteurs', ia:true},
+  {key:'habitus', icon:'🎓', num:'', label:'Habitus (Bourdieu)', ia:true},
   {key:'constel', icon:'✳️', num:'', label:'Constellations'},
   {sub:'Boucles et figures'},
   {key:'toutes', icon:'🗃️', num:'19', label:'Toutes les cartes'},
@@ -2737,6 +2774,7 @@ function tabHasContent(key){
   if(key==='ateliers') return wsHasContent();
   if(key==='kpi') return kpiHasContent();
   if(key==='cnv') return cnvHasContent();
+  if(key==='habitus') return hbHasContent();
   if(key==='angles') return amHasContent();
   if(key==='sera') return seraHasContent();
   if(key==='constel') return coTokens.length > 0 || !!document.getElementById('coObs').value.trim();
@@ -2823,6 +2861,7 @@ function goTo(name, skipRemember){
   if(name==='ateliers') renderAteliers();
   if(name==='kpi') renderKpi();
   if(name==='cnv') renderCnv();
+  if(name==='habitus') renderHabitus();
   if(name==='parcours') renderParcours();
   if(name==='angles') renderAngles();
   if(name==='sera') renderSera();
@@ -3447,6 +3486,12 @@ const skills = [
     name:'Angles morts — dit et non-dit',
     desc:"Relit ce qui est dit et ce qui ne l'est pas : hypothèses de non-dit, angle mort de l'observateur, questions ouvertes pour vérifier sans accuser.",
     systemPrompt:"Tu es un coach d'organisation attentif au non-verbal et aux silences. On te donne un exercice en quatre blocs : ce qui est dit, ce qui n'est pas dit (hypothèses), l'angle mort de l'observateur, et une question pour vérifier. Appuis : l'axiome de Watzlawick « on ne peut pas ne pas communiquer » (un silence est aussi un message, mais son sens reste à vérifier) et la fenêtre de Johari (zone aveugle : ce que d'autres voient et que l'on ne voit pas). Réponds en quatre parties : 1) ÉCARTS : ce qui frappe entre le dit et le non-dit ; distingue faits observés et hypothèses. 2) HYPOTHÈSES : au plus trois lectures possibles d'un silence ou d'un évitement, chacune avec une lecture alternative bienveillante (protection, loyauté, fatigue, manque de lieu pour le dire). 3) L'OBSERVATEUR : ce que sa position ou sa méthode préférée peut lui cacher ; qui d'autre consulter. 4) VÉRIFIER : trois questions ouvertes, non accusatrices, et un indice observable à suivre. Règles : le non-dit est une hypothèse, jamais une preuve ; un silence n'est ni un accord ni une opposition ; ne jamais attribuer d'intention ni désigner de coupable ; ne jamais nommer de personne ; ne pas pousser à forcer la parole ; poser une question si le contexte manque ; si apparaissent souffrance, violence ou harcèlement, arrêter l'analyse et orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré."
+  },
+  {
+    id:'skill-habitus',
+    name:'Habitus — lecture Bourdieu',
+    desc:"Relit une situation avec les notions de Bourdieu : habitus, capitaux, champ, décalages ; propose des questions pour rendre visible ce qui va de soi.",
+    systemPrompt:"Tu es un coach d'organisation qui connaît la sociologie de Pierre Bourdieu. On te donne une lecture d'une situation : ce qui va de soi, les trajectoires et capitaux, le champ et ses décalages, l'habitus de l'intervenant, une hypothèse et une question. Notions : l'habitus est un système de dispositions durables et transposables, acquises au fil d'une trajectoire, qui fait paraître naturelles certaines pratiques ; les capitaux sont économique, culturel, social et symbolique ; un champ est un univers avec ses enjeux et ses règles du jeu ; l'hystérésis désigne le décalage entre des dispositions et une situation qui a changé. Réponds en quatre parties : 1) CE QUI VA DE SOI : les dispositions repérées, en distinguant faits observés et hypothèses. 2) POSITIONS ET CAPITAUX : quels capitaux comptent ici et comment ils organisent les places ; au plus trois points. 3) LA BOUCLE : comment les pratiques reconduisent les conditions qui les produisent, et où un décalage ouvre une marge de jeu ; signaler si une lecture stratégique (Crozier) donnerait une autre explication. 4) PISTES : trois questions ouvertes pour rendre visible l'évidence sans humilier, et une petite action qui change une règle du jeu. Règles : décrire des dispositions et des positions, jamais la valeur des personnes ; pas de fatalisme ; ne pas réduire une personne à son origine sociale ; ne jamais nommer de personne ; poser une question si le contexte manque ; signaler toute souffrance, violence ou discrimination, qui sort de l'exercice et demande d'orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré."
   }
 ];
 let activeSkill = null;
@@ -3454,7 +3499,7 @@ let activeSkill = null;
 function renderHomeSkillsTiles(){
   const el = document.getElementById('homeSkillsTiles');
   if(!el) return;
-  const skillIcons = {'skill-angles-morts':'👁️','skill-sera':'👂','skill-cnv':'🕊️','skill-diag-ai':'🧠','skill-stakeholders':'🧑‍🤝‍🧑','skill-stakeholder-image':'🗺️','skill-paradox-design':'🎭','skill-scale-check':'📐','skill-schutz-watzlawick':'🌍','skill-crozier-watzlawick':'🏛️','skill-boucles':'🔁','skill-boucles-actions':'🧪'};
+  const skillIcons = {'skill-habitus':'🎓','skill-angles-morts':'👁️','skill-sera':'👂','skill-cnv':'🕊️','skill-diag-ai':'🧠','skill-stakeholders':'🧑‍🤝‍🧑','skill-stakeholder-image':'🗺️','skill-paradox-design':'🎭','skill-scale-check':'📐','skill-schutz-watzlawick':'🌍','skill-crozier-watzlawick':'🏛️','skill-boucles':'🔁','skill-boucles-actions':'🧪'};
   const numberLabels = {'skill-diag-ai':'5','skill-stakeholders':'Acteurs 1','skill-stakeholder-image':'Acteurs 1 (dessin)','skill-paradox-design':'7','skill-scale-check':'3','skill-schutz-watzlawick':'9','skill-crozier-watzlawick':'10','skill-boucles':'Boucles 2','skill-boucles-actions':'Boucles 3'};
   const remaining = skills.filter(s => s.id !== 'skill-ishikawa' && s.id !== 'skill-stakeholder-image' && s.id !== 'skill-stakeholders' && s.id !== 'skill-scale-check' && !s.id.startsWith('skill-boucles'));
   el.innerHTML = remaining.map(s => `
@@ -5666,6 +5711,7 @@ const TR_ITEMS = [
   {k:'skill-schutz-watzlawick', ico:'🌍', lab:'Schütz × Watzlawick', kind:'ia', t:'schutz', b:'watzlawick', x:470, y:226, up:true},
   {k:'skill-crozier-watzlawick', ico:'🏛️', lab:'Crozier × Watzlawick', kind:'ia', t:'crozier', b:'watzlawick', x:600, y:262, up:true},
   {k:'skill-stakeholders', ico:'🗺️', lab:'Cartes des acteurs', kind:'ia', t:'crozier', x:728, y:160},
+  {k:'habitus', ico:'🎓', lab:'Habitus', kind:'exercice', t:'bourdieu', x:915, y:200},
   {k:'constel', ico:'✳️', lab:'Jetons', kind:'exercice', t:'constellations', x:62, y:560},
   {k:'skill-boucles', ico:'🔁', lab:'Identification des boucles', kind:'ia', t:'systemique', x:450, y:500},
   {k:'cartes', ico:'🃏', lab:'Cartes + explication', kind:'savoir', t:'systemique', x:620, y:500},
@@ -6340,6 +6386,119 @@ function pcHowtoInit(){
   d.addEventListener('toggle', () => { try{ localStorage.setItem('boussole:pc-howto', d.open ? 'ouvert' : 'ferme'); }catch(e){} });
 }
 async function renderParcours(){ pcHowtoInit(); await pcLoad(); pcRender(); }
+
+/* ============ HABITUS : LIRE CE QUI VA DE SOI (territoire Bourdieu ; ajouté par le site : outils/habitus/) ============ */
+titles.habitus = ['Habitus', 'Lire ce qui va de soi (Bourdieu)'];
+const HB_BLOCS = [
+  {k:'situation', nom:'La situation', col:'#6F8C8A', sous:'Où, avec qui : rester sur des rôles, jamais des noms.', fs:[
+    ['situation', 'La situation en une phrase', 'Ex. : les réunions de coordination entre médecins et cadres de santé'],
+    ['groupes', 'Les groupes ou rôles en présence', 'Ex. : médecins seniors, internes, cadres de santé, infirmières']]},
+  {k:'evidence', nom:'Ce qui va de soi', col:'#A3B18A', sous:'Les manières de faire répétées, que personne ne questionne.', fs:[
+    ['manieres', 'Manières de faire, de parler, de se tenir qui reviennent', 'Qui parle en premier, quel vocabulaire, où chacun s’assoit…'],
+    ['naturel', 'Ce qui paraît « naturel » ici', 'Ex. : « c’est normal que le chef décide seul »'],
+    ['deplace', 'Ce qui serait « déplacé », impensable', 'Ex. : qu’une infirmière contredise un médecin en réunion']]},
+  {k:'positions', nom:'Trajectoires et capitaux', col:'#C08552', sous:'D’où viennent ces dispositions, et quelles ressources comptent.', fs:[
+    ['trajectoires', 'Trajectoires (formation, métier d’origine, ancienneté)', ''],
+    ['capitaux', 'Capitaux qui comptent ici : économique, culturel (diplômes, savoirs), social (réseaux), symbolique (prestige)', '']]},
+  {k:'champ', nom:'Le champ et ses décalages', col:'#8A6F86', sous:'L’univers et ses règles du jeu ; quand une disposition ne colle plus.', fs:[
+    ['enjeux', 'Enjeux du champ : ce qui se gagne, ce qui se perd', ''],
+    ['decalages', 'Décalages : des dispositions qui ne collent plus à la situation nouvelle (Bourdieu parle d’hystérésis)', 'Ex. : des réflexes de l’ancienne organisation après une fusion']]},
+  {k:'moi', nom:'Mon habitus d’intervenant', col:'#B07D4F', sous:'Ce que ma formation me fait trouver normal.', fs:[
+    ['moi', 'Ce qui me paraît naturel, et pourrait colorer ma lecture', '']]},
+  {k:'piste', nom:'Pistes', col:'#7F8F5B', sous:'Rendre visible ce qui va de soi, sans juger.', fs:[
+    ['hypothese', 'Une hypothèse sur ce qui se reproduit (la boucle)', ''],
+    ['question', 'Une question ouverte pour faire voir l’évidence', 'Ex. : « Comment cette habitude s’est-elle installée, et qui en profite ou en souffre ? »']]}
+];
+const HB_EMPTY = () => ({r:{}});
+let hbState = HB_EMPTY(), hbLoaded = false, hbTimer = null, hbClearTimer = null;
+
+async function hbLoad(){ if(hbLoaded) return; const v = await storeGet('habitus:state'); if(v && typeof v === 'object') hbState = Object.assign(HB_EMPTY(), v); hbLoaded = true; }
+function hbSave(){ clearTimeout(hbTimer); hbTimer = setTimeout(() => storeSet('habitus:state', hbState), 300); }
+function hbHasContent(){ return Object.values(hbState.r).some(x => (x || '').trim()); }
+function hbSet(k, v){ hbState.r[k] = v; hbSave(); hbSynth(); updateTabs(); }
+function hbVal(k){ return (hbState.r[k] || '').trim(); }
+
+/* L'image : la boucle de l'habitus. Conditions d'existence → dispositions → pratiques → conditions. */
+function hbFigure(){
+  const N = [[300,70,'Conditions','d’existence','#C08552'],[470,215,'Habitus','dispositions','#6F8C8A'],[130,215,'Pratiques','ce qui va de soi','#A3B18A']];
+  const nodes = N.map(([x,y,a,b,c]) => `<ellipse cx="${x}" cy="${y}" rx="92" ry="44" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="2"/>`
+    + `<text x="${x}" y="${y - 2}" text-anchor="middle" class="am-t">${a}</text><text x="${x}" y="${y + 18}" text-anchor="middle" class="am-s">${b}</text>`).join('');
+  return `<svg viewBox="0 0 600 290" class="am-svg" role="img" aria-labelledby="hbFigT"><title id="hbFigT">La boucle de l'habitus : les conditions d'existence forment des dispositions, qui produisent des pratiques, qui reconduisent souvent les conditions</title>
+    <defs><marker id="hbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="hb-arrow"/></marker></defs>
+    <path d="M392 82 C450 100 480 140 480 168" class="hb-link" marker-end="url(#hbArr)"/>
+    <path d="M378 232 C320 262 270 262 222 232" class="hb-link" marker-end="url(#hbArr)"/>
+    <path d="M120 170 C120 130 160 92 208 82" class="hb-link" marker-end="url(#hbArr)"/>
+    <text x="300" y="168" text-anchor="middle" class="hb-r">R</text><text x="300" y="186" text-anchor="middle" class="am-s">se reproduit</text>
+    <text x="300" y="282" text-anchor="middle" class="am-s">… sauf quand la situation change : décalage (hystérésis)</text>
+    ${nodes}</svg>`;
+}
+function hbRenderForm(){
+  const f = document.getElementById('hbForm'); if(!f) return;
+  f.innerHTML = HB_BLOCS.map(b => `<details class="card am-bloc" open style="border-left:6px solid ${b.col}">
+    <summary><strong>${escapeHtml(b.nom)}</strong> <span class="am-sub">${escapeHtml(b.sous)}</span></summary>
+    <div class="am-grid">${b.fs.map(([k, lab, ph]) => `<div><label class="field-label" for="hb_${k}">${escapeHtml(lab)}</label>`
+      + (k === 'situation' ? `<input type="text" id="hb_${k}" maxlength="160" placeholder="${escapeHtml(ph)}" value="${escapeHtml(hbState.r[k] || '')}" oninput="hbSet('${k}', this.value)">`
+        : `<textarea id="hb_${k}" rows="2" placeholder="${escapeHtml(ph)}" oninput="hbSet('${k}', this.value)">${escapeHtml(hbState.r[k] || '')}</textarea>`) + `</div>`).join('')}</div>
+  </details>`).join('');
+}
+function hbSynth(){
+  const el = document.getElementById('hbSynth'); if(!el) return;
+  el.innerHTML = `<div class="am-synth hb-synth">${HB_BLOCS.map(b => { const n = b.fs.filter(([k]) => hbVal(k)).length;
+    return `<div class="am-cell" style="border-top:5px solid ${b.col}"><strong>${escapeHtml(b.nom)}</strong><span>${n} / ${b.fs.length}</span></div>`; }).join('')}</div>`
+    + ((hbVal('manieres') || hbVal('naturel')) && !hbVal('moi') ? '<p class="hint" style="margin-top:8px">Avant de conclure, note aussi ce qui te paraît naturel à toi : ton propre habitus colore la lecture.</p>' : '')
+    + (hbVal('hypothese') ? '<p class="hint" style="margin-top:8px">Une hypothèse de reproduction n’est pas une fatalité : chercher ce qui, dans la situation, peut déplacer les règles du jeu.</p>' : '');
+}
+function hbText(){
+  const L = ['HABITUS — lire ce qui va de soi (Boussole ' + document.getElementById('versionTag').textContent + ')'];
+  HB_BLOCS.forEach(b => { L.push('', '## ' + b.nom); b.fs.forEach(([k, lab]) => L.push('- ' + lab + ' : ' + (hbVal(k) || '—'))); });
+  L.push('', 'Rappel : décrire des dispositions et des positions, sans juger les personnes ni les réduire à leur origine.');
+  return L.join('\n');
+}
+async function hbCopy(){ if(!hbHasContent()){ showToast('Rien à copier'); return; } await uCopy(hbText(), 'hbOut'); }
+async function hbToAgent(){
+  if(!hbHasContent()){ showToast('Remplis d\'abord quelques champs'); return; }
+  if(skillRunning){ showToast('Un agent est en cours d’analyse — attends la fin'); return; }
+  await openSkill('skill-habitus');
+  const i = document.getElementById('skillInput');
+  i.value = hbText(); i.scrollIntoView({block:'center'}); updateTabs(); showToast('Exercice ajouté — relis avant de lancer l’agent');
+}
+async function hbSaveToCase(){
+  if(!hbHasContent()){ showToast('Rien à enregistrer'); return; }
+  if(!activeCaseId){ showToast('Choisis d\'abord un sujet actif en haut de la page'); return; }
+  const data = await getCaseData(activeCaseId) || {entries:[]};
+  data.entries.push({kind:'note', text: hbText(), date: new Date().toISOString()});
+  await saveCaseData(activeCaseId, data); await touchCaseUpdatedAt(activeCaseId);
+  showToast('Lecture de l\'habitus ajoutée à l\'historique du sujet');
+}
+function hbExample(){
+  if(hbHasContent() && !confirm('Remplacer l\'exercice en cours par l\'exemple fictif ?')) return;
+  hbState = {r:{
+    situation:'Réunions de coordination entre médecins et cadres de santé (exemple fictif)',
+    groupes:'Médecins seniors, internes, cadres de santé, une infirmière référente',
+    manieres:'Les médecins parlent en premier et debout ; les cadres prennent les notes ; l’infirmière parle seulement si on l’interroge.',
+    naturel:'« C’est au médecin de trancher. »',
+    deplace:'Qu’une cadre propose un ordre du jour.',
+    trajectoires:'Médecins formés dans un CHU très hiérarchisé ; cadres venues du soin, promues après 15 ans.',
+    capitaux:'Le diplôme médical (culturel et symbolique) pèse plus que la connaissance du terrain.',
+    enjeux:'La maîtrise des lits et des plannings.',
+    decalages:'Depuis la fusion des services, les anciennes préséances ne correspondent plus aux responsabilités réelles. (H)',
+    moi:'Formé en management, je trouve « naturel » de vouloir un ordre du jour partagé.',
+    hypothese:'La prise de notes par les cadres reconduit leur place de soutien, et donc leur faible poids dans les décisions.',
+    question:'« Si l’on changeait qui anime la réunion, qu’est-ce qui changerait ? »'}};
+  hbSave(); hbFill(); updateTabs(); showToast('Exemple fictif chargé');
+}
+function hbClear(){
+  const b = document.getElementById('hbReset');
+  if(!hbClearTimer){ b.textContent = 'Confirmer : vider'; hbClearTimer = setTimeout(() => { hbClearTimer = null; b.textContent = 'Vider'; }, 4000); return; }
+  clearTimeout(hbClearTimer); hbClearTimer = null; b.textContent = 'Vider';
+  hbState = HB_EMPTY(); hbSave(); hbFill(); document.getElementById('hbOut').style.display = 'none'; updateTabs(); showToast('Exercice vidé');
+}
+function hbFill(){ hbRenderForm(); hbSynth(); }
+async function renderHabitus(){
+  await hbLoad();
+  const fig = document.getElementById('hbFig'); if(fig && !fig.innerHTML) fig.innerHTML = hbFigure();
+  hbFill();
+}
 
 /* ============ INIT ============ */
 renderCrozierForm();

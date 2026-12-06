@@ -179,6 +179,9 @@ html[data-mode="dark"] .pc-obj{fill:#3A332A} html[data-mode="dark"] .pc-tool .pc
 .pc-check input{margin-top:3px; width:18px; height:18px; flex-shrink:0; accent-color:#7F8F5B}
 .pc-check.on span{color:var(--muted); text-decoration:line-through}
 .am-fig{margin:12px auto 0; max-width:560px}
+.hb-link{fill:none; stroke:var(--muted); stroke-width:2.2} .hb-arrow{fill:var(--muted)}
+.hb-r{font-size:26px; font-weight:900; fill:#6F8C8A}
+.hb-synth{grid-template-columns:repeat(3, 1fr)}
 .am-svg{width:100%; height:auto; display:block}
 .am-wave{fill:none; stroke:#6F8C8A; stroke-width:2}
 .am-ice-top{fill:#F3EEE4; stroke:#A7A39B; stroke-width:1.5}
@@ -334,7 +337,7 @@ PHASES = [
   ('Écouter et comprendre', ['territoires', 'parcours', '/La demande', 'demande', 'formulation', 'sera',
                              '/Diagnostics', 'skill-ishikawa', 'diag', 'skill-diag-ai',
                              'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
-                             '/Acteurs', 'skill-stakeholders', 'constel',
+                             '/Acteurs', 'skill-stakeholders', 'habitus', 'constel',
                              '/Boucles et figures', 'toutes', 'cartes', 'skill-boucles', 'arch',
                              '/Relire', 'interroger', 'reframe', 'angles',
                              '/Dialoguer', 'cnv']),
@@ -347,6 +350,7 @@ SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateur
               'cnv': "{key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'}",
               'territoires': "{key:'territoires', icon:'🏞️', num:'', label:'Carte des territoires'}",
               'sera': "{key:'sera', icon:'👂', num:'', label:'Grille SERA (entretien)', ia:true}",
+              'habitus': "{key:'habitus', icon:'🎓', num:'', label:'Habitus (Bourdieu)', ia:true}",
               'parcours': "{key:'parcours', icon:'🛤️', num:'', label:'Parcours et établi'}",
               'angles': "{key:'angles', icon:'👁️', num:'', label:'Angles morts (dit / non-dit)', ia:true}"}
 import re as _re
@@ -590,6 +594,26 @@ rep('  <section class="screen" id="screen-interroger">',
 rep('/* ============ INIT ============ */',
     open(os.path.join(_cdir, 'parcours.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
 rep("  if(name==='cnv') renderCnv();\n", "  if(name==='cnv') renderCnv();\n  if(name==='parcours') renderParcours();\n")
+
+# 3 quaterdecies. Habitus (territoire Bourdieu) : exercice, image de la boucle, agent IA ----
+_hdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'habitus')
+rep('  <section class="screen" id="screen-interroger">',
+    open(os.path.join(_hdir, 'section.html'), encoding='utf-8').read() + '  <section class="screen" id="screen-interroger">')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_hdir, 'habitus.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  if(name==='cnv') renderCnv();\n", "  if(name==='cnv') renderCnv();\n  if(name==='habitus') renderHabitus();\n")
+rep("  if(key==='cnv') return cnvHasContent();\n", "  if(key==='cnv') return cnvHasContent();\n  if(key==='habitus') return hbHasContent();\n")
+rep("  }\n];\nlet activeSkill", ("  },\n  {\n    id:'skill-habitus',\n    name:'Habitus — lecture Bourdieu',\n"
+  "    desc:\"Relit une situation avec les notions de Bourdieu : habitus, capitaux, champ, décalages ; propose des questions pour rendre visible ce qui va de soi.\",\n"
+  "    systemPrompt:\"Tu es un coach d'organisation qui connaît la sociologie de Pierre Bourdieu. On te donne une lecture d'une situation : ce qui va de soi, les trajectoires et capitaux, le champ et ses décalages, l'habitus de l'intervenant, une hypothèse et une question. "
+  "Notions : l'habitus est un système de dispositions durables et transposables, acquises au fil d'une trajectoire, qui fait paraître naturelles certaines pratiques ; les capitaux sont économique, culturel, social et symbolique ; un champ est un univers avec ses enjeux et ses règles du jeu ; l'hystérésis désigne le décalage entre des dispositions et une situation qui a changé. Réponds en quatre parties : "
+  "1) CE QUI VA DE SOI : les dispositions repérées, en distinguant faits observés et hypothèses. "
+  "2) POSITIONS ET CAPITAUX : quels capitaux comptent ici et comment ils organisent les places ; au plus trois points. "
+  "3) LA BOUCLE : comment les pratiques reconduisent les conditions qui les produisent, et où un décalage ouvre une marge de jeu ; signaler si une lecture stratégique (Crozier) donnerait une autre explication. "
+  "4) PISTES : trois questions ouvertes pour rendre visible l'évidence sans humilier, et une petite action qui change une règle du jeu. "
+  "Règles : décrire des dispositions et des positions, jamais la valeur des personnes ; pas de fatalisme ; ne pas réduire une personne à son origine sociale ; ne jamais nommer de personne ; poser une question si le contexte manque ; "
+  "signaler toute souffrance, violence ou discrimination, qui sort de l'exercice et demande d'orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré.\"\n  }\n];\nlet activeSkill"))
+rep("const skillIcons = {", "const skillIcons = {'skill-habitus':'🎓',")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
