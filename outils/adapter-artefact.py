@@ -127,6 +127,22 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .co-pin-svg{width:100%; max-width:380px; display:block; margin:8px auto 4px}
 .co-pin-list{font-size:.85rem; margin:4px 0 4px 1.2em; padding:0; columns:2}
 .co-pin-obs{font-size:.85rem; margin:6px 0}
+/* Markdown mis en forme */
+.agent-output.md-out{white-space:normal}
+.md-out > :first-child{margin-top:0}
+.md-out .md-h{margin:16px 0 6px; line-height:1.3}
+.md-out h3.md-h{font-size:1.15rem} .md-out h4.md-h{font-size:1.04rem} .md-out h5.md-h, .md-out h6.md-h{font-size:.96rem}
+.md-out p{margin:6px 0}
+.md-out ul, .md-out ol{margin:6px 0 6px 1.3em; padding:0}
+.md-out li{margin:3px 0}
+.md-out blockquote{margin:8px 0; padding:4px 12px; border-left:3px solid var(--line); color:var(--muted)}
+.md-out code{font-size:.88em; background:color-mix(in srgb, var(--ink) 8%, transparent); padding:1px 4px; border-radius:4px}
+.md-out hr{border:none; border-top:1px solid var(--line); margin:12px 0}
+.md-scroll{overflow-x:auto; margin:8px 0}
+.md-table{border-collapse:collapse; font-size:.88rem; min-width:60%}
+.md-table th, .md-table td{border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top}
+.md-table th{background:color-mix(in srgb, var(--ink) 6%, transparent)}
+#skillMarkdownView{margin-top:8px}
 /* Carte des territoires */
 .tr-howto summary{cursor:pointer; list-style:revert}
 .tr-howto summary:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
@@ -428,6 +444,20 @@ rep("  const t = coText();\n  await openSkill('skill-stakeholders');", "  const 
 rep('    <div id="skillOutput"></div>', '    <div class="co-split" id="coSplit"><div id="skillOutput"></div><aside id="coPin" hidden></aside></div>')
 rep("<p><strong>Données :</strong> le plateau reste en mémoire tant que la page est ouverte ; il n'est ni enregistré ni inclus dans l'export. Copiez-le pour le garder.</p>",
     "<p><strong>Données :</strong> le plateau et les observations sont gardés sur cet appareil, même après fermeture de la page ; ils ne sont pas inclus dans l'export JSON. Copiez-les pour les partager. Quand vous l'envoyez à l'analyse, une copie du plateau reste affichée à côté de l'analyse.</p>")
+
+# 3 decies. Résultat des agents IA mis en forme (Markdown rendu) sur la même page ----
+_mdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'markdown')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_mdir, 'md.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+_n = s.count('<div class="agent-output">${escapeHtml(text)}</div>')
+if _n < 2: sys.exit("Sorties d'agent introuvables (attendu au moins 2, trouvé %d)" % _n)
+s = s.replace('<div class="agent-output">${escapeHtml(text)}</div>', '<div class="agent-output md-out">${mdRender(text)}</div>')
+rep('''      <textarea id="skillMarkdownText" class="md-box" rows="12" readonly></textarea>''',
+    '''      <div class="chips" role="group" aria-label="Affichage du Markdown"><button class="chip on" id="mdBtnRendu" onclick="mdShow('rendu')">Mis en forme</button><button class="chip" id="mdBtnBrut" onclick="mdShow('brut')">Texte Markdown</button></div>
+      <div id="skillMarkdownView" class="agent-output md-out"></div>
+      <textarea id="skillMarkdownText" class="md-box" rows="12" readonly style="display:none"></textarea>''')
+rep("    document.getElementById('skillMarkdownText').value = skillMarkdown(lastSkillResult);",
+    "    document.getElementById('skillMarkdownText').value = skillMarkdown(lastSkillResult);\n    document.getElementById('skillMarkdownView').innerHTML = mdRender(skillMarkdown(lastSkillResult));")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
