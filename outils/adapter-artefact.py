@@ -331,7 +331,7 @@ html[data-palette="compas"][data-style][data-style] .rail-sub{color:var(--ign-en
 # (ou du site, voir SITE_ITEMS).
 PHASES = [
   (None,                    ['home']),
-  ('Écouter et comprendre', ['territoires', '/La demande', 'demande', 'formulation', 'sera',
+  ('Écouter et comprendre', ['territoires', 'parcours', '/La demande', 'demande', 'formulation', 'sera',
                              '/Diagnostics', 'skill-ishikawa', 'diag', 'skill-diag-ai',
                              'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
                              '/Acteurs', 'skill-stakeholders', 'constel',
