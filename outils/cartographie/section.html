@@ -24,6 +24,7 @@
         <button class="btn ghost small" id="cmReset" onclick="cmClear()">Vider</button>
       </div>
       <p class="cm-status" id="cmStatus" aria-live="polite"></p>
+      <div id="cmEdit" class="cm-edit cm-edit-top"></div>
       <div class="cm-wrap"><svg id="cmSvg" viewBox="0 0 1000 600" class="cm-svg" role="application" aria-label="Carte du client : territoires, éléments et liens">
         <defs>
           <filter id="cmSoft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="12"/></filter>
@@ -34,7 +35,6 @@
         <rect width="1000" height="600" class="cm-bg" onpointerdown="cmBgDown(event)"/>
         <g id="cmLayer"></g>
       </svg></div>
-      <div id="cmEdit" class="cm-edit"></div>
     </div>
     <div class="card"><h3 class="pc-h">Boucles repérées</h3><div id="cmLoops"></div></div>
     <div class="row-btns">

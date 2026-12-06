@@ -189,7 +189,8 @@ html[data-mode="dark"] .pc-obj{fill:#3A332A} html[data-mode="dark"] .pc-tool .pc
 .cm-stxt{font-size:16px; font-weight:800; fill:#2B2118; pointer-events:none}
 html[data-mode="dark"] .cm-bg{fill:#3A332A}
 .cm-edit{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
-.cm-edit:empty{display:none} .cm-edit input{flex:1; min-width:180px} .cm-edit .field-label{width:100%; margin:0}
+.cm-edit:empty{display:none} .cm-edit-top{margin:0 0 10px; height:124px; overflow-y:auto; align-content:flex-start; padding:8px 10px; border:1px dashed var(--line); border-radius:12px}
+.cm-edit-hint{margin:0; color:var(--muted); font-size:.9rem} .cm-edit input{flex:1; min-width:180px} .cm-edit .field-label{width:100%; margin:0}
 .cm-cols{display:flex; gap:6px} .cm-col{width:26px; height:26px; border-radius:50%; border:2px solid var(--panel); box-shadow:0 0 0 1px var(--line); cursor:pointer} .cm-col.on{box-shadow:0 0 0 3px var(--ink)}
 .cm-lk{display:flex; flex-wrap:wrap; gap:6px; width:100%}
 .cm-loops{display:flex; flex-wrap:wrap; gap:8px}

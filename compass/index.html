@@ -367,7 +367,8 @@ html[data-mode="dark"] .pc-obj{fill:#3A332A} html[data-mode="dark"] .pc-tool .pc
 .cm-stxt{font-size:16px; font-weight:800; fill:#2B2118; pointer-events:none}
 html[data-mode="dark"] .cm-bg{fill:#3A332A}
 .cm-edit{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
-.cm-edit:empty{display:none} .cm-edit input{flex:1; min-width:180px} .cm-edit .field-label{width:100%; margin:0}
+.cm-edit:empty{display:none} .cm-edit-top{margin:0 0 10px; height:124px; overflow-y:auto; align-content:flex-start; padding:8px 10px; border:1px dashed var(--line); border-radius:12px}
+.cm-edit-hint{margin:0; color:var(--muted); font-size:.9rem} .cm-edit input{flex:1; min-width:180px} .cm-edit .field-label{width:100%; margin:0}
 .cm-cols{display:flex; gap:6px} .cm-col{width:26px; height:26px; border-radius:50%; border:2px solid var(--panel); box-shadow:0 0 0 1px var(--line); cursor:pointer} .cm-col.on{box-shadow:0 0 0 3px var(--ink)}
 .cm-lk{display:flex; flex-wrap:wrap; gap:6px; width:100%}
 .cm-loops{display:flex; flex-wrap:wrap; gap:8px}
@@ -1966,6 +1967,7 @@ html[data-style][data-style] .case-item{padding:12px 16px}
         <button class="btn ghost small" id="cmReset" onclick="cmClear()">Vider</button>
       </div>
       <p class="cm-status" id="cmStatus" aria-live="polite"></p>
+      <div id="cmEdit" class="cm-edit cm-edit-top"></div>
       <div class="cm-wrap"><svg id="cmSvg" viewBox="0 0 1000 600" class="cm-svg" role="application" aria-label="Carte du client : territoires, éléments et liens">
         <defs>
           <filter id="cmSoft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="12"/></filter>
@@ -1976,7 +1978,6 @@ html[data-style][data-style] .case-item{padding:12px 16px}
         <rect width="1000" height="600" class="cm-bg" onpointerdown="cmBgDown(event)"/>
         <g id="cmLayer"></g>
       </svg></div>
-      <div id="cmEdit" class="cm-edit"></div>
     </div>
     <div class="card"><h3 class="pc-h">Boucles repérées</h3><div id="cmLoops"></div></div>
     <div class="row-btns">
@@ -6871,7 +6872,7 @@ async function renderHabitus(){
 titles.cartographie = ['Cartographier le client', 'Territoires et boucles, avec des formes à placer'];
 const CM_COLS = ['#D2B06A', '#C08552', '#A3B18A', '#6F8C8A', '#8A6F86', '#C49A9A'];
 const CM_EMPTY = () => ({zones:[], els:[], links:[]});
-let cmPast = [], cmFuture = [], cmTyping = false, cmLast = null;
+let cmPast = [], cmFuture = [], cmTyping = false, cmLast = null, cmNudge = null;
 let cm = CM_EMPTY(), cmKey = null, cmSel = null, cmLinkMode = false, cmLinkFrom = null, cmDrag = null, cmHi = null, cmTimer = null, cmClearTimer = null;
 
 const cmId = () => Math.random().toString(36).slice(2, 9);
@@ -6958,7 +6959,7 @@ function cmRender(){
 function cmEditRender(){
   const el = document.getElementById('cmEdit'); if(!el) return;
   const it = cmSel && cmFind(cmSel.type, cmSel.id);
-  if(!it){ el.innerHTML = ''; return; }
+  if(!it){ el.innerHTML = '<p class="cm-edit-hint">Glisse un territoire ou un élément pour le déplacer. Touche-le pour le modifier ici (double-clic : renommer ; flèches du clavier : déplacer finement).</p>'; return; }
   if(cmSel.type === 'link'){
     el.innerHTML = `<span>Lien <strong>${escapeHtml(cmName(it.a))}</strong> → <strong>${escapeHtml(cmName(it.b))}</strong></span>
       <button class="chip${it.s !== '-' ? ' on' : ''}" onclick="cmSetSign('+')">+ même sens</button><button class="chip${it.s === '-' ? ' on' : ''}" onclick="cmSetSign('-')">− sens inverse</button>
@@ -7025,6 +7026,13 @@ function cmKey_(ev){
   if(mod && !inField && (k === 'y' || (k === 'z' && ev.shiftKey))){ ev.preventDefault(); cmRedo(); return; }
   if(inField) return;
   if((ev.key === 'Delete' || ev.key === 'Backspace') && cmSel){ ev.preventDefault(); cmDelete(); }
+  if(cmSel && cmSel.type !== 'link' && /^Arrow/.test(ev.key)){
+    ev.preventDefault(); const it = cmFind(cmSel.type, cmSel.id); if(!it) return; const st = ev.shiftKey ? 20 : 5;
+    if(!cmNudge){ cmPush(); } clearTimeout(cmNudge); cmNudge = setTimeout(() => { cmNudge = null; }, 800);
+    if(ev.key === 'ArrowLeft') it.x = Math.max(20, it.x - st); if(ev.key === 'ArrowRight') it.x = Math.min(980, it.x + st);
+    if(ev.key === 'ArrowUp') it.y = Math.max(20, it.y - st); if(ev.key === 'ArrowDown') it.y = Math.min(580, it.y + st);
+    cmSave(); cmRender();
+  }
   if(ev.key === 'Escape'){ cmLinkMode = false; cmLinkFrom = null; cmSel = null; cmRender(); }
 }
 

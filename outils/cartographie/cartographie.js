@@ -2,7 +2,7 @@
 titles.cartographie = ['Cartographier le client', 'Territoires et boucles, avec des formes à placer'];
 const CM_COLS = ['#D2B06A', '#C08552', '#A3B18A', '#6F8C8A', '#8A6F86', '#C49A9A'];
 const CM_EMPTY = () => ({zones:[], els:[], links:[]});
-let cmPast = [], cmFuture = [], cmTyping = false, cmLast = null;
+let cmPast = [], cmFuture = [], cmTyping = false, cmLast = null, cmNudge = null;
 let cm = CM_EMPTY(), cmKey = null, cmSel = null, cmLinkMode = false, cmLinkFrom = null, cmDrag = null, cmHi = null, cmTimer = null, cmClearTimer = null;
 
 const cmId = () => Math.random().toString(36).slice(2, 9);
@@ -89,7 +89,7 @@ function cmRender(){
 function cmEditRender(){
   const el = document.getElementById('cmEdit'); if(!el) return;
   const it = cmSel && cmFind(cmSel.type, cmSel.id);
-  if(!it){ el.innerHTML = ''; return; }
+  if(!it){ el.innerHTML = '<p class="cm-edit-hint">Glisse un territoire ou un élément pour le déplacer. Touche-le pour le modifier ici (double-clic : renommer ; flèches du clavier : déplacer finement).</p>'; return; }
   if(cmSel.type === 'link'){
     el.innerHTML = `<span>Lien <strong>${escapeHtml(cmName(it.a))}</strong> → <strong>${escapeHtml(cmName(it.b))}</strong></span>
       <button class="chip${it.s !== '-' ? ' on' : ''}" onclick="cmSetSign('+')">+ même sens</button><button class="chip${it.s === '-' ? ' on' : ''}" onclick="cmSetSign('-')">− sens inverse</button>
@@ -156,6 +156,13 @@ function cmKey_(ev){
   if(mod && !inField && (k === 'y' || (k === 'z' && ev.shiftKey))){ ev.preventDefault(); cmRedo(); return; }
   if(inField) return;
   if((ev.key === 'Delete' || ev.key === 'Backspace') && cmSel){ ev.preventDefault(); cmDelete(); }
+  if(cmSel && cmSel.type !== 'link' && /^Arrow/.test(ev.key)){
+    ev.preventDefault(); const it = cmFind(cmSel.type, cmSel.id); if(!it) return; const st = ev.shiftKey ? 20 : 5;
+    if(!cmNudge){ cmPush(); } clearTimeout(cmNudge); cmNudge = setTimeout(() => { cmNudge = null; }, 800);
+    if(ev.key === 'ArrowLeft') it.x = Math.max(20, it.x - st); if(ev.key === 'ArrowRight') it.x = Math.min(980, it.x + st);
+    if(ev.key === 'ArrowUp') it.y = Math.max(20, it.y - st); if(ev.key === 'ArrowDown') it.y = Math.min(580, it.y + st);
+    cmSave(); cmRender();
+  }
   if(ev.key === 'Escape'){ cmLinkMode = false; cmLinkFrom = null; cmSel = null; cmRender(); }
 }
 

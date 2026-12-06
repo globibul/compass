@@ -66,6 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V35.2026.12.06.02.14 (artefact), site du 06/12 à 23h38 | Cartographier le client : panneau d'édition placé au-dessus de la carte (hauteur fixe, la carte ne bouge plus), éléments et territoires déplaçables à la souris, au doigt et aux flèches du clavier (Maj : pas de 20) |
 | V35.2026.12.06.02.14 (artefact), site du 06/12 à 23h29 | Cartographier le client (boucles) : **Ctrl+Z / Ctrl+Y** et boutons Annuler / Rétablir (ajout, déplacement, redimensionnement, renommage, signe, couleur, suppression, exemple, vider), **renommage par double-clic** sur un territoire ou un élément |
 | V35.2026.12.06.02.14 (artefact), site du 06/12 à 23h24 | Cartes des acteurs : nouvel **éditeur de carte** (légende de Boussole) : acteurs et groupes, renommage (double-clic), taille selon le poids perçu, position + / 0 / −, enjeu ★, zone d'incertitude ◇ ; liens travail, alliance forte, faible, tension (zigzag), rupture, avec flèches ; **Ctrl+Z / Ctrl+Y** (et boutons Annuler / Rétablir) ; déplacement à la souris ou au doigt ; carte gardée par sujet actif, export SVG, ajout à la description de l'agent |
 | V35.2026.12.06.02.14 (artefact), site du 06/12 à 16h15 | Parcours et établi : sous-titre des artefacts du coach remplacé par « ce qui est utilisé par les coachs pendant la mission » |
