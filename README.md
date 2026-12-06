@@ -33,7 +33,7 @@ L'artefact sur claude.ai reste la version de travail. Enregistrez son HTML (par 
 python3 outils/adapter-artefact.py artefact.html compass/index.html
 ```
 
-Le script ajoute ce qui n'existe que sur le site, dont l'**Atelier indicateurs** (`outils/atelier-kpi/`), l'écran **CNV** (`outils/cnv/`), la **carte des territoires** (`outils/territoires/`), le **plateau des Constellations** (`outils/constel-plateau/`), la **mise en forme du Markdown** (`outils/markdown/`), la **grille SERA** (`outils/sera/`, icônes dans `compass/images/sera-*.png`) et les ajouts de l'écran 16 (`outils/ecran-16/` : introduction, exemples d'atelier ; ordre des blocs et yin-yang dans le script) : appel de l'IA par `api/claude.php` (`SITE_PROXY`), photo et icônes,
+Le script ajoute ce qui n'existe que sur le site, dont l'**Atelier indicateurs** (`outils/atelier-kpi/`), l'écran **CNV** (`outils/cnv/`), la **carte des territoires** (`outils/territoires/`), le **plateau des Constellations** (`outils/constel-plateau/`), la **mise en forme du Markdown** (`outils/markdown/`), la **grille SERA** (`outils/sera/`, icônes dans `compass/images/sera-*.png`), l'exercice **Angles morts** (`outils/angles/`) et les ajouts de l'écran 16 (`outils/ecran-16/` : introduction, exemples d'atelier ; ordre des blocs et yin-yang dans le script) : appel de l'IA par `api/claude.php` (`SITE_PROXY`), photo et icônes,
 fond à courbes de niveau, menu et bandeau en bleu, menu rangé en Écouter / Comprendre / Activer, boutons de l'accueil Écouter / Comprendre / Activer, bouton ← et navigation. Si l'artefact a trop changé pour qu'un de ces ajouts
 trouve sa place, le script s'arrête et indique lequel.
 
@@ -66,6 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h26 | Nouvel exercice **Angles morts — ce qui est dit, ce qui n'est pas dit** (territoire Inconnu) : image de l'iceberg, quatre blocs (dit ; non-dit en hypothèses : sujets évités, absents, chiffres, émotions, règles implicites, surprises ; angle mort de l'observateur ; question ouverte pour vérifier), règles de prudence, synthèse, agent IA « Angles morts », enregistrement dans le sujet actif ; menu (Relire) et repère sur la carte |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h18 | Carte des territoires : nouveau territoire **Inconnu** (terra incognita) en bas à droite, en pointillés et sans courbes de niveau, avec sa mini-fiche ; Jung décalé, boussole de la carte déplacée dans la mer |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h15 | Nouvel exercice **Grille SERA** (Sens, Énergie, Relations, Apprentissages), repris de la présentation « Avancer ensemble » : image des 4 dimensions reliées, 10 questions d'entretien avec fait observé et hypothèse séparés, lecture ressource / tension / à explorer, synthèse, agent IA « SERA », enregistrement dans le sujet actif ; menu (La demande) et repère sur la carte des territoires |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h05 | Carte des territoires : nouveau territoire **Bourdieu** (champ, capital, habitus), à l'est de Crozier, avec un espace commun contesté entre les deux ; mini-fiche seule pour l'instant (pas encore d'outil) |

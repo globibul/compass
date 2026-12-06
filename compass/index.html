@@ -322,6 +322,24 @@ details.carte summary .ar-ic,.ts-chip .ar-ic{font-size:1.2em;margin-right:.35em}
 .md-table th{background:color-mix(in srgb, var(--ink) 6%, transparent)}
 #skillMarkdownView{margin-top:8px}
 /* Grille SERA */
+.am-fig{margin:12px auto 0; max-width:560px}
+.am-svg{width:100%; height:auto; display:block}
+.am-wave{fill:none; stroke:#6F8C8A; stroke-width:2}
+.am-ice-top{fill:#F3EEE4; stroke:#A7A39B; stroke-width:1.5}
+.am-ice-low{fill:#DCE3E0; fill-opacity:.55; stroke:#A7A39B; stroke-width:1.5; stroke-dasharray:6 4}
+.am-t{font-size:17px; font-weight:800; fill:var(--ink)} .am-tl{fill:#2F4544}
+.am-s{font-size:12.5px; fill:var(--ink)}
+.am-eye{fill:var(--panel); stroke:#8A6F86; stroke-width:2} .am-pupil{fill:#8A6F86}
+.am-cone{stroke:#8A6F86; stroke-width:1.5; stroke-dasharray:3 4; fill:none}
+html[data-mode="dark"] .am-tl{fill:#E6ECEA} html[data-mode="dark"] .am-ice-top{fill:#5B574F} html[data-mode="dark"] .am-ice-low{fill:#3F4A48}
+.am-bloc summary{cursor:pointer; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; list-style:revert}
+.am-sub{font-size:.85rem; color:var(--muted); font-style:italic}
+.am-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.am-grid input[type=text]{width:100%}
+@media (max-width:700px){ .am-grid{grid-template-columns:1fr} }
+.am-synth{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px}
+@media (max-width:700px){ .am-synth{grid-template-columns:1fr 1fr} }
+.am-cell{display:flex; flex-direction:column; gap:4px; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--panel); font-size:.9rem}
 .sera-fig{margin:12px auto 0; max-width:520px}
 .sera-svg{width:100%; height:auto; display:block}
 .sera-link{stroke:var(--muted); stroke-width:2; stroke-dasharray:5 4}
@@ -1675,6 +1693,39 @@ html #actorPage .book-box{margin-bottom:10px}
     </details>
   </section>
 
+  <!-- ===== ANGLES MORTS : CE QUI EST DIT, CE QUI N'EST PAS DIT (ajouté par le site : outils/angles/) ===== -->
+  <section class="screen" id="screen-angles">
+    <h2 class="section-title">Angles morts — ce qui est dit, ce qui n'est pas dit</h2>
+    <div class="card" style="border-left:5px solid var(--brand);">
+      <p><strong>Le territoire Inconnu.</strong> Dans une situation, une partie seulement se dit. Le reste se tait : sujets évités, absents, règles implicites, émotions non nommées. Cet exercice met côte à côte <strong>ce qui est dit</strong> et <strong>ce qui ne l'est pas</strong>, puis cherche <strong>notre propre angle mort</strong> d'observateur.</p>
+      <div id="amFig" class="am-fig"></div>
+      <p class="hint" style="margin-top:6px">Repères : « on ne peut pas ne pas communiquer » (Watzlawick, Beavin, Jackson, <em>Une logique de la communication</em>) : un silence dit aussi quelque chose. La fenêtre de Johari (Luft et Ingham, 1955) appelle « angle mort » ce que les autres voient de nous et que nous ne voyons pas.</p>
+    </div>
+    <details class="book-box" open><summary>Règles de prudence</summary>
+      <ul>
+        <li>Le non-dit est une <strong>hypothèse</strong> : on le vérifie par une question ouverte, jamais par une accusation.</li>
+        <li>Un silence n'est ni un accord ni une opposition : il reste à comprendre.</li>
+        <li>On ne force pas la parole. Ce qui se tait peut protéger quelqu'un.</li>
+        <li>Si le non-dit touche à une souffrance, une violence ou un harcèlement, l'exercice s'arrête : orienter vers les relais compétents.</li>
+      </ul>
+    </details>
+    <div id="amForm"></div>
+    <h2 class="section-title">Synthèse</h2>
+    <div class="card" id="amSynth"></div>
+    <div class="row-btns">
+      <button class="btn" onclick="amToAgent()">Envoyer à l'analyse <span class="ia-badge">IA</span></button>
+      <button class="btn ghost small" onclick="amCopy()">📋 Copier</button>
+      <button class="btn ghost small" onclick="amSaveToCase()">Enregistrer dans le sujet actif</button>
+      <button class="btn ghost small" onclick="amExample()">Exemple fictif</button>
+      <button class="btn ghost small" id="amReset" onclick="amClear()">Vider</button>
+    </div>
+    <textarea id="amOut" class="md-box" rows="8" readonly style="display:none;margin-top:10px"></textarea>
+    <details class="book-box"><summary>Fiabilité et données</summary>
+      <p><strong>Fiabilité :</strong> environ 40 % (jugement non mesuré) : le non-dit se devine plus qu'il ne s'observe. Croiser avec d'autres personnes et d'autres moments avant de conclure.</p>
+      <p><strong>Données :</strong> l'exercice est gardé sur cet appareil ; « Enregistrer dans le sujet actif » l'ajoute à l'historique du sujet (inclus dans l'export JSON).</p>
+    </details>
+  </section>
+
   <section class="screen" id="screen-interroger">
     <h2 class="section-title">17 — Interroger le système (questionnaire du coach)</h2>
     <div class="card"><p>Ce questionnaire sert à <strong>formuler des hypothèses sur le système, pas à le juger</strong>. Huit parties : identification, boucles, acteurs, Crozier, culture, constellation, introspection du coach, schémas de répétition. Choisis 2 ou 3 questions par partie : un entretien d'environ 60 à 90 minutes (repère à ajuster) ne permet pas de tout poser.</p>
@@ -2572,6 +2623,7 @@ const RAIL_ITEMS = [
   {sub:'Relire'},
   {key:'interroger', icon:'❓', num:'17', label:'Interroger le système'},
   {key:'reframe', icon:'🔄', num:'4', label:'Recadrage'},
+  {key:'angles', icon:'❔', num:'', label:'Angles morts (dit / non-dit)', ia:true},
   {sub:'Dialoguer'},
   {key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'},
   {sep:true},
@@ -2633,6 +2685,7 @@ function tabHasContent(key){
   if(key==='ateliers') return wsHasContent();
   if(key==='kpi') return kpiHasContent();
   if(key==='cnv') return cnvHasContent();
+  if(key==='angles') return amHasContent();
   if(key==='sera') return seraHasContent();
   if(key==='constel') return coTokens.length > 0 || !!document.getElementById('coObs').value.trim();
   if(key.startsWith('skill-')){
@@ -2718,6 +2771,7 @@ function goTo(name, skipRemember){
   if(name==='ateliers') renderAteliers();
   if(name==='kpi') renderKpi();
   if(name==='cnv') renderCnv();
+  if(name==='angles') renderAngles();
   if(name==='sera') renderSera();
   if(name==='territoires') renderTerritoires();
   if(name==='toutes') renderToutes();
@@ -3334,6 +3388,12 @@ const skills = [
     name:'SERA — relecture d\'un entretien',
     desc:"Relit un entretien selon Sens, Énergie, Relations, Apprentissages : faits et hypothèses, liens entre dimensions, lecture Watzlawick, questions de relance.",
     systemPrompt:"Tu es un coach d'organisation. On te donne un entretien noté avec la grille SERA (Sens, Énergie, Relations, Apprentissages), modèle de coaching d'organisation présenté comme une carte qui oriente l'écoute, pas comme une théorie. Pour chaque question, l'intervieweur a séparé les faits (mots exacts) de ses hypothèses. Réponds en quatre parties : 1) PAR DIMENSION : ce que disent les faits, ce qui reste hypothèse, et si la dimension paraît ressource, tension ou à explorer. 2) LIENS : comment les dimensions s'influencent ici (par exemple une tension de relations qui explique une fuite d'énergie) ; au plus trois liens, formulés comme hypothèses. 3) LECTURE WATZLAWICK : Q2 est un recadrage, Q5 peut révéler une ultrasolution (Comment réussir à échouer, lu à l'envers), Q9 la tentative de solution qui entretient le problème (plus de la même chose) ; seulement ce qui s'applique. 4) SUITE : trois questions de relance et une hypothèse à vérifier auprès d'un autre niveau (CODIR, encadrement ou terrain). Règles : un entretien est un point de vue ; ne rien conclure sur l'organisation entière ; ne pas attribuer d'intention aux absents ; ne jamais nommer de personne ; poser une question si le contexte manque ; signaler toute souffrance, violence ou harcèlement, qui sort de l'exercice et demande d'orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré."
+  },
+  {
+    id:'skill-angles-morts',
+    name:'Angles morts — dit et non-dit',
+    desc:"Relit ce qui est dit et ce qui ne l'est pas : hypothèses de non-dit, angle mort de l'observateur, questions ouvertes pour vérifier sans accuser.",
+    systemPrompt:"Tu es un coach d'organisation attentif au non-verbal et aux silences. On te donne un exercice en quatre blocs : ce qui est dit, ce qui n'est pas dit (hypothèses), l'angle mort de l'observateur, et une question pour vérifier. Appuis : l'axiome de Watzlawick « on ne peut pas ne pas communiquer » (un silence est aussi un message, mais son sens reste à vérifier) et la fenêtre de Johari (zone aveugle : ce que d'autres voient et que l'on ne voit pas). Réponds en quatre parties : 1) ÉCARTS : ce qui frappe entre le dit et le non-dit ; distingue faits observés et hypothèses. 2) HYPOTHÈSES : au plus trois lectures possibles d'un silence ou d'un évitement, chacune avec une lecture alternative bienveillante (protection, loyauté, fatigue, manque de lieu pour le dire). 3) L'OBSERVATEUR : ce que sa position ou sa méthode préférée peut lui cacher ; qui d'autre consulter. 4) VÉRIFIER : trois questions ouvertes, non accusatrices, et un indice observable à suivre. Règles : le non-dit est une hypothèse, jamais une preuve ; un silence n'est ni un accord ni une opposition ; ne jamais attribuer d'intention ni désigner de coupable ; ne jamais nommer de personne ; ne pas pousser à forcer la parole ; poser une question si le contexte manque ; si apparaissent souffrance, violence ou harcèlement, arrêter l'analyse et orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré."
   }
 ];
 let activeSkill = null;
@@ -3341,7 +3401,7 @@ let activeSkill = null;
 function renderHomeSkillsTiles(){
   const el = document.getElementById('homeSkillsTiles');
   if(!el) return;
-  const skillIcons = {'skill-sera':'👂','skill-cnv':'🕊️','skill-diag-ai':'🧠','skill-stakeholders':'🧑‍🤝‍🧑','skill-stakeholder-image':'🗺️','skill-paradox-design':'🎭','skill-scale-check':'📐','skill-schutz-watzlawick':'🌍','skill-crozier-watzlawick':'🏛️','skill-boucles':'🔁','skill-boucles-actions':'🧪'};
+  const skillIcons = {'skill-angles-morts':'❔','skill-sera':'👂','skill-cnv':'🕊️','skill-diag-ai':'🧠','skill-stakeholders':'🧑‍🤝‍🧑','skill-stakeholder-image':'🗺️','skill-paradox-design':'🎭','skill-scale-check':'📐','skill-schutz-watzlawick':'🌍','skill-crozier-watzlawick':'🏛️','skill-boucles':'🔁','skill-boucles-actions':'🧪'};
   const numberLabels = {'skill-diag-ai':'5','skill-stakeholders':'Acteurs 1','skill-stakeholder-image':'Acteurs 1 (dessin)','skill-paradox-design':'7','skill-scale-check':'3','skill-schutz-watzlawick':'9','skill-crozier-watzlawick':'10','skill-boucles':'Boucles 2','skill-boucles-actions':'Boucles 3'};
   const remaining = skills.filter(s => s.id !== 'skill-ishikawa' && s.id !== 'skill-stakeholder-image' && s.id !== 'skill-stakeholders' && s.id !== 'skill-scale-check' && !s.id.startsWith('skill-boucles'));
   el.innerHTML = remaining.map(s => `
@@ -5510,11 +5570,11 @@ const TR = [
    idee:"Chaque univers social (un « champ ») a ses enjeux et ses règles ; chacun y occupe une position selon les capitaux qu'il détient : économique, culturel, social, symbolique. L'habitus, ensemble de dispositions acquises, fait paraître naturelles certaines manières de faire et de juger.",
    question:"« Quelles ressources comptent vraiment ici, qui les détient, et qu'est-ce qui paraît naturel sans l'être ? »",
    prudence:"Pas de lecture fataliste : décrire des positions et des dispositions, sans réduire les personnes à leur origine. Bourdieu et Crozier lisent le pouvoir différemment : l'espace commun entre eux est vraiment contesté."},
-  {id:'inconnu', nom:'Inconnu', ico:'❔', fill:'#BDB8AE', c:[930,548], r:[92,84], lab:[918,562], unknown:true,
+  {id:'inconnu', nom:'Inconnu', ico:'❔', fill:'#BDB8AE', c:[930,548], r:[92,84], lab:[930,612], unknown:true,
    qui:"Pas d'auteur : la zone que la carte ne couvre pas encore (terra incognita).",
    idee:"Toute carte est incomplète : « la carte n'est pas le territoire » (Alfred Korzybski). Cette zone garde la place de ce que l'on ne sait pas : angles morts, voix non entendues, approches absentes de Boussole.",
    question:"« Qu'est-ce que nous ne voyons pas, qui pourrait le voir, et que faudrait-il pour le découvrir ? »",
-   prudence:"Ne pas combler le vide trop vite avec une théorie connue : noter d'abord ce qui surprend ou ne rentre dans aucun territoire."},
+   prudence:"Ne pas combler le vide trop vite avec une théorie connue : noter d'abord ce qui surprend ou ne rentre dans aucun territoire. L'exercice « Angles morts » aide à le faire."},
   {id:'systemique', nom:'Systémique', ico:'🔁', fill:'#7F8F5B', c:[560,522], r:[185,98], lab:[560,462],
    qui:"Boucles de renforcement et d'équilibrage ; archétypes systémiques popularisés par Peter Senge, La Cinquième Discipline (1990).",
    idee:"Les causes et les effets reviennent sur leur point de départ. Un archétype est un assemblage de boucles qu'on retrouve dans des situations différentes. Les retards trompent : la solution rapide aggrave souvent à moyen terme.",
@@ -5546,6 +5606,7 @@ const TR_ITEMS = [
   {k:'demande', ico:'🎯', lab:'Cadrage de la demande', kind:'exercice', t:'demande', x:186, y:334},
   {k:'formulation', ico:'📋', lab:'Formulation', kind:'exercice', t:'demande', x:232, y:400},
   {k:'sera', ico:'👂', lab:'Grille SERA', kind:'exercice', t:'demande', x:128, y:428},
+  {k:'angles', ico:'❔', lab:'Angles morts', kind:'exercice', t:'inconnu', x:930, y:548},
   {k:'diag', ico:'🧭', lab:'Diagnostic type 1 / 2', kind:'exercice', t:'watzlawick', x:404, y:322},
   {k:'reframe', ico:'🔄', lab:'Recadrage', kind:'exercice', t:'watzlawick', x:544, y:322},
   {k:'interroger', ico:'❓', lab:'Interroger le système', kind:'exercice', t:'watzlawick', x:474, y:390},
@@ -5600,7 +5661,7 @@ function trSvg(){
   const terr = TR.map(t => `<path d="${trBlob(t)}" class="tr-land${t.id===trSel?' on':''}${t.small?' isle':''}${t.unknown?' unk':''}" style="--tc:${t.fill}" filter="url(#trSoftBig)"/>`).join('');
   const contours = TR.filter(t => !t.unknown).map(t => `<g mask="url(#trm-${t.id})">${trContours(t, 5)}</g>`).join('');
   const unk = TR.filter(t => t.unknown).map(t => `<g mask="url(#trm-${t.id})"><rect width="1000" height="620" fill="url(#trDots)"/></g>`
-    + [[-55,-25],[45,-30],[58,38],[-40,52]].map(([dx,dy]) => `<text x="${t.c[0]+dx}" y="${t.c[1]+dy}" class="tr-unk-q" text-anchor="middle">?</text>`).join('')).join('');
+    + [[-62,-28],[66,-26],[-58,36],[62,36]].map(([dx,dy]) => `<text x="${t.c[0]+dx}" y="${t.c[1]+dy}" class="tr-unk-q" text-anchor="middle">?</text>`).join('')).join('');
   let shared = '';
   for(let i = 0; i < TR.length; i++) for(let j = i+1; j < TR.length; j++)
     shared += `<g mask="url(#trm-${TR[i].id})"><g mask="url(#trm-${TR[j].id})"><rect width="1000" height="620" fill="url(#trHatch)"/></g></g>`;
@@ -5887,6 +5948,124 @@ async function renderSera(){
   const fig = document.getElementById('seraFig'); if(fig && !fig.innerHTML) fig.innerHTML = seraFigure();
   seraFill();
 }
+/* ============ ANGLES MORTS : CE QUI EST DIT, CE QUI N'EST PAS DIT (ajouté par le site : outils/angles/) ============ */
+titles.angles = ['Angles morts', 'Ce qui est dit, ce qui n’est pas dit'];
+const AM_BLOCS = [
+  {k:'dit', nom:'Ce qui est dit', col:'#B07D4F', sous:'Au-dessus de l’eau : les mots, les sujets, ce qui revient.', fs:[
+    ['situation', 'La situation en une phrase', 'Ex. : la réorganisation des plannings du service de nuit'],
+    ['dit', 'Ce qui est dit (mots exacts, sujets qui reviennent, par qui)', '« On manque de monde », répété par l’encadrement à chaque réunion…']]},
+  {k:'nondit', nom:'Ce qui n’est pas dit', col:'#6F8C8A', sous:'Sous l’eau : des hypothèses, à vérifier.', fs:[
+    ['evites', 'Sujets évités, changés de conversation, réponses à côté', ''],
+    ['absents', 'Qui est absent, ou dont personne ne parle', ''],
+    ['chiffres', 'Faits ou chiffres jamais cités', ''],
+    ['emotions', 'Émotions visibles mais non nommées', ''],
+    ['regles', 'Règles implicites (« ici, on ne… »)', ''],
+    ['surprend', 'Ce qui surprend, ou ne rentre dans aucun territoire de la carte', '']]},
+  {k:'moi', nom:'Mon angle mort à moi', col:'#8A6F86', sous:'Ce que ma place d’observateur m’empêche peut-être de voir.', fs:[
+    ['position', 'Ma position, ma méthode préférée, ce que j’espère trouver', 'Ex. : je viens de la qualité, je cherche des processus…'],
+    ['autres', 'Qui pourrait voir la situation autrement ?', '']]},
+  {k:'verif', nom:'Vérifier sans accuser', col:'#7F8F5B', sous:'Passer de l’hypothèse à une question ouverte.', fs:[
+    ['question', 'Une question ouverte pour vérifier (sans accuser)', 'Ex. : « Qu’est-ce qui n’a pas encore été dit sur ce sujet ? »'],
+    ['indice', 'Un indice observable, et quand regarder', 'Ex. : qui prend la parole à la prochaine réunion — dans 15 jours']]}
+];
+const AM_EMPTY = () => ({r:{}});
+let amState = AM_EMPTY(), amLoaded = false, amTimer = null, amClearTimer = null;
+
+async function amLoad(){ if(amLoaded) return; const v = await storeGet('angles:state'); if(v && typeof v === 'object') amState = Object.assign(AM_EMPTY(), v); amLoaded = true; }
+function amSave(){ clearTimeout(amTimer); amTimer = setTimeout(() => storeSet('angles:state', amState), 300); }
+function amHasContent(){ return Object.values(amState.r).some(x => (x || '').trim()); }
+function amSet(k, v){ amState.r[k] = v; amSave(); amSynth(); updateTabs(); }
+function amVal(k){ return (amState.r[k] || '').trim(); }
+
+/* L'image : un iceberg. Le dit au-dessus de l'eau, le non-dit dessous, et l'œil de l'observateur sur le côté. */
+function amFigure(){
+  return `<svg viewBox="0 0 600 300" class="am-svg" role="img" aria-labelledby="amFigT"><title id="amFigT">Iceberg : ce qui est dit émerge, ce qui n'est pas dit reste sous l'eau ; l'observateur a lui aussi un angle mort</title>
+    <defs><linearGradient id="amSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F8C8A" stop-opacity=".35"/><stop offset="1" stop-color="#6F8C8A" stop-opacity=".75"/></linearGradient></defs>
+    <rect x="0" y="110" width="600" height="190" fill="url(#amSea)"/>
+    <path d="M0 110 Q 75 100 150 110 T 300 110 T 450 110 T 600 110" class="am-wave"/>
+    <path d="M250 110 L282 52 L300 64 L318 40 L352 110 Z" class="am-ice-top"/>
+    <path d="M250 110 L352 110 L410 170 L398 238 L330 280 L250 272 L190 214 L206 150 Z" class="am-ice-low"/>
+    <text x="300" y="30" text-anchor="middle" class="am-t">Ce qui est dit</text>
+    <text x="300" y="185" text-anchor="middle" class="am-t am-tl">Ce qui n'est pas dit</text>
+    <text x="300" y="206" text-anchor="middle" class="am-s">évité · absents · chiffres · émotions</text>
+    <text x="300" y="224" text-anchor="middle" class="am-s">règles implicites · surprises</text>
+    <text x="510" y="28" text-anchor="middle" class="am-s">l'observateur</text>
+    <text x="510" y="44" text-anchor="middle" class="am-s">a aussi un angle mort</text>
+    <g transform="translate(510,72)"><path d="M-26 0 Q0 -20 26 0 Q0 20 -26 0Z" class="am-eye"/><circle r="7" class="am-pupil"/></g>
+    <path d="M490 84 L420 150" class="am-cone"/><path d="M506 90 L470 210" class="am-cone"/>
+</svg>`;
+}
+
+function amRenderForm(){
+  const f = document.getElementById('amForm'); if(!f) return;
+  f.innerHTML = AM_BLOCS.map(b => `<details class="card am-bloc" open style="border-left:6px solid ${b.col}">
+    <summary><strong>${escapeHtml(b.nom)}</strong> <span class="am-sub">${escapeHtml(b.sous)}</span></summary>
+    <div class="am-grid">${b.fs.map(([k, lab, ph]) => `<div><label class="field-label" for="am_${k}">${escapeHtml(lab)}</label>`
+      + (k === 'situation' ? `<input type="text" id="am_${k}" maxlength="160" placeholder="${escapeHtml(ph)}" value="${escapeHtml(amState.r[k] || '')}" oninput="amSet('${k}', this.value)">`
+        : `<textarea id="am_${k}" rows="2" placeholder="${escapeHtml(ph)}" oninput="amSet('${k}', this.value)">${escapeHtml(amState.r[k] || '')}</textarea>`) + `</div>`).join('')}</div>
+  </details>`).join('');
+}
+function amSynth(){
+  const el = document.getElementById('amSynth'); if(!el) return;
+  el.innerHTML = `<div class="am-synth">${AM_BLOCS.map(b => { const n = b.fs.filter(([k]) => amVal(k)).length;
+    return `<div class="am-cell" style="border-top:5px solid ${b.col}"><strong>${escapeHtml(b.nom)}</strong><span>${n} / ${b.fs.length} rempli${n > 1 ? 's' : ''}</span></div>`; }).join('')}</div>`
+    + (amVal('dit') && !AM_BLOCS[1].fs.some(([k]) => amVal(k)) ? '<p class="hint" style="margin-top:8px">Le dit est noté : regarde maintenant ce qui manque autour.</p>' : '')
+    + (AM_BLOCS[1].fs.some(([k]) => amVal(k)) && !amVal('question') ? '<p class="hint" style="margin-top:8px">Des hypothèses de non-dit sont posées : formule une question ouverte pour les vérifier, sans accuser.</p>' : '')
+    + (amVal('question') ? '<p class="hint" style="margin-top:8px">Le non-dit reste une hypothèse tant que la question n’a pas été posée.</p>' : '');
+}
+function amText(){
+  const L = ['ANGLES MORTS — ce qui est dit, ce qui n’est pas dit (Boussole ' + document.getElementById('versionTag').textContent + ')'];
+  AM_BLOCS.forEach(b => { L.push('', '## ' + b.nom + (b.k === 'nondit' ? ' (hypothèses)' : ''));
+    b.fs.forEach(([k, lab]) => L.push('- ' + lab + ' : ' + (amVal(k) || '—'))); });
+  L.push('', 'Rappel : le non-dit est une hypothèse, à vérifier par une question ouverte, jamais par une accusation.');
+  return L.join('\n');
+}
+async function amCopy(){ if(!amHasContent()){ showToast('Rien à copier'); return; } await uCopy(amText(), 'amOut'); }
+async function amToAgent(){
+  if(!amHasContent()){ showToast('Remplis d\'abord quelques champs'); return; }
+  if(skillRunning){ showToast('Un agent est en cours d’analyse — attends la fin'); return; }
+  await openSkill('skill-angles-morts');
+  const i = document.getElementById('skillInput');
+  i.value = amText(); i.scrollIntoView({block:'center'}); updateTabs(); showToast('Exercice ajouté — relis avant de lancer l’agent');
+}
+async function amSaveToCase(){
+  if(!amHasContent()){ showToast('Rien à enregistrer'); return; }
+  if(!activeCaseId){ showToast('Choisis d\'abord un sujet actif en haut de la page'); return; }
+  const data = await getCaseData(activeCaseId) || {entries:[]};
+  data.entries.push({kind:'note', text: amText(), date: new Date().toISOString()});
+  await saveCaseData(activeCaseId, data); await touchCaseUpdatedAt(activeCaseId);
+  showToast('Angles morts ajoutés à l\'historique du sujet');
+}
+function amExample(){
+  if(amHasContent() && !confirm('Remplacer l\'exercice en cours par l\'exemple fictif ?')) return;
+  amState = {r:{
+    situation:'Réorganisation des plannings de nuit (exemple fictif)',
+    dit:'« On manque de monde », dit par l’encadrement à chaque réunion ; « les nouveaux plannings sont injustes », dit par deux infirmières.',
+    evites:'Quand on parle des arrêts maladie, la discussion repart sur les intérimaires.',
+    absents:'Les aides-soignantes de nuit ne viennent jamais aux réunions (horaires).',
+    chiffres:'Le nombre de demandes de mutation n’est jamais cité.',
+    emotions:'De la fatigue visible, une colère contenue ; personne ne la nomme.',
+    regles:'« Ici, on ne se plaint pas devant la direction. » (H)',
+    surprend:'L’ancienne cadre est souvent évoquée, jamais nommée.',
+    position:'Je viens de la qualité : je cherche d’abord des processus, peut-être pas assez les relations.',
+    autres:'Les aides-soignantes de nuit ; l’équipe de jour qui reçoit les transmissions.',
+    question:'« Qu’est-ce qui n’a pas encore été dit sur ces plannings, et qui pourrait le dire ? »',
+    indice:'Qui prend la parole à la prochaine réunion d’équipe, dans 15 jours.'}};
+  amSave(); amFill(); updateTabs(); showToast('Exemple fictif chargé');
+}
+function amClear(){
+  const b = document.getElementById('amReset');
+  if(!amClearTimer){ b.textContent = 'Confirmer : vider'; amClearTimer = setTimeout(() => { amClearTimer = null; b.textContent = 'Vider'; }, 4000); return; }
+  clearTimeout(amClearTimer); amClearTimer = null; b.textContent = 'Vider';
+  amState = AM_EMPTY(); amSave(); amFill(); document.getElementById('amOut').style.display = 'none'; updateTabs(); showToast('Exercice vidé');
+}
+function amFill(){ amRenderForm(); amSynth(); }
+async function renderAngles(){
+  await amLoad();
+  const fig = document.getElementById('amFig'); if(fig && !fig.innerHTML) fig.innerHTML = amFigure();
+  amFill();
+}
+
 /* ============ INIT ============ */
 renderCrozierForm();
 renderDiagForm();

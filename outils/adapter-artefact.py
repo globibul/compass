@@ -144,6 +144,24 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .md-table th{background:color-mix(in srgb, var(--ink) 6%, transparent)}
 #skillMarkdownView{margin-top:8px}
 /* Grille SERA */
+.am-fig{margin:12px auto 0; max-width:560px}
+.am-svg{width:100%; height:auto; display:block}
+.am-wave{fill:none; stroke:#6F8C8A; stroke-width:2}
+.am-ice-top{fill:#F3EEE4; stroke:#A7A39B; stroke-width:1.5}
+.am-ice-low{fill:#DCE3E0; fill-opacity:.55; stroke:#A7A39B; stroke-width:1.5; stroke-dasharray:6 4}
+.am-t{font-size:17px; font-weight:800; fill:var(--ink)} .am-tl{fill:#2F4544}
+.am-s{font-size:12.5px; fill:var(--ink)}
+.am-eye{fill:var(--panel); stroke:#8A6F86; stroke-width:2} .am-pupil{fill:#8A6F86}
+.am-cone{stroke:#8A6F86; stroke-width:1.5; stroke-dasharray:3 4; fill:none}
+html[data-mode="dark"] .am-tl{fill:#E6ECEA} html[data-mode="dark"] .am-ice-top{fill:#5B574F} html[data-mode="dark"] .am-ice-low{fill:#3F4A48}
+.am-bloc summary{cursor:pointer; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; list-style:revert}
+.am-sub{font-size:.85rem; color:var(--muted); font-style:italic}
+.am-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+.am-grid input[type=text]{width:100%}
+@media (max-width:700px){ .am-grid{grid-template-columns:1fr} }
+.am-synth{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px}
+@media (max-width:700px){ .am-synth{grid-template-columns:1fr 1fr} }
+.am-cell{display:flex; flex-direction:column; gap:4px; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--panel); font-size:.9rem}
 .sera-fig{margin:12px auto 0; max-width:520px}
 .sera-svg{width:100%; height:auto; display:block}
 .sera-link{stroke:var(--muted); stroke-width:2; stroke-dasharray:5 4}
@@ -284,7 +302,7 @@ PHASES = [
                              'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
                              '/Acteurs', 'skill-stakeholders', 'constel',
                              '/Boucles et figures', 'toutes', 'cartes', 'skill-boucles', 'arch',
-                             '/Relire', 'interroger', 'reframe',
+                             '/Relire', 'interroger', 'reframe', 'angles',
                              '/Dialoguer', 'cnv']),
   ('Activer',               ['ateliers', 'kpi', 'skill-boucles-actions', 'skill-paradox-design', 'u', 'cases']),
   (None,                    ['settings', 'help']),
@@ -293,7 +311,8 @@ PHASES = [
 SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateurs'}",
               'cnv': "{key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'}",
               'territoires': "{key:'territoires', icon:'🏞️', num:'', label:'Carte des territoires'}",
-              'sera': "{key:'sera', icon:'👂', num:'', label:'Grille SERA (entretien)', ia:true}"}
+              'sera': "{key:'sera', icon:'👂', num:'', label:'Grille SERA (entretien)', ia:true}",
+              'angles': "{key:'angles', icon:'❔', num:'', label:'Angles morts (dit / non-dit)', ia:true}"}
 import re as _re
 m = _re.search(r"const RAIL_ITEMS = \[\n(.*?)\n\];\n", s, _re.S)
 if not m: sys.exit("RAIL_ITEMS introuvable dans l'artefact")
@@ -507,6 +526,26 @@ rep("  }\n];\nlet activeSkill", ("  },\n  {\n    id:'skill-sera',\n    name:'SER
   "Règles : un entretien est un point de vue ; ne rien conclure sur l'organisation entière ; ne pas attribuer d'intention aux absents ; ne jamais nommer de personne ; poser une question si le contexte manque ; "
   "signaler toute souffrance, violence ou harcèlement, qui sort de l'exercice et demande d'orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré.\"\n  }\n];\nlet activeSkill"))
 rep("const skillIcons = {", "const skillIcons = {'skill-sera':'👂',")
+
+# 3 duodecies. Angles morts : ce qui est dit, ce qui n'est pas dit (territoire Inconnu) ----
+_adir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'angles')
+rep('  <section class="screen" id="screen-interroger">',
+    open(os.path.join(_adir, 'section.html'), encoding='utf-8').read() + '  <section class="screen" id="screen-interroger">')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_adir, 'angles.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  if(name==='cnv') renderCnv();\n", "  if(name==='cnv') renderCnv();\n  if(name==='angles') renderAngles();\n")
+rep("  if(key==='cnv') return cnvHasContent();\n", "  if(key==='cnv') return cnvHasContent();\n  if(key==='angles') return amHasContent();\n")
+rep("  }\n];\nlet activeSkill", ("  },\n  {\n    id:'skill-angles-morts',\n    name:'Angles morts — dit et non-dit',\n"
+  "    desc:\"Relit ce qui est dit et ce qui ne l'est pas : hypothèses de non-dit, angle mort de l'observateur, questions ouvertes pour vérifier sans accuser.\",\n"
+  "    systemPrompt:\"Tu es un coach d'organisation attentif au non-verbal et aux silences. On te donne un exercice en quatre blocs : ce qui est dit, ce qui n'est pas dit (hypothèses), l'angle mort de l'observateur, et une question pour vérifier. "
+  "Appuis : l'axiome de Watzlawick « on ne peut pas ne pas communiquer » (un silence est aussi un message, mais son sens reste à vérifier) et la fenêtre de Johari (zone aveugle : ce que d'autres voient et que l'on ne voit pas). Réponds en quatre parties : "
+  "1) ÉCARTS : ce qui frappe entre le dit et le non-dit ; distingue faits observés et hypothèses. "
+  "2) HYPOTHÈSES : au plus trois lectures possibles d'un silence ou d'un évitement, chacune avec une lecture alternative bienveillante (protection, loyauté, fatigue, manque de lieu pour le dire). "
+  "3) L'OBSERVATEUR : ce que sa position ou sa méthode préférée peut lui cacher ; qui d'autre consulter. "
+  "4) VÉRIFIER : trois questions ouvertes, non accusatrices, et un indice observable à suivre. "
+  "Règles : le non-dit est une hypothèse, jamais une preuve ; un silence n'est ni un accord ni une opposition ; ne jamais attribuer d'intention ni désigner de coupable ; ne jamais nommer de personne ; ne pas pousser à forcer la parole ; poser une question si le contexte manque ; "
+  "si apparaissent souffrance, violence ou harcèlement, arrêter l'analyse et orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré.\"\n  }\n];\nlet activeSkill"))
+rep("const skillIcons = {", "const skillIcons = {'skill-angles-morts':'❔',")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',

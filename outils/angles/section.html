@@ -1,0 +1,33 @@
+  <!-- ===== ANGLES MORTS : CE QUI EST DIT, CE QUI N'EST PAS DIT (ajouté par le site : outils/angles/) ===== -->
+  <section class="screen" id="screen-angles">
+    <h2 class="section-title">Angles morts — ce qui est dit, ce qui n'est pas dit</h2>
+    <div class="card" style="border-left:5px solid var(--brand);">
+      <p><strong>Le territoire Inconnu.</strong> Dans une situation, une partie seulement se dit. Le reste se tait : sujets évités, absents, règles implicites, émotions non nommées. Cet exercice met côte à côte <strong>ce qui est dit</strong> et <strong>ce qui ne l'est pas</strong>, puis cherche <strong>notre propre angle mort</strong> d'observateur.</p>
+      <div id="amFig" class="am-fig"></div>
+      <p class="hint" style="margin-top:6px">Repères : « on ne peut pas ne pas communiquer » (Watzlawick, Beavin, Jackson, <em>Une logique de la communication</em>) : un silence dit aussi quelque chose. La fenêtre de Johari (Luft et Ingham, 1955) appelle « angle mort » ce que les autres voient de nous et que nous ne voyons pas.</p>
+    </div>
+    <details class="book-box" open><summary>Règles de prudence</summary>
+      <ul>
+        <li>Le non-dit est une <strong>hypothèse</strong> : on le vérifie par une question ouverte, jamais par une accusation.</li>
+        <li>Un silence n'est ni un accord ni une opposition : il reste à comprendre.</li>
+        <li>On ne force pas la parole. Ce qui se tait peut protéger quelqu'un.</li>
+        <li>Si le non-dit touche à une souffrance, une violence ou un harcèlement, l'exercice s'arrête : orienter vers les relais compétents.</li>
+      </ul>
+    </details>
+    <div id="amForm"></div>
+    <h2 class="section-title">Synthèse</h2>
+    <div class="card" id="amSynth"></div>
+    <div class="row-btns">
+      <button class="btn" onclick="amToAgent()">Envoyer à l'analyse <span class="ia-badge">IA</span></button>
+      <button class="btn ghost small" onclick="amCopy()">📋 Copier</button>
+      <button class="btn ghost small" onclick="amSaveToCase()">Enregistrer dans le sujet actif</button>
+      <button class="btn ghost small" onclick="amExample()">Exemple fictif</button>
+      <button class="btn ghost small" id="amReset" onclick="amClear()">Vider</button>
+    </div>
+    <textarea id="amOut" class="md-box" rows="8" readonly style="display:none;margin-top:10px"></textarea>
+    <details class="book-box"><summary>Fiabilité et données</summary>
+      <p><strong>Fiabilité :</strong> environ 40 % (jugement non mesuré) : le non-dit se devine plus qu'il ne s'observe. Croiser avec d'autres personnes et d'autres moments avant de conclure.</p>
+      <p><strong>Données :</strong> l'exercice est gardé sur cet appareil ; « Enregistrer dans le sujet actif » l'ajoute à l'historique du sujet (inclus dans l'export JSON).</p>
+    </details>
+  </section>
+

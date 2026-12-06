@@ -27,11 +27,11 @@ const TR = [
    idee:"Chaque univers social (un « champ ») a ses enjeux et ses règles ; chacun y occupe une position selon les capitaux qu'il détient : économique, culturel, social, symbolique. L'habitus, ensemble de dispositions acquises, fait paraître naturelles certaines manières de faire et de juger.",
    question:"« Quelles ressources comptent vraiment ici, qui les détient, et qu'est-ce qui paraît naturel sans l'être ? »",
    prudence:"Pas de lecture fataliste : décrire des positions et des dispositions, sans réduire les personnes à leur origine. Bourdieu et Crozier lisent le pouvoir différemment : l'espace commun entre eux est vraiment contesté."},
-  {id:'inconnu', nom:'Inconnu', ico:'❔', fill:'#BDB8AE', c:[930,548], r:[92,84], lab:[918,562], unknown:true,
+  {id:'inconnu', nom:'Inconnu', ico:'❔', fill:'#BDB8AE', c:[930,548], r:[92,84], lab:[930,612], unknown:true,
    qui:"Pas d'auteur : la zone que la carte ne couvre pas encore (terra incognita).",
    idee:"Toute carte est incomplète : « la carte n'est pas le territoire » (Alfred Korzybski). Cette zone garde la place de ce que l'on ne sait pas : angles morts, voix non entendues, approches absentes de Boussole.",
    question:"« Qu'est-ce que nous ne voyons pas, qui pourrait le voir, et que faudrait-il pour le découvrir ? »",
-   prudence:"Ne pas combler le vide trop vite avec une théorie connue : noter d'abord ce qui surprend ou ne rentre dans aucun territoire."},
+   prudence:"Ne pas combler le vide trop vite avec une théorie connue : noter d'abord ce qui surprend ou ne rentre dans aucun territoire. L'exercice « Angles morts » aide à le faire."},
   {id:'systemique', nom:'Systémique', ico:'🔁', fill:'#7F8F5B', c:[560,522], r:[185,98], lab:[560,462],
    qui:"Boucles de renforcement et d'équilibrage ; archétypes systémiques popularisés par Peter Senge, La Cinquième Discipline (1990).",
    idee:"Les causes et les effets reviennent sur leur point de départ. Un archétype est un assemblage de boucles qu'on retrouve dans des situations différentes. Les retards trompent : la solution rapide aggrave souvent à moyen terme.",
@@ -63,6 +63,7 @@ const TR_ITEMS = [
   {k:'demande', ico:'🎯', lab:'Cadrage de la demande', kind:'exercice', t:'demande', x:186, y:334},
   {k:'formulation', ico:'📋', lab:'Formulation', kind:'exercice', t:'demande', x:232, y:400},
   {k:'sera', ico:'👂', lab:'Grille SERA', kind:'exercice', t:'demande', x:128, y:428},
+  {k:'angles', ico:'❔', lab:'Angles morts', kind:'exercice', t:'inconnu', x:930, y:548},
   {k:'diag', ico:'🧭', lab:'Diagnostic type 1 / 2', kind:'exercice', t:'watzlawick', x:404, y:322},
   {k:'reframe', ico:'🔄', lab:'Recadrage', kind:'exercice', t:'watzlawick', x:544, y:322},
   {k:'interroger', ico:'❓', lab:'Interroger le système', kind:'exercice', t:'watzlawick', x:474, y:390},
@@ -117,7 +118,7 @@ function trSvg(){
   const terr = TR.map(t => `<path d="${trBlob(t)}" class="tr-land${t.id===trSel?' on':''}${t.small?' isle':''}${t.unknown?' unk':''}" style="--tc:${t.fill}" filter="url(#trSoftBig)"/>`).join('');
   const contours = TR.filter(t => !t.unknown).map(t => `<g mask="url(#trm-${t.id})">${trContours(t, 5)}</g>`).join('');
   const unk = TR.filter(t => t.unknown).map(t => `<g mask="url(#trm-${t.id})"><rect width="1000" height="620" fill="url(#trDots)"/></g>`
-    + [[-55,-25],[45,-30],[58,38],[-40,52]].map(([dx,dy]) => `<text x="${t.c[0]+dx}" y="${t.c[1]+dy}" class="tr-unk-q" text-anchor="middle">?</text>`).join('')).join('');
+    + [[-62,-28],[66,-26],[-58,36],[62,36]].map(([dx,dy]) => `<text x="${t.c[0]+dx}" y="${t.c[1]+dy}" class="tr-unk-q" text-anchor="middle">?</text>`).join('')).join('');
   let shared = '';
   for(let i = 0; i < TR.length; i++) for(let j = i+1; j < TR.length; j++)
     shared += `<g mask="url(#trm-${TR[i].id})"><g mask="url(#trm-${TR[j].id})"><rect width="1000" height="620" fill="url(#trHatch)"/></g></g>`;
