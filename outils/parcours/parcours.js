@@ -218,5 +218,66 @@ function pcHowtoInit(){
   try{ if(localStorage.getItem('boussole:pc-howto') === 'ouvert') d.open = true; }catch(e){}
   d.addEventListener('toggle', () => { try{ localStorage.setItem('boussole:pc-howto', d.open ? 'ouvert' : 'ferme'); }catch(e){} });
 }
-async function renderParcours(){ pcHowtoInit(); await pcLoad(); pcRender(); }
+async function renderParcours(){ pcHowtoInit(); await pcLoad(); pcRender(); pcArtsRender(); }
 
+/* ===== Les artefacts du coach : ce que l'intervention produit (dessin, description, liens vers les outils) ===== */
+const PC_ARTS = [
+  {k:'boucles', nom:'La carte des boucles', sous:'Dessiner ce qui se renforce et ce qui se freine',
+   desc:"Un dessin des variables de la situation reliées par des flèches + ou −. Les boucles R (renforcement) emballent la situation, les boucles B (équilibrage) la stabilisent. Dessinée avec le client, elle montre où l'on tourne en rond.",
+   liens:[['skill-boucles','Identification des boucles'],['toutes','Toutes les cartes'],['arch','Archétypes']],
+   svg:`<circle cx="70" cy="68" r="34" class="pa-loop"/><circle cx="142" cy="68" r="28" class="pa-loop pa-loop2"/>
+    <path d="M70 34 l7 -4 l-1 8z" class="pa-fill"/><path d="M142 96 l-7 4 l1 -8z" class="pa-fill"/>
+    <text x="70" y="76" class="pa-big" text-anchor="middle">R</text><text x="142" y="76" class="pa-big" text-anchor="middle">B</text>
+    <text x="38" y="30" class="pa-s">+</text><text x="102" y="110" class="pa-s">+</text><text x="168" y="36" class="pa-s">−</text>`},
+  {k:'demande', nom:'La demande', sous:'Comme un cadeau : on ouvre l’emballage',
+   desc:"La demande arrive emballée : un problème présenté, une solution déjà imaginée, parfois un symptôme. On la reçoit comme un cadeau, on l'ouvre avec soin pour trouver le besoin, qui demande et pour qui, puis on la reformule et on la fait valider.",
+   liens:[['demande','Cadrage de la demande'],['formulation','Formulation'],['sera','Grille SERA']],
+   svg:`<rect x="62" y="56" width="80" height="58" rx="10" class="pa-box"/><rect x="54" y="42" width="96" height="20" rx="8" class="pa-lid"/>
+    <rect x="96" y="42" width="12" height="72" rx="3" class="pa-ribbon"/>
+    <path d="M102 42 C84 18 64 30 80 40 Z M102 42 C120 18 140 30 124 40 Z" class="pa-ribbon"/>
+    <path d="M150 74 l20 -8" class="pa-thin"/><rect x="164" y="56" width="30" height="18" rx="5" class="pa-tag"/><text x="179" y="69" class="pa-xs pa-dk" text-anchor="middle">?</text>`},
+  {k:'pouvoir', nom:'La carte du pouvoir', sous:'Zones d’incertitude, enjeux et marges de liberté',
+   desc:"Les acteurs comme des territoires : ce que chacun cherche à obtenir ou garder (enjeux), les zones d'incertitude qu'il maîtrise et dont d'autres dépendent (pouvoir, au sens de Crozier), et les marges de liberté où il peut jouer autrement.",
+   liens:[['pouvoir','Pouvoir et capitaux'],['skill-stakeholders','Cartes des acteurs'],['skill-crozier-watzlawick','Crozier × Watzlawick']],
+   svg:`<ellipse cx="62" cy="62" rx="44" ry="34" class="pa-zone" style="--c:#C08552"/><ellipse cx="140" cy="56" rx="40" ry="30" class="pa-zone" style="--c:#6F8C8A"/>
+    <ellipse cx="104" cy="98" rx="38" ry="22" class="pa-zone" style="--c:#A3B18A"/>
+    <ellipse cx="102" cy="68" rx="20" ry="14" class="pa-unc"/><text x="102" y="72" class="pa-xs pa-dk" text-anchor="middle">?</text>
+    <path d="M52 36 v-18 l14 5 l-14 5" class="pa-flag"/><path d="M150 30 v-18 l14 5 l-14 5" class="pa-flag"/>
+    <path d="M150 104 C168 100 176 112 192 106" class="pa-free"/><path d="M186 101 l7 5 l-8 3" class="pa-free"/>`},
+  {k:'ombre', nom:'Le dit et le pas dit', sous:'Ombre et lumière : une carte en quatre espaces',
+   desc:"Quatre espaces, de la lumière à l'ombre : ce qui est dit et vu de tous ; ce qui est su mais tu ; ce que d'autres voient et que l'on ne voit pas (angle mort) ; ce que personne ne dit ni ne voit encore. Inspiré de la fenêtre de Johari (Luft et Ingham, 1955).",
+   liens:[['angles','Angles morts (dit / non-dit)'],['arch','Archétypes (part d’ombre)']],
+   svg:`<rect x="40" y="14" width="62" height="48" rx="12" class="pa-q" style="--o:.12"/><rect x="106" y="14" width="62" height="48" rx="12" class="pa-q" style="--o:.35"/>
+    <rect x="40" y="66" width="62" height="48" rx="12" class="pa-q" style="--o:.35"/><rect x="106" y="66" width="62" height="48" rx="12" class="pa-q" style="--o:.7"/>
+    <circle cx="30" cy="12" r="9" class="pa-sun"/>
+    <text x="71" y="42" class="pa-xs" text-anchor="middle">dit et vu</text><text x="137" y="42" class="pa-xs" text-anchor="middle">su mais tu</text>
+    <text x="71" y="94" class="pa-xs" text-anchor="middle">angle mort</text><text x="137" y="94" class="pa-xs pa-light" text-anchor="middle">ombre</text>`},
+  {k:'habitudes', nom:'Les habitudes', sous:'Les voir : à la loupe, ou en vidéo',
+   desc:"Ce qui se répète sans être questionné : gestes, rituels, manières de parler. Pour les voir, il faut regarder de près (observation, verbatim) ou se revoir (une vidéo de réunion, avec l'accord de chacun), puis comparer ce qu'on fait et ce qu'on croit faire.",
+   liens:[['habitus','Habitus'],['parcours','Observation sur le terrain']],
+   svg:`<g class="pa-steps"><ellipse cx="34" cy="96" rx="7" ry="11"/><ellipse cx="52" cy="84" rx="7" ry="11"/><ellipse cx="70" cy="96" rx="7" ry="11"/><ellipse cx="88" cy="84" rx="7" ry="11"/><ellipse cx="106" cy="96" rx="7" ry="11"/></g>
+    <circle cx="96" cy="58" r="26" class="pa-lens"/><path d="M114 76 L134 98" class="pa-handle"/>
+    <rect x="146" y="30" width="38" height="28" rx="8" class="pa-cam"/><path d="M184 38 l14 -8 v28 l-14 -8z" class="pa-cam"/><circle cx="165" cy="44" r="7" class="pa-lensc"/>`},
+  {k:'kpi-client', nom:'Le KPI du client', sous:'Ce qui change pour le client',
+   desc:"Un indicateur choisi avec le client, observable dans son quotidien : il dit si la situation va mieux pour lui (délais, absences, conflits ouverts, temps gagné). Peu d'indicateurs, une valeur de départ, et qui les relève.",
+   liens:[['kpi','Atelier indicateurs']],
+   svg:`<path d="M30 112 H186" class="pa-thin"/><path d="M30 112 V20" class="pa-thin"/>
+    <path d="M34 100 C60 96 70 84 92 80 S130 50 150 44 S176 30 184 26" class="pa-curve"/>
+    <circle cx="34" cy="100" r="5" class="pa-fill"/><circle cx="184" cy="26" r="6" class="pa-dot2"/>
+    <text x="110" y="108" class="pa-xs" text-anchor="middle">client</text>`},
+  {k:'kpi-mission', nom:'Le KPI de la mission', sous:'Où en est l’intervention elle-même',
+   desc:"Un indicateur pour la mission, distinct de celui du client : avancement des étapes du contrat, engagements tenus, participation, autonomie croissante de l'équipe. Il aide à décider de continuer, d'ajuster ou d'arrêter.",
+   liens:[['kpi','Atelier indicateurs'],['parcours','Suivi et supervision']],
+   svg:`<path d="M24 96 C60 70 90 110 124 84 S170 60 190 66" class="pa-road"/>
+    <g class="pa-flag2"><path d="M40 86 v-26 l14 6 l-14 6"/><path d="M96 92 v-26 l14 6 l-14 6"/><path d="M150 72 v-26 l14 6 l-14 6"/></g>
+    <circle cx="40" cy="88" r="5" class="pa-done"/><circle cx="96" cy="94" r="5" class="pa-done"/><circle cx="150" cy="74" r="5" class="pa-todo"/>
+    <text x="110" y="120" class="pa-xs" text-anchor="middle">mission</text>`}
+];
+function pcArtGo(k){ if(k === 'parcours'){ pcPick('m-supervision'); document.getElementById('pcFiche').scrollIntoView({behavior:'smooth', block:'start'}); return; } tabClick(k); }
+function pcArtsRender(){
+  const el = document.getElementById('pcArts'); if(!el || el.innerHTML) return;
+  el.innerHTML = PC_ARTS.map(a => `<article class="pa-card" id="pa-${a.k}">
+    <svg viewBox="0 0 210 124" class="pa-svg" role="img" aria-label="Dessin : ${escapeHtml(a.nom)}">${a.svg}</svg>
+    <h4>${escapeHtml(a.nom)}</h4><p class="pa-sous">${escapeHtml(a.sous)}</p><p>${escapeHtml(a.desc)}</p>
+    <div class="tr-links">${a.liens.map(([k, l]) => `<button class="tr-link" style="--kc:#B08C62" onclick="pcArtGo('${k}')">${escapeHtml(l)} →</button>`).join('')}</div></article>`).join('');
+}

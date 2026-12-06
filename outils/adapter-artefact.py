@@ -169,6 +169,27 @@ html[data-mode="dark"] .pc-wood{fill:#6E5940} html[data-mode="dark"] .pc-grain{s
 html[data-mode="dark"] .pc-obj{fill:#3A332A} html[data-mode="dark"] .pc-tool .pc-lab{fill:#F6EFE3; stroke:#6E5940} html[data-mode="dark"] .pc-leg{fill:#57452F}
 .pc-list{display:none} @media (max-width:700px){ .pc-list{display:block; margin-top:6px} }
 .pc-lh{margin:10px 0 4px; font-weight:800; font-size:.9rem; border-left:5px solid var(--ec, #B08C62); padding-left:8px}
+.pc-arts{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:14px; margin-top:10px}
+.pa-card{border:1px solid var(--line); border-radius:18px; padding:12px 14px; background:var(--panel); display:flex; flex-direction:column; gap:4px}
+.pa-card h4{margin:4px 0 0; font-size:1rem} .pa-card p{margin:0 0 6px; font-size:.92rem} .pa-sous{color:var(--muted); font-style:italic}
+.pa-card .tr-links{margin-top:auto}
+.pa-svg{width:100%; height:auto; background:color-mix(in srgb, #E6D8BD 45%, var(--panel)); border-radius:14px}
+.pa-loop{fill:none; stroke:#C08552; stroke-width:3} .pa-loop2{stroke:#6F8C8A} .pa-fill{fill:#8C6A4A}
+.pa-big{font-size:22px; font-weight:900; fill:#5A4330} .pa-s{font-size:18px; font-weight:800; fill:#5A4330} .pa-xs{font-size:11px; font-weight:700; fill:#3E2E20} .pa-light{fill:#F6EFE3}
+.pa-box{fill:#D2B06A; stroke:#A8874A; stroke-width:2} .pa-lid{fill:#C9A45E; stroke:#A8874A; stroke-width:2} .pa-ribbon{fill:#9C5B46}
+.pa-thin{fill:none; stroke:#8C6A4A; stroke-width:1.6; stroke-linecap:round} .pa-tag{fill:#F6EFE3; stroke:#8C6A4A; stroke-width:1.5}
+.pa-zone{fill:var(--c); fill-opacity:.35; stroke:var(--c); stroke-width:1.5} .pa-unc{fill:#F6EFE3; stroke:#5A4330; stroke-width:1.5; stroke-dasharray:3 3}
+.pa-flag{fill:#9C5B46; stroke:#5A4330; stroke-width:1.5} .pa-free{fill:none; stroke:#7F8F5B; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round}
+.pa-q{fill:#3E3A4A; fill-opacity:var(--o); stroke:#8A6F86; stroke-width:1.2} .pa-sun{fill:#E7C66B}
+.pa-steps ellipse{fill:#B08C62; opacity:.55} .pa-lens{fill:#F6EFE3; fill-opacity:.6; stroke:#5A4330; stroke-width:4} .pa-handle{stroke:#5A4330; stroke-width:8; stroke-linecap:round}
+.pa-cam{fill:#8A6F86; stroke:#5A4330; stroke-width:1.5; stroke-linejoin:round} .pa-lensc{fill:#F6EFE3}
+.pa-curve{fill:none; stroke:#7F8F5B; stroke-width:3.5; stroke-linecap:round} .pa-dot2{fill:#7F8F5B}
+.pa-road{fill:none; stroke:#E0CFAF; stroke-width:16; stroke-linecap:round} .pa-flag2 path{fill:#C08552; stroke:#5A4330; stroke-width:1.5}
+.pa-done{fill:#7F8F5B} .pa-todo{fill:#F6EFE3; stroke:#7F8F5B; stroke-width:2}
+html[data-mode="dark"] .pa-svg{background:#4A3F33}
+.pa-svg text.pa-dk{fill:#3E2E20}
+html[data-mode="dark"] .pa-lens{stroke:#E9D6B8} html[data-mode="dark"] .pa-handle{stroke:#E9D6B8} html[data-mode="dark"] .pa-big, html[data-mode="dark"] .pa-s{fill:#F1E4CF} html[data-mode="dark"] .pa-thin{stroke:#E0CFAF} html[data-mode="dark"] .pa-fill{fill:#E0CFAF} html[data-mode="dark"] .pa-flag, html[data-mode="dark"] .pa-flag2 path, html[data-mode="dark"] .pa-cam{stroke:#E9D6B8}
+html[data-mode="dark"] svg > .pa-xs, html[data-mode="dark"] .pa-svg > text.pa-xs{fill:#F1E4CF}
 .pc-where{font-weight:400; color:var(--muted); font-size:.85rem; margin-left:6px}
 .pc-prog{color:var(--muted); font-size:.9rem} .pc-prog strong{color:var(--ink)}
 .pc-cols{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:8px 0 12px}
