@@ -220,7 +220,7 @@ function pcHowtoInit(){
 }
 async function renderParcours(){ pcHowtoInit(); await pcLoad(); pcRender(); pcArtsRender(); }
 
-/* ===== Les artefacts du coach : ce que l'intervention produit (dessin, description, liens vers les outils) ===== */
+/* ===== Les artefacts du coach : ce qui est utilisé par les coachs pendant la mission (dessin, description, liens vers les outils) ===== */
 const PC_ARTS = [
   {k:'boucles', nom:'La carte des boucles', sous:'Dessiner ce qui se renforce et ce qui se freine',
    desc:"Un dessin des variables de la situation reliées par des flèches + ou −. Les boucles R (renforcement) emballent la situation, les boucles B (équilibrage) la stabilisent. Dessinée avec le client, elle montre où l'on tourne en rond.",

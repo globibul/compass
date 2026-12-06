@@ -1857,7 +1857,7 @@ html[data-style][data-style] .case-item{padding:12px 16px}
     <div class="card pc-card"><h3 class="pc-h">Le parcours <small>modalités d'intervention</small></h3><div id="pcPath"></div><div class="pc-list" id="pcPathList"></div></div>
     <div class="card pc-card"><h3 class="pc-h">L'établi <small>mise en mouvement : boucles et relations</small></h3><div id="pcBench"></div><div class="pc-list" id="pcBenchList"></div></div>
     <div class="card pc-fiche" id="pcFiche" aria-live="polite"></div>
-    <div class="card pc-card"><h3 class="pc-h">Les artefacts du coach <small>ce que l'on produit et laisse au client pendant la mission</small></h3>
+    <div class="card pc-card"><h3 class="pc-h">Les artefacts du coach <small>ce qui est utilisé par les coachs pendant la mission</small></h3>
       <div class="pc-arts" id="pcArts"></div></div>
     <p class="hint" style="margin-top:8px">Check-lists : première version rédigée pour Boussole, <strong>à valider et à compléter</strong> selon ta pratique. Elles aident à ne rien oublier ; elles ne remplacent pas le jugement de l'intervenant.</p>
   </section>
@@ -6645,7 +6645,7 @@ function pcHowtoInit(){
 }
 async function renderParcours(){ pcHowtoInit(); await pcLoad(); pcRender(); pcArtsRender(); }
 
-/* ===== Les artefacts du coach : ce que l'intervention produit (dessin, description, liens vers les outils) ===== */
+/* ===== Les artefacts du coach : ce qui est utilisé par les coachs pendant la mission (dessin, description, liens vers les outils) ===== */
 const PC_ARTS = [
   {k:'boucles', nom:'La carte des boucles', sous:'Dessiner ce qui se renforce et ce qui se freine',
    desc:"Un dessin des variables de la situation reliées par des flèches + ou −. Les boucles R (renforcement) emballent la situation, les boucles B (équilibrage) la stabilisent. Dessinée avec le client, elle montre où l'on tourne en rond.",
