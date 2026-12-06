@@ -27,12 +27,17 @@ const TR = [
    idee:"Chaque univers social (un « champ ») a ses enjeux et ses règles ; chacun y occupe une position selon les capitaux qu'il détient : économique, culturel, social, symbolique. L'habitus, ensemble de dispositions acquises, fait paraître naturelles certaines manières de faire et de juger.",
    question:"« Quelles ressources comptent vraiment ici, qui les détient, et qu'est-ce qui paraît naturel sans l'être ? »",
    prudence:"Pas de lecture fataliste : décrire des positions et des dispositions, sans réduire les personnes à leur origine. Bourdieu et Crozier lisent le pouvoir différemment : l'espace commun entre eux est vraiment contesté."},
+  {id:'inconnu', nom:'Inconnu', ico:'❔', fill:'#BDB8AE', c:[930,548], r:[92,84], lab:[918,562], unknown:true,
+   qui:"Pas d'auteur : la zone que la carte ne couvre pas encore (terra incognita).",
+   idee:"Toute carte est incomplète : « la carte n'est pas le territoire » (Alfred Korzybski). Cette zone garde la place de ce que l'on ne sait pas : angles morts, voix non entendues, approches absentes de Boussole.",
+   question:"« Qu'est-ce que nous ne voyons pas, qui pourrait le voir, et que faudrait-il pour le découvrir ? »",
+   prudence:"Ne pas combler le vide trop vite avec une théorie connue : noter d'abord ce qui surprend ou ne rentre dans aucun territoire."},
   {id:'systemique', nom:'Systémique', ico:'🔁', fill:'#7F8F5B', c:[560,522], r:[185,98], lab:[560,462],
    qui:"Boucles de renforcement et d'équilibrage ; archétypes systémiques popularisés par Peter Senge, La Cinquième Discipline (1990).",
    idee:"Les causes et les effets reviennent sur leur point de départ. Un archétype est un assemblage de boucles qu'on retrouve dans des situations différentes. Les retards trompent : la solution rapide aggrave souvent à moyen terme.",
    question:"« Qu'est-ce qui revient, et que produit la solution habituelle quelques mois plus tard ? »",
    prudence:"Une carte de boucles est un modèle de discussion, pas une mesure."},
-  {id:'jung', nom:'Jung', ico:'🎴', fill:'#8A6F86', c:[860,478], r:[140,128], lab:[862,412],
+  {id:'jung', nom:'Jung', ico:'🎴', fill:'#8A6F86', c:[800,458], r:[125,112], lab:[800,392],
    qui:"Carl Gustav Jung (1875-1961), psychologie analytique.",
    idee:"Des archétypes (grandes figures récurrentes), la persona (le masque social que l'on prend dans un rôle) et l'ombre (ce qu'on ne montre pas, ou qu'on ne voit pas de soi).",
    question:"« Quelle figure est-ce que je joue ici, et quelle part d'ombre laisse-t-elle ? »",
@@ -69,7 +74,7 @@ const TR_ITEMS = [
   {k:'cartes', ico:'🃏', lab:'Cartes + explication', kind:'savoir', t:'systemique', x:620, y:500},
   {k:'skill-diag-ai', ico:'🧠', lab:'Diagnostic systémique', kind:'ia', t:'systemique', x:500, y:556},
   {k:'toutes', ico:'🗃️', lab:'Toutes les cartes', kind:'savoir', t:'systemique', x:668, y:556},
-  {k:'arch', ico:'🎴', lab:'Archétypes & personas', kind:'savoir', t:'jung', x:860, y:480},
+  {k:'arch', ico:'🎴', lab:'Archétypes & personas', kind:'savoir', t:'jung', x:790, y:440},
   {k:'skill-ishikawa', ico:'🔍', lab:'Analyse causale', kind:'ia', t:'ishikawa', x:212, y:156},
   {k:'cnv', ico:'🕊️', lab:'Exercice CNV', kind:'exercice', t:'rosenberg', x:196, y:528},
   {k:'skill-cnv', ico:'💬', lab:'Agent CNV', kind:'ia', t:'rosenberg', x:318, y:540}
@@ -109,8 +114,10 @@ function trContours(t, n){
 function trSvg(){
   const sea = 'M0,0 L118,0 C96,90 132,170 112,260 C94,340 130,420 112,500 C100,560 118,600 112,620 L0,620 Z';
   const masks = TR.map(t => `<mask id="trm-${t.id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="620"><path d="${trBlob(t)}" fill="#fff" filter="url(#trSoft)"/></mask>`).join('');
-  const terr = TR.map(t => `<path d="${trBlob(t)}" class="tr-land${t.id===trSel?' on':''}${t.small?' isle':''}" style="--tc:${t.fill}" filter="url(#trSoftBig)"/>`).join('');
-  const contours = TR.map(t => `<g mask="url(#trm-${t.id})">${trContours(t, 5)}</g>`).join('');
+  const terr = TR.map(t => `<path d="${trBlob(t)}" class="tr-land${t.id===trSel?' on':''}${t.small?' isle':''}${t.unknown?' unk':''}" style="--tc:${t.fill}" filter="url(#trSoftBig)"/>`).join('');
+  const contours = TR.filter(t => !t.unknown).map(t => `<g mask="url(#trm-${t.id})">${trContours(t, 5)}</g>`).join('');
+  const unk = TR.filter(t => t.unknown).map(t => `<g mask="url(#trm-${t.id})"><rect width="1000" height="620" fill="url(#trDots)"/></g>`
+    + [[-55,-25],[45,-30],[58,38],[-40,52]].map(([dx,dy]) => `<text x="${t.c[0]+dx}" y="${t.c[1]+dy}" class="tr-unk-q" text-anchor="middle">?</text>`).join('')).join('');
   let shared = '';
   for(let i = 0; i < TR.length; i++) for(let j = i+1; j < TR.length; j++)
     shared += `<g mask="url(#trm-${TR[i].id})"><g mask="url(#trm-${TR[j].id})"><rect width="1000" height="620" fill="url(#trHatch)"/></g></g>`;
@@ -131,15 +138,16 @@ function trSvg(){
   <filter id="trSoftBig" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
   <filter id="trBlur4"><feGaussianBlur stdDeviation="5"/></filter>
   <pattern id="trHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" class="tr-hatch"/></pattern>
+  <pattern id="trDots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.3" class="tr-dot-p"/></pattern>
   <pattern id="trWaves" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0,7 q7,-5 14,0 t14,0" class="tr-wave"/></pattern></defs>
   <g filter="url(#trBlur4)"><path d="${sea}" class="tr-sea"/></g><path d="${sea}" fill="url(#trWaves)"/>
-  ${terr}${contours}${shared}
+  ${terr}${contours}${unk}${shared}
   <g filter="url(#trBlur4)">${mist}</g>
   <path d="M560,0 C540,90 500,150 520,200 S560,300 520,360 S440,420 470,470 S560,560 540,620" class="tr-river"/>
   <text x="56" y="60" class="tr-port" text-anchor="middle">⚓</text>
   <text x="56" y="88" class="tr-sealab" text-anchor="middle">on accoste</text>
   <text x="56" y="102" class="tr-sealab" text-anchor="middle">par la demande</text>
-  <g class="tr-compass" transform="translate(950,575)"><circle r="22"/><path d="M0,-18 L5,0 L0,18 L-5,0 Z"/><path d="M0,-18 L5,0 L-5,0 Z" class="n"/><text y="-26" text-anchor="middle">N</text></g>
+  <g class="tr-compass" transform="translate(56,170)"><circle r="22"/><path d="M0,-18 L5,0 L0,18 L-5,0 Z"/><path d="M0,-18 L5,0 L-5,0 Z" class="n"/><text y="-26" text-anchor="middle">N</text></g>
   ${labels}${items}</svg>`;
 }
 function trFiche(){

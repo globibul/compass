@@ -66,6 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h18 | Carte des territoires : nouveau territoire **Inconnu** (terra incognita) en bas à droite, en pointillés et sans courbes de niveau, avec sa mini-fiche ; Jung décalé, boussole de la carte déplacée dans la mer |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h15 | Nouvel exercice **Grille SERA** (Sens, Énergie, Relations, Apprentissages), repris de la présentation « Avancer ensemble » : image des 4 dimensions reliées, 10 questions d'entretien avec fait observé et hypothèse séparés, lecture ressource / tension / à explorer, synthèse, agent IA « SERA », enregistrement dans le sujet actif ; menu (La demande) et repère sur la carte des territoires |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h05 | Carte des territoires : nouveau territoire **Bourdieu** (champ, capital, habitus), à l'est de Crozier, avec un espace commun contesté entre les deux ; mini-fiche seule pour l'instant (pas encore d'outil) |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h03 | Résultats des agents IA mis en forme sur la même page (titres, gras, listes, tableaux, citations) au lieu du texte Markdown brut ; bloc « Markdown — compétence associée » : affichage « Mis en forme » ou « Texte Markdown » (copie et téléchargement inchangés) |

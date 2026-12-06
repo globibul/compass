@@ -188,6 +188,9 @@ html[data-mode="dark"] .sera-qt b{color:#5CC2B5}
 .tr-land{fill:var(--tc); fill-opacity:.34}
 .tr-land.on{fill-opacity:.55}
 .tr-hatch{stroke:var(--ink); stroke-opacity:.30; stroke-width:1.4}
+.tr-land.unk{fill-opacity:.22} .tr-land.unk.on{fill-opacity:.4}
+.tr-dot-p{fill:var(--ink); fill-opacity:.28}
+.tr-unk-q{font-size:26px; font-weight:700; font-style:italic; fill:var(--ink); fill-opacity:.22}
 .tr-land.isle{fill-opacity:.85} html[data-mode="dark"] .tr-land.isle{fill-opacity:.55}
 .tr-mist{fill:#fff; fill-opacity:.75} html[data-mode="dark"] .tr-mist{fill:#cfd8e3; fill-opacity:.28}
 .tr-name.sm text{font-size:14px}
