@@ -71,8 +71,8 @@ const PC_MODAL = [
 ];
 /* Outils de mise en mouvement, posés sur l'établi (x, y : position ; r : légère rotation). */
 const PC_OUTILS = [
-  {k:'o-cartographie', ico:'🗺️', nom:'Cartographier le client', z:'boucles', x:150, y:150, r:-6, bientot:true,
-   desc:"Tracer les territoires du client et ses boucles avec des formes à placer. Outil en préparation.",
+  {k:'o-cartographie', ico:'✏️', nom:'Cartographier le client', z:'boucles', x:150, y:150, r:-6, go:'cartographie',
+   desc:"Tracer les territoires du client et ses boucles avec des formes à placer : zones, éléments reliés par des flèches + ou −, boucles R et B repérées automatiquement.",
    avant:["Choisir la situation à cartographier", "Lister les acteurs et les éléments qui bougent"],
    pendant:["Placer les territoires", "Relier les éléments par des flèches + ou −", "Nommer chaque boucle (R ou B)"],
    apres:["Montrer la carte aux personnes concernées", "Garder la carte dans le sujet actif"]},
@@ -224,7 +224,7 @@ async function renderParcours(){ pcHowtoInit(); await pcLoad(); pcRender(); pcAr
 const PC_ARTS = [
   {k:'boucles', nom:'La carte des boucles', sous:'Dessiner ce qui se renforce et ce qui se freine',
    desc:"Un dessin des variables de la situation reliées par des flèches + ou −. Les boucles R (renforcement) emballent la situation, les boucles B (équilibrage) la stabilisent. Dessinée avec le client, elle montre où l'on tourne en rond.",
-   liens:[['skill-boucles','Identification des boucles'],['toutes','Toutes les cartes'],['arch','Archétypes']],
+   liens:[['cartographie','Cartographier le client'],['skill-boucles','Identification des boucles'],['toutes','Toutes les cartes'],['arch','Archétypes']],
    svg:`<circle cx="70" cy="68" r="34" class="pa-loop"/><circle cx="142" cy="68" r="28" class="pa-loop pa-loop2"/>
     <path d="M70 34 l7 -4 l-1 8z" class="pa-fill"/><path d="M142 96 l-7 4 l1 -8z" class="pa-fill"/>
     <text x="70" y="76" class="pa-big" text-anchor="middle">R</text><text x="142" y="76" class="pa-big" text-anchor="middle">B</text>

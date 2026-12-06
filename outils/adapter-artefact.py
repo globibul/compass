@@ -169,6 +169,33 @@ html[data-mode="dark"] .pc-wood{fill:#6E5940} html[data-mode="dark"] .pc-grain{s
 html[data-mode="dark"] .pc-obj{fill:#3A332A} html[data-mode="dark"] .pc-tool .pc-lab{fill:#F6EFE3; stroke:#6E5940} html[data-mode="dark"] .pc-leg{fill:#57452F}
 .pc-list{display:none} @media (max-width:700px){ .pc-list{display:block; margin-top:6px} }
 .pc-lh{margin:10px 0 4px; font-weight:800; font-size:.9rem; border-left:5px solid var(--ec, #B08C62); padding-left:8px}
+.cm-card{padding:12px}
+.cm-tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center} .cm-sep{flex:1}
+#cmLinkBtn.on{background:#7F8F5B; color:#fff; border-color:#7F8F5B}
+.cm-status{margin:8px 2px; color:var(--muted); font-size:.9rem; min-height:1.2em}
+.cm-wrap{border-radius:18px; overflow:hidden; border:1px solid var(--line)}
+.cm-svg{width:100%; height:auto; display:block; touch-action:none; user-select:none; -webkit-user-select:none; font-family:inherit}
+.cm-bg{fill:color-mix(in srgb, #E6D8BD 30%, var(--panel))}
+.cm-zfill{opacity:.5} .cm-zone .cm-zhit{fill:transparent; cursor:grab} .cm-zone.on .cm-zhit{stroke:var(--ink); stroke-width:1.5; stroke-dasharray:4 6}
+.cm-zname{font-size:17px; font-weight:800; fill:var(--ink); pointer-events:none; paint-order:stroke; stroke:var(--panel); stroke-width:4px; stroke-linejoin:round}
+.cm-handle{fill:var(--panel); stroke:var(--ink); stroke-width:1.5; cursor:nwse-resize} .cm-htxt{font-size:11px; pointer-events:none; fill:var(--ink)}
+.cm-el{cursor:grab} .cm-pill{fill:var(--panel); stroke:#8C6A4A; stroke-width:1.6}
+.cm-el.on .cm-pill{stroke:var(--ink); stroke-width:3} .cm-el.from .cm-pill{stroke:#7F8F5B; stroke-width:4; fill:color-mix(in srgb, #7F8F5B 18%, var(--panel))}
+.cm-etxt{font-size:14px; font-weight:600; fill:var(--ink); pointer-events:none}
+.cm-lpath{fill:none; stroke-width:2.4} .cm-lpath.pos{stroke:#5E7A4A} .cm-lpath.neg{stroke:#9C5B46; stroke-dasharray:7 5}
+.cm-link.hi .cm-lpath{stroke:#C08552; stroke-width:4.5} .cm-link.on .cm-lpath{stroke-width:4}
+.cm-sign{cursor:pointer} .cm-sign:focus{outline:none} .cm-sign:focus-visible circle{stroke-width:3}
+.cm-sbg{stroke-width:1.5} .cm-sbg.pos{fill:#E3EAD8; stroke:#5E7A4A} .cm-sbg.neg{fill:#F3DFD7; stroke:#9C5B46}
+.cm-stxt{font-size:16px; font-weight:800; fill:#2B2118; pointer-events:none}
+html[data-mode="dark"] .cm-bg{fill:#3A332A}
+.cm-edit{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
+.cm-edit:empty{display:none} .cm-edit input{flex:1; min-width:180px} .cm-edit .field-label{width:100%; margin:0}
+.cm-cols{display:flex; gap:6px} .cm-col{width:26px; height:26px; border-radius:50%; border:2px solid var(--panel); box-shadow:0 0 0 1px var(--line); cursor:pointer} .cm-col.on{box-shadow:0 0 0 3px var(--ink)}
+.cm-lk{display:flex; flex-wrap:wrap; gap:6px; width:100%}
+.cm-loops{display:flex; flex-wrap:wrap; gap:8px}
+.cm-loop{border:1.5px solid var(--line); border-radius:14px; padding:7px 12px; background:var(--panel); color:var(--ink); font:inherit; font-size:.92rem; cursor:pointer; text-align:left}
+.cm-loop b{display:inline-block; min-width:22px; text-align:center; border-radius:8px; color:#fff; margin-right:4px} .cm-loop.R b{background:#C08552} .cm-loop.B b{background:#6F8C8A}
+.cm-loop.on{border-color:#C08552; box-shadow:0 0 0 2px #C08552}
 .pc-arts{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:14px; margin-top:10px}
 .pa-card{border:1px solid var(--line); border-radius:18px; padding:12px 14px; background:var(--panel); display:flex; flex-direction:column; gap:4px}
 .pa-card h4{margin:4px 0 0; font-size:1rem} .pa-card p{margin:0 0 6px; font-size:.92rem} .pa-sous{color:var(--muted); font-style:italic}
@@ -359,7 +386,7 @@ PHASES = [
                              '/Diagnostics', 'skill-ishikawa', 'diag', 'skill-diag-ai',
                              'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
                              '/Acteurs', 'skill-stakeholders', 'habitus', 'pouvoir', 'constel',
-                             '/Boucles et figures', 'toutes', 'cartes', 'skill-boucles', 'arch',
+                             '/Boucles et figures', 'cartographie', 'toutes', 'cartes', 'skill-boucles', 'arch',
                              '/Relire', 'interroger', 'reframe', 'angles',
                              '/Dialoguer', 'cnv']),
   ('Activer',               ['parcours', '/Animer et suivre', 'ateliers', 'kpi',
@@ -372,6 +399,7 @@ SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateur
               'territoires': "{key:'territoires', icon:'🏞️', num:'', label:'Carte des territoires'}",
               'sera': "{key:'sera', icon:'👂', num:'', label:'Grille SERA (entretien)', ia:true}",
               'habitus': "{key:'habitus', icon:'🧳', num:'', label:'Habitus (Bourdieu)', ia:true}",
+              'cartographie': "{key:'cartographie', icon:'✏️', num:'', label:'Cartographier le client'}",
               'parcours': "{key:'parcours', icon:'🛤️', num:'', label:'Parcours et établi'}",
               'angles': "{key:'angles', icon:'👁️', num:'', label:'Angles morts (dit / non-dit)', ia:true}"}
 import re as _re
@@ -635,6 +663,15 @@ rep("  }\n];\nlet activeSkill", ("  },\n  {\n    id:'skill-habitus',\n    name:'
   "Règles : décrire des dispositions et des positions, jamais la valeur des personnes ; pas de fatalisme ; ne pas réduire une personne à son origine sociale ; ne jamais nommer de personne ; poser une question si le contexte manque ; "
   "signaler toute souffrance, violence ou discrimination, qui sort de l'exercice et demande d'orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré.\"\n  }\n];\nlet activeSkill"))
 rep("const skillIcons = {", "const skillIcons = {'skill-habitus':'🧳',")
+
+# 3 quindecies. Cartographier le client : territoires et boucles, formes à placer ----
+_mdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cartographie')
+rep('  <section class="screen" id="screen-interroger">',
+    open(os.path.join(_mdir, 'section.html'), encoding='utf-8').read() + '  <section class="screen" id="screen-interroger">')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_mdir, 'cartographie.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  if(name==='cnv') renderCnv();\n", "  if(name==='cnv') renderCnv();\n  if(name==='cartographie') renderCartographie();\n")
+rep("  if(key==='cnv') return cnvHasContent();\n", "  if(key==='cnv') return cnvHasContent();\n  if(key==='cartographie') return cmHasContent();\n")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',

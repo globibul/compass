@@ -74,6 +74,7 @@ const TR_ITEMS = [
   {k:'pouvoir', ico:'⚖️', lab:'Pouvoir et capitaux', kind:'exercice', t:'crozier', b:'bourdieu', x:842, y:262, up:true},
   {k:'hec', ico:'🎓', lab:'Territoire HEC', kind:'savoir', t:'bourdieu', x:925, y:318},
   {k:'constel', ico:'✳️', lab:'Jetons', kind:'exercice', t:'constellations', x:62, y:560},
+  {k:'cartographie', ico:'✏️', lab:'Cartographier le client', kind:'exercice', t:'systemique', x:385, y:580},
   {k:'skill-boucles', ico:'🔁', lab:'Identification des boucles', kind:'ia', t:'systemique', x:450, y:500},
   {k:'cartes', ico:'🃏', lab:'Cartes + explication', kind:'savoir', t:'systemique', x:620, y:500},
   {k:'skill-diag-ai', ico:'🧠', lab:'Diagnostic systémique', kind:'ia', t:'systemique', x:500, y:556},

@@ -1,0 +1,49 @@
+  <!-- ===== CARTOGRAPHIER LE CLIENT : TERRITOIRES ET BOUCLES (ajouté par le site : outils/cartographie/) ===== -->
+  <section class="screen" id="screen-cartographie">
+    <h2 class="section-title">Cartographier le client — territoires et boucles</h2>
+    <details class="card tr-howto" id="cmHowto" style="border-left:5px solid #7F8F5B;">
+      <summary><strong>Comment faire ?</strong> <span class="tr-howto-hint">(toucher pour replier ou déplier)</span></summary>
+      <ol>
+        <li><strong>＋ Territoire</strong> : une zone du client (un service, un métier, un site). Glisser pour la déplacer, tirer la poignée ◢ pour l'agrandir. Les zones peuvent se recouvrir.</li>
+        <li><strong>＋ Élément</strong> : ce qui bouge dans la situation (charge de travail, confiance, contrôles, retards…). Formuler des quantités qui peuvent augmenter ou diminuer.</li>
+        <li><strong>🔗 Relier</strong> : toucher un élément, puis un autre. Le lien est <strong>+</strong> quand les deux varient dans le même sens, <strong>−</strong> en sens inverse. Toucher le signe d'un lien pour l'inverser.</li>
+        <li>Les <strong>boucles</strong> fermées sont repérées automatiquement : <strong>R</strong> (renforcement) si le nombre de liens − est pair, <strong>B</strong> (équilibrage) s'il est impair.</li>
+      </ol>
+      <p class="hint">La carte est gardée pour le sujet actif. Elle reste une hypothèse : la montrer au client pour la corriger avec lui.</p>
+    </details>
+    <div class="card cm-card">
+      <div class="cm-tools" role="toolbar" aria-label="Outils de la carte">
+        <button class="btn small" onclick="cmAdd('zone')">＋ Territoire</button>
+        <button class="btn small" onclick="cmAdd('el')">＋ Élément</button>
+        <button class="btn ghost small" id="cmLinkBtn" aria-pressed="false" onclick="cmToggleLink()">🔗 Relier</button>
+        <span class="cm-sep"></span>
+        <button class="btn ghost small" onclick="cmExample()">Exemple fictif</button>
+        <button class="btn ghost small" onclick="cmExport()">⬇ Image (SVG)</button>
+        <button class="btn ghost small" id="cmReset" onclick="cmClear()">Vider</button>
+      </div>
+      <p class="cm-status" id="cmStatus" aria-live="polite"></p>
+      <div class="cm-wrap"><svg id="cmSvg" viewBox="0 0 1000 600" class="cm-svg" role="application" aria-label="Carte du client : territoires, éléments et liens">
+        <defs>
+          <filter id="cmSoft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="12"/></filter>
+          <marker id="cmArrP" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5E7A4A"/></marker>
+          <marker id="cmArrM" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9C5B46"/></marker>
+          <marker id="cmArrH" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C08552"/></marker>
+        </defs>
+        <rect width="1000" height="600" class="cm-bg" onpointerdown="cmBgDown(event)"/>
+        <g id="cmLayer"></g>
+      </svg></div>
+      <div id="cmEdit" class="cm-edit"></div>
+    </div>
+    <div class="card"><h3 class="pc-h">Boucles repérées</h3><div id="cmLoops"></div></div>
+    <div class="row-btns">
+      <button class="btn" onclick="cmToAgent()">Envoyer à l'analyse des boucles <span class="ia-badge">IA</span></button>
+      <button class="btn ghost small" onclick="cmCopy()">📋 Copier la description</button>
+      <button class="btn ghost small" onclick="cmSaveToCase()">Ajouter à l'historique du sujet</button>
+    </div>
+    <textarea id="cmOut" class="md-box" rows="8" readonly style="display:none;margin-top:10px"></textarea>
+    <details class="book-box"><summary>Repères et fiabilité</summary>
+      <p>Diagrammes de boucles causales : méthode de la dynamique des systèmes, popularisée notamment par Peter Senge, <em>La Cinquième Discipline</em> (1990). Une carte dit ce que l'on croit des liens, pas ce qui est prouvé.</p>
+      <p><strong>Fiabilité :</strong> environ 50 % (jugement non mesuré) tant que la carte n'a pas été corrigée avec le client et vérifiée par des faits.</p>
+    </details>
+  </section>
+
