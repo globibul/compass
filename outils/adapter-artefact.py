@@ -673,6 +673,34 @@ rep('/* ============ INIT ============ */',
 rep("  if(name==='cnv') renderCnv();\n", "  if(name==='cnv') renderCnv();\n  if(name==='cartographie') renderCartographie();\n")
 rep("  if(key==='cnv') return cnvHasContent();\n", "  if(key==='cnv') return cnvHasContent();\n  if(key==='cartographie') return cmHasContent();\n")
 
+# 3 sexdecies. Mise en page plus compacte (moins d'espace vide), ajoutée après les styles de l'artefact ----
+COMPACT = """
+/* ===== Mise en page compacte (ajoutée par le site) ===== */
+html[data-style][data-style] main{max-width:1400px; padding:16px 22px 14px}
+@media (max-width:999px){ html[data-style][data-style] main{max-width:none; margin:0; padding:12px 14px 10px} }
+html[data-style][data-style] .screen > .item-art{float:left; margin:2px 14px 0 0}
+html[data-style][data-style] .screen > .item-art svg{width:46px; height:46px; padding:7px}
+html[data-style][data-style] .screen > .item-art + h2.section-title{margin-top:4px; min-height:46px; display:flow-root}
+html[data-style][data-style] #screen-home > .item-art{display:none}
+html[data-style][data-style] .screen > .item-art + h2.section-title + *{clear:both}
+html[data-style][data-style] h2.section-title{font-size:1.35rem; margin:18px 0 10px}
+html[data-style][data-style] h2.section-title::after{margin-top:6px}
+html[data-style][data-style] .card{padding:14px 18px; margin-bottom:10px}
+html[data-style][data-style] .card p, html[data-style][data-style] .book-box li{line-height:1.55; max-width:110ch}
+html[data-style][data-style] .tool-details{margin:4px 0 8px}
+html[data-style][data-style] .book-box{margin:6px 0}
+html[data-style][data-style] .row-btns{margin-top:10px}
+html[data-style][data-style] .hero{padding:30px 34px; gap:24px}
+html[data-style][data-style] .hero-title{font-size:3rem}
+html[data-style][data-style] .hero-lead{margin-top:10px}
+html[data-style][data-style] .hero-actions{margin-top:18px}
+html[data-style][data-style] .hero-compass{width:200px; height:200px}
+html[data-style][data-style] #screen-home > h2.section-title{margin:16px 0 0}
+html[data-style][data-style] #screen-home.active{gap:12px 14px}
+html[data-style][data-style] .case-item{padding:12px 16px}
+"""
+rep("</style>\n</head>\n<body>", COMPACT + "</style>\n</head>\n<body>")
+
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
     '    <button class="back-btn" id="backBtn" onclick="navBack()" title="Revenir à l\'écran précédent" '
