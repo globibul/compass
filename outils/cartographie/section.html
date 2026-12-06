@@ -9,13 +9,15 @@
         <li><strong>🔗 Relier</strong> : toucher un élément, puis un autre. Le lien est <strong>+</strong> quand les deux varient dans le même sens, <strong>−</strong> en sens inverse. Toucher le signe d'un lien pour l'inverser.</li>
         <li>Les <strong>boucles</strong> fermées sont repérées automatiquement : <strong>R</strong> (renforcement) si le nombre de liens − est pair, <strong>B</strong> (équilibrage) s'il est impair.</li>
       </ol>
-      <p class="hint">La carte est gardée pour le sujet actif. Elle reste une hypothèse : la montrer au client pour la corriger avec lui.</p>
+      <p class="hint"><strong>Modifier</strong> : double-clic sur un territoire ou un élément pour le renommer ; <strong>Ctrl+Z</strong> annule, <strong>Ctrl+Y</strong> rétablit (ou les boutons ↶ ↷) ; Suppr efface la sélection, Échap annule « Relier ». La carte est gardée pour le sujet actif. Elle reste une hypothèse : la montrer au client pour la corriger avec lui.</p>
     </details>
     <div class="card cm-card">
       <div class="cm-tools" role="toolbar" aria-label="Outils de la carte">
         <button class="btn small" onclick="cmAdd('zone')">＋ Territoire</button>
         <button class="btn small" onclick="cmAdd('el')">＋ Élément</button>
         <button class="btn ghost small" id="cmLinkBtn" aria-pressed="false" onclick="cmToggleLink()">🔗 Relier</button>
+        <button class="btn ghost small" id="cmUndoBtn" onclick="cmUndo()" title="Annuler (Ctrl+Z)">↶ Annuler</button>
+        <button class="btn ghost small" id="cmRedoBtn" onclick="cmRedo()" title="Rétablir (Ctrl+Y ou Ctrl+Maj+Z)">↷ Rétablir</button>
         <span class="cm-sep"></span>
         <button class="btn ghost small" onclick="cmExample()">Exemple fictif</button>
         <button class="btn ghost small" onclick="cmExport()">⬇ Image (SVG)</button>

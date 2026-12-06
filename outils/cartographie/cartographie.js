@@ -2,18 +2,25 @@
 titles.cartographie = ['Cartographier le client', 'Territoires et boucles, avec des formes à placer'];
 const CM_COLS = ['#D2B06A', '#C08552', '#A3B18A', '#6F8C8A', '#8A6F86', '#C49A9A'];
 const CM_EMPTY = () => ({zones:[], els:[], links:[]});
+let cmPast = [], cmFuture = [], cmTyping = false, cmLast = null;
 let cm = CM_EMPTY(), cmKey = null, cmSel = null, cmLinkMode = false, cmLinkFrom = null, cmDrag = null, cmHi = null, cmTimer = null, cmClearTimer = null;
 
 const cmId = () => Math.random().toString(36).slice(2, 9);
 function cmStoreKey(){ return 'carto:' + (activeCaseId || 'aucun'); }
-async function cmLoad(){ const k = cmStoreKey(); if(cmKey === k) return; const v = await storeGet(k); cm = Object.assign(CM_EMPTY(), (v && typeof v === 'object') ? v : {}); cmKey = k; cmSel = null; cmHi = null; }
+async function cmLoad(){ const k = cmStoreKey(); if(cmKey === k) return; const v = await storeGet(k); cm = Object.assign(CM_EMPTY(), (v && typeof v === 'object') ? v : {}); cmKey = k; cmSel = null; cmHi = null; cmPast = []; cmFuture = []; }
 function cmSave(){ clearTimeout(cmTimer); const k = cmKey, data = JSON.parse(JSON.stringify(cm)); cmTimer = setTimeout(() => storeSet(k, data), 250); }
+/* Historique : un instantané avant chaque modification ; Ctrl+Z annule, Ctrl+Y rétablit. */
+function cmPush(){ cmPast.push(JSON.stringify(cm)); if(cmPast.length > 80) cmPast.shift(); cmFuture = []; }
+function cmUndo(){ if(!cmPast.length){ showToast('Rien à annuler'); return; } cmFuture.push(JSON.stringify(cm)); cm = JSON.parse(cmPast.pop()); cmAfterHist(); }
+function cmRedo(){ if(!cmFuture.length){ showToast('Rien à rétablir'); return; } cmPast.push(JSON.stringify(cm)); cm = JSON.parse(cmFuture.pop()); cmAfterHist(); }
+function cmAfterHist(){ if(cmSel && !cmFind(cmSel.type, cmSel.id)) cmSel = null; cmLinkFrom = null; cmHi = null; cmTyping = false; cmSave(); cmRender(); updateTabs(); }
 function cmHasContent(){ return cm.zones.length + cm.els.length > 0; }
 function cmElW(e){ return Math.max(84, Math.min(220, (e.nom || '').length * 7.4 + 28)); }
 function cmFind(type, id){ return (type === 'zone' ? cm.zones : type === 'el' ? cm.els : cm.links).find(x => x.id === id); }
 function cmName(id){ const e = cm.els.find(x => x.id === id); return e ? (e.nom || 'élément') : '?'; }
 
 function cmAdd(type){
+  cmPush(); cmTyping = false;
   const n = (type === 'zone' ? cm.zones : cm.els).length, x = type === 'zone' ? 200 + (n * 263) % 600 : 150 + (n * 173) % 700, y = type === 'zone' ? 170 + (n * 131) % 260 : 110 + (n * 97) % 380;
   if(type === 'zone') cm.zones.push({id:cmId(), nom:'Territoire ' + (n + 1), x, y, rx:150, ry:100, col:CM_COLS[n % CM_COLS.length]});
   else cm.els.push({id:cmId(), nom:'Élément ' + (n + 1), x, y});
@@ -25,6 +32,7 @@ function cmToggleLink(){ cmLinkMode = !cmLinkMode; cmLinkFrom = null; cmRender()
 function cmStatus(){
   const s = document.getElementById('cmStatus'); if(!s) return;
   const b = document.getElementById('cmLinkBtn'); b.setAttribute('aria-pressed', cmLinkMode); b.classList.toggle('on', cmLinkMode);
+  document.getElementById('cmUndoBtn').disabled = !cmPast.length; document.getElementById('cmRedoBtn').disabled = !cmFuture.length;
   s.textContent = cmLinkMode ? (cmLinkFrom ? 'Relier : touche maintenant l’élément d’arrivée (de « ' + cmName(cmLinkFrom) + ' »).' : 'Relier : touche l’élément de départ.')
     : (cm.els.length < 2 ? 'Ajoute des territoires et au moins deux éléments.' : 'Glisse pour déplacer ; touche un élément pour le modifier.');
 }
@@ -108,12 +116,14 @@ function cmDown(ev, type, id){
   ev.stopPropagation(); ev.preventDefault();
   if(cmLinkMode && type === 'el'){
     if(!cmLinkFrom){ cmLinkFrom = id; cmRender(); return; }
-    if(cmLinkFrom !== id && !cm.links.some(l => l.a === cmLinkFrom && l.b === id)){ const l = {id:cmId(), a:cmLinkFrom, b:id, s:'+'}; cm.links.push(l); cmSel = {type:'link', id:l.id}; cmSave(); }
+    if(cmLinkFrom !== id && !cm.links.some(l => l.a === cmLinkFrom && l.b === id)){ cmPush(); const l = {id:cmId(), a:cmLinkFrom, b:id, s:'+'}; cm.links.push(l); cmSel = {type:'link', id:l.id}; cmSave(); }
     cmLinkFrom = null; cmRender(); return;
   }
+  cmTyping = false;
+  const now = Date.now(); if(type !== 'resize' && cmLast && cmLast.id === id && now - cmLast.t < 400){ cmLast = null; cmRenameFocus(type, id); return; } if(type !== 'resize') cmLast = {id, t:now};
   const it = cmFind(type === 'resize' ? 'zone' : type, id), p = cmPt(ev);
   if(type !== 'resize') cmSel = {type, id};
-  cmDrag = {type, id, dx:p.x - it.x, dy:p.y - it.y, moved:false};
+  cmDrag = {type, id, dx:p.x - it.x, dy:p.y - it.y, moved:false, snap:JSON.stringify(cm)};
   const svg = document.getElementById('cmSvg'); svg.setPointerCapture(ev.pointerId);
   cmRender();
 }
@@ -121,17 +131,19 @@ function cmMove(ev){
   if(!cmDrag) return; const it = cmFind(cmDrag.type === 'resize' ? 'zone' : cmDrag.type, cmDrag.id); if(!it) return; const p = cmPt(ev);
   if(cmDrag.type === 'resize'){ it.rx = Math.max(60, Math.min(480, Math.abs(p.x - it.x) / 0.72)); it.ry = Math.max(45, Math.min(300, Math.abs(p.y - it.y) / 0.72)); }
   else { it.x = Math.max(20, Math.min(980, p.x - cmDrag.dx)); it.y = Math.max(20, Math.min(580, p.y - cmDrag.dy)); }
+  if(!cmDrag.moved){ cmPast.push(cmDrag.snap); if(cmPast.length > 80) cmPast.shift(); cmFuture = []; }
   cmDrag.moved = true; cmRender();
 }
 function cmUp(){ if(cmDrag && cmDrag.moved) cmSave(); cmDrag = null; }
-function cmBgDown(){ if(cmLinkMode){ cmLinkFrom = null; } cmSel = null; cmRender(); }
+function cmBgDown(){ cmTyping = false; if(cmLinkMode){ cmLinkFrom = null; } cmSel = null; cmRender(); }
+function cmRenameFocus(type, id){ cmSel = {type, id}; cmDrag = null; cmRender(); setTimeout(() => { const i = document.getElementById('cmName'); if(i){ i.focus(); i.select(); } }, 0); }
 
-function cmRename(v){ const it = cmFind(cmSel.type, cmSel.id); it.nom = v; cmSave(); const g = document.getElementById('cmLayer'); const keep = document.activeElement; cmRender(); const i = document.getElementById('cmName'); if(keep && keep.id === 'cmName' && i){ i.focus(); i.setSelectionRange(v.length, v.length); } }
-function cmSetCol(c){ cmFind('zone', cmSel.id).col = c; cmSave(); cmRender(); }
-function cmSetSign(s){ cmFind('link', cmSel.id).s = s; cmSave(); cmRender(); }
-function cmFlip(id){ const l = cmFind('link', id); l.s = l.s === '-' ? '+' : '-'; cmSel = {type:'link', id}; cmSave(); cmRender(); }
+function cmRename(v){ const it = cmFind(cmSel.type, cmSel.id); if(!cmTyping){ cmPush(); cmTyping = true; } it.nom = v; cmSave(); const g = document.getElementById('cmLayer'); const keep = document.activeElement; cmRender(); const i = document.getElementById('cmName'); if(keep && keep.id === 'cmName' && i){ i.focus(); i.setSelectionRange(v.length, v.length); } }
+function cmSetCol(c){ cmPush(); cmFind('zone', cmSel.id).col = c; cmSave(); cmRender(); }
+function cmSetSign(s){ cmPush(); cmFind('link', cmSel.id).s = s; cmSave(); cmRender(); }
+function cmFlip(id){ cmPush(); cmTyping = false; const l = cmFind('link', id); l.s = l.s === '-' ? '+' : '-'; cmSel = {type:'link', id}; cmSave(); cmRender(); }
 function cmDelete(){
-  if(!cmSel) return; const {type, id} = cmSel;
+  if(!cmSel) return; cmPush(); const {type, id} = cmSel;
   if(type === 'zone') cm.zones = cm.zones.filter(z => z.id !== id);
   if(type === 'el'){ cm.els = cm.els.filter(e => e.id !== id); cm.links = cm.links.filter(l => l.a !== id && l.b !== id); }
   if(type === 'link') cm.links = cm.links.filter(l => l.id !== id);
@@ -139,7 +151,11 @@ function cmDelete(){
 }
 function cmKey_(ev){
   const scr = document.getElementById('screen-cartographie'); if(!scr || !scr.classList.contains('active')) return;
-  if((ev.key === 'Delete' || ev.key === 'Backspace') && cmSel && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')){ ev.preventDefault(); cmDelete(); }
+  const inField = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || ''), mod = ev.ctrlKey || ev.metaKey, k = ev.key.toLowerCase();
+  if(mod && !inField && k === 'z' && !ev.shiftKey){ ev.preventDefault(); cmUndo(); return; }
+  if(mod && !inField && (k === 'y' || (k === 'z' && ev.shiftKey))){ ev.preventDefault(); cmRedo(); return; }
+  if(inField) return;
+  if((ev.key === 'Delete' || ev.key === 'Backspace') && cmSel){ ev.preventDefault(); cmDelete(); }
   if(ev.key === 'Escape'){ cmLinkMode = false; cmLinkFrom = null; cmSel = null; cmRender(); }
 }
 
@@ -176,7 +192,8 @@ function cmExport(){
   a.download = 'carte-client.svg'; document.body.appendChild(a); a.click(); a.remove(); showToast('Image enregistrée (carte-client.svg)');
 }
 function cmExample(){
-  if(cmHasContent() && !confirm('Remplacer la carte en cours par l\'exemple fictif ?')) return;
+  if(cmHasContent() && !confirm('Remplacer la carte en cours par l\'exemple fictif ? (Ctrl+Z pour revenir)')) return;
+  cmPush();
   const z = (nom, x, y, rx, ry, col) => ({id:cmId(), nom, x, y, rx, ry, col}), e = (nom, x, y) => ({id:cmId(), nom, x, y});
   const E = [e('Charge de travail', 300, 230), e('Arrêts maladie', 520, 140), e('Intérim', 720, 230), e('Qualité des soins', 560, 360), e('Contrôles de la direction', 330, 475), e('Confiance', 780, 440)];
   const lk = (a, b, s) => ({id:cmId(), a:E[a].id, b:E[b].id, s});
@@ -188,7 +205,7 @@ function cmClear(){
   const b = document.getElementById('cmReset');
   if(!cmClearTimer){ b.textContent = 'Confirmer : vider la carte'; cmClearTimer = setTimeout(() => { cmClearTimer = null; b.textContent = 'Vider'; }, 4000); return; }
   clearTimeout(cmClearTimer); cmClearTimer = null; b.textContent = 'Vider';
-  cm = CM_EMPTY(); cmSel = null; cmHi = null; cmSave(); cmRender(); updateTabs(); showToast('Carte vidée');
+  cmPush(); cm = CM_EMPTY(); cmSel = null; cmHi = null; cmSave(); cmRender(); updateTabs(); showToast('Carte vidée (Ctrl+Z pour revenir)');
 }
 function cmHowtoInit(){
   const d = document.getElementById('cmHowto'); if(!d || d.dataset.init) return; d.dataset.init = '1';
