@@ -63,7 +63,7 @@ const TR_ITEMS = [
   {k:'demande', ico:'🎯', lab:'Cadrage de la demande', kind:'exercice', t:'demande', x:186, y:334},
   {k:'formulation', ico:'📋', lab:'Formulation', kind:'exercice', t:'demande', x:232, y:400},
   {k:'sera', ico:'👂', lab:'Grille SERA', kind:'exercice', t:'demande', x:128, y:428},
-  {k:'angles', ico:'❔', lab:'Angles morts', kind:'exercice', t:'inconnu', x:930, y:548},
+  {k:'angles', ico:'👁️', lab:'Angles morts', kind:'exercice', t:'inconnu', x:930, y:548},
   {k:'diag', ico:'🧭', lab:'Diagnostic type 1 / 2', kind:'exercice', t:'watzlawick', x:404, y:322},
   {k:'reframe', ico:'🔄', lab:'Recadrage', kind:'exercice', t:'watzlawick', x:544, y:322},
   {k:'interroger', ico:'❓', lab:'Interroger le système', kind:'exercice', t:'watzlawick', x:474, y:390},

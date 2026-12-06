@@ -144,6 +144,40 @@ rep('</style>\n<style id="themes">', '''/* ===== Ajouts du site (outils/adapter-
 .md-table th{background:color-mix(in srgb, var(--ink) 6%, transparent)}
 #skillMarkdownView{margin-top:8px}
 /* Grille SERA */
+.pc-card{padding:10px 12px}
+.pc-h{margin:4px 6px 0; font-size:1.05rem} .pc-h small{font-weight:400; color:var(--muted); font-size:.85rem; margin-left:6px}
+.pc-svg{width:100%; height:auto; display:block; font-family:inherit}
+.pc-glade{fill:var(--ec); opacity:.30}
+.pc-road{fill:none; stroke:#E6D8BD; stroke-width:34; stroke-linecap:round}
+.pc-road-mid{fill:none; stroke:#B9A27E; stroke-width:2; stroke-dasharray:2 10; stroke-linecap:round}
+html[data-mode="dark"] .pc-road{stroke:#5E5444} html[data-mode="dark"] .pc-road-mid{stroke:#9C8A6C}
+.pc-stage{font-size:17px; font-weight:800; fill:var(--ink); paint-order:stroke; stroke:var(--panel); stroke-width:5px; stroke-linejoin:round}
+.pc-stone{fill:var(--panel); stroke:var(--ec); stroke-width:3}
+.pc-ico{font-size:17px} .pc-ico-b{font-size:21px}
+.pc-lab{font-size:12.5px; font-weight:600; fill:var(--ink); paint-order:stroke; stroke:var(--panel); stroke-width:4px; stroke-linejoin:round}
+.pc-item{cursor:pointer} .pc-item:focus{outline:none}
+.pc-item:hover .pc-stone, .pc-item:focus-visible .pc-stone, .pc-item.on .pc-stone{stroke-width:5; fill:color-mix(in srgb, var(--ec) 22%, var(--panel))}
+.pc-item:hover .pc-obj, .pc-item:focus-visible .pc-obj, .pc-item.on .pc-obj{stroke:var(--ink); stroke-width:3}
+.pc-wood{fill:#D9BE98} .pc-shadow{fill:#6B5137; opacity:.35} .pc-leg{fill:#A88560}
+.pc-grain{fill:none; stroke:#C3A27A; stroke-width:1.6; opacity:.7} .pc-knot{fill:none; stroke:#B08C62; stroke-width:1.5}
+.pc-split{fill:none; stroke:#B08C62; stroke-width:2; stroke-dasharray:1 9; stroke-linecap:round}
+.pc-zone{font-size:18px; font-weight:800; fill:#5A4330}
+.pc-obj{fill:#F6EFE3; stroke:#A88560; stroke-width:1.8}
+.pc-tool .pc-lab{fill:#3E2E20; stroke:#E9D6B8}
+.pc-tool.soon .pc-obj{stroke-dasharray:4 4}
+html[data-mode="dark"] .pc-wood{fill:#6E5940} html[data-mode="dark"] .pc-grain{stroke:#86704F} html[data-mode="dark"] .pc-zone{fill:#F1E4CF}
+html[data-mode="dark"] .pc-obj{fill:#3A332A} html[data-mode="dark"] .pc-tool .pc-lab{fill:#F6EFE3; stroke:#6E5940} html[data-mode="dark"] .pc-leg{fill:#57452F}
+.pc-list{display:none} @media (max-width:700px){ .pc-list{display:block; margin-top:6px} }
+.pc-lh{margin:10px 0 4px; font-weight:800; font-size:.9rem; border-left:5px solid var(--ec, #B08C62); padding-left:8px}
+.pc-where{font-weight:400; color:var(--muted); font-size:.85rem; margin-left:6px}
+.pc-prog{color:var(--muted); font-size:.9rem} .pc-prog strong{color:var(--ink)}
+.pc-cols{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:8px 0 12px}
+@media (max-width:760px){ .pc-cols{grid-template-columns:1fr} }
+.pc-col{border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:var(--panel)}
+.pc-col h4{margin:0 0 6px; font-size:.95rem}
+.pc-check{display:flex; gap:8px; align-items:flex-start; padding:5px 0; cursor:pointer; font-size:.93rem}
+.pc-check input{margin-top:3px; width:18px; height:18px; flex-shrink:0; accent-color:#7F8F5B}
+.pc-check.on span{color:var(--muted); text-decoration:line-through}
 .am-fig{margin:12px auto 0; max-width:560px}
 .am-svg{width:100%; height:auto; display:block}
 .am-wave{fill:none; stroke:#6F8C8A; stroke-width:2}
@@ -304,7 +338,8 @@ PHASES = [
                              '/Boucles et figures', 'toutes', 'cartes', 'skill-boucles', 'arch',
                              '/Relire', 'interroger', 'reframe', 'angles',
                              '/Dialoguer', 'cnv']),
-  ('Activer',               ['ateliers', 'kpi', 'skill-boucles-actions', 'skill-paradox-design', 'u', 'cases']),
+  ('Activer',               ['parcours', '/Animer et suivre', 'ateliers', 'kpi',
+                             '/Mettre en mouvement', 'skill-boucles-actions', 'skill-paradox-design', 'u', 'cases']),
   (None,                    ['settings', 'help']),
 ]
 # Écrans propres au site (absents de l'artefact)
@@ -312,7 +347,8 @@ SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateur
               'cnv': "{key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'}",
               'territoires': "{key:'territoires', icon:'🏞️', num:'', label:'Carte des territoires'}",
               'sera': "{key:'sera', icon:'👂', num:'', label:'Grille SERA (entretien)', ia:true}",
-              'angles': "{key:'angles', icon:'❔', num:'', label:'Angles morts (dit / non-dit)', ia:true}"}
+              'parcours': "{key:'parcours', icon:'🛤️', num:'', label:'Parcours et établi'}",
+              'angles': "{key:'angles', icon:'👁️', num:'', label:'Angles morts (dit / non-dit)', ia:true}"}
 import re as _re
 m = _re.search(r"const RAIL_ITEMS = \[\n(.*?)\n\];\n", s, _re.S)
 if not m: sys.exit("RAIL_ITEMS introuvable dans l'artefact")
@@ -350,7 +386,7 @@ rep('''          <button class="hero-btn" onclick="goTo('demande')">Cadrer une d
           <button class="hero-btn alt" onclick="goTo('crozier-q')">Jeux d'acteurs</button>''',
 '''          <button class="hero-btn" onclick="openTerritoires('demande')" title="Écouter : la carte des territoires, en accostant par la demande">1 · Écouter</button>
           <button class="hero-btn alt" onclick="openTerritoires('watzlawick')" title="Comprendre : la carte des territoires (Watzlawick, Crozier, Schütz, systémique…)">2 · Comprendre</button>
-          <button class="hero-btn alt" onclick="tabClick('ateliers')" title="Activer : choisir et animer une série d'ateliers">3 · Activer</button>''')
+          <button class="hero-btn alt" onclick="tabClick('parcours')" title="Activer : le parcours (modalités d'intervention) et l'établi (mise en mouvement)">3 · Activer</button>''')
 
 # 3 quater. Atelier indicateurs (KPI) : écran propre au site, relié aux boucles et aux acteurs ----
 _kdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'atelier-kpi')
@@ -545,7 +581,15 @@ rep("  }\n];\nlet activeSkill", ("  },\n  {\n    id:'skill-angles-morts',\n    n
   "4) VÉRIFIER : trois questions ouvertes, non accusatrices, et un indice observable à suivre. "
   "Règles : le non-dit est une hypothèse, jamais une preuve ; un silence n'est ni un accord ni une opposition ; ne jamais attribuer d'intention ni désigner de coupable ; ne jamais nommer de personne ; ne pas pousser à forcer la parole ; poser une question si le contexte manque ; "
   "si apparaissent souffrance, violence ou harcèlement, arrêter l'analyse et orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré.\"\n  }\n];\nlet activeSkill"))
-rep("const skillIcons = {", "const skillIcons = {'skill-angles-morts':'❔',")
+rep("const skillIcons = {", "const skillIcons = {'skill-angles-morts':'👁️',")
+
+# 3 terdecies. Activer : le parcours (modalités d'intervention) et l'établi (mise en mouvement), avec check-lists ----
+_cdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parcours')
+rep('  <section class="screen" id="screen-interroger">',
+    open(os.path.join(_cdir, 'section.html'), encoding='utf-8').read() + '  <section class="screen" id="screen-interroger">')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_cdir, 'parcours.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  if(name==='cnv') renderCnv();\n", "  if(name==='cnv') renderCnv();\n  if(name==='parcours') renderParcours();\n")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',
