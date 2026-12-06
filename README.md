@@ -66,6 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h05 | Carte des territoires : nouveau territoire **Bourdieu** (champ, capital, habitus), à l'est de Crozier, avec un espace commun contesté entre les deux ; mini-fiche seule pour l'instant (pas encore d'outil) |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h03 | Résultats des agents IA mis en forme sur la même page (titres, gras, listes, tableaux, citations) au lieu du texte Markdown brut ; bloc « Markdown — compétence associée » : affichage « Mis en forme » ou « Texte Markdown » (copie et téléchargement inchangés) |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h01 | Constellations : le plateau (jetons et observations) est gardé sur l'appareil ; une fois envoyé à l'analyse, une copie du plateau reste affichée à côté de l'analyse « Cartes des acteurs » (à droite et fixe sur grand écran, au-dessus et repliable sur téléphone) |
 | V33.2026.12.05.16.47 (artefact), site du 05/12 à 00h42 | Carte des territoires : le bloc « Comment lire cette carte ? » se replie et se déplie ; le choix est gardé sur l'appareil |
