@@ -334,10 +334,10 @@ html[data-palette="compas"][data-style][data-style] .rail-sub{color:var(--ign-en
 # (ou du site, voir SITE_ITEMS).
 PHASES = [
   (None,                    ['home']),
-  ('Écouter et comprendre', ['territoires', 'parcours', '/La demande', 'demande', 'formulation', 'sera',
+  ('Écouter et comprendre', ['territoires', 'parcours', '/La demande', 'demande', 'formulation', 'sera', 'hec',
                              '/Diagnostics', 'skill-ishikawa', 'diag', 'skill-diag-ai',
                              'skill-schutz-watzlawick', 'skill-crozier-watzlawick',
-                             '/Acteurs', 'skill-stakeholders', 'habitus', 'constel',
+                             '/Acteurs', 'skill-stakeholders', 'habitus', 'pouvoir', 'constel',
                              '/Boucles et figures', 'toutes', 'cartes', 'skill-boucles', 'arch',
                              '/Relire', 'interroger', 'reframe', 'angles',
                              '/Dialoguer', 'cnv']),
@@ -350,7 +350,7 @@ SITE_ITEMS = {'kpi': "{key:'kpi', icon:'📈', num:'', label:'Atelier indicateur
               'cnv': "{key:'cnv', icon:'🕊️', num:'', label:'CNV : du reproche à la demande'}",
               'territoires': "{key:'territoires', icon:'🏞️', num:'', label:'Carte des territoires'}",
               'sera': "{key:'sera', icon:'👂', num:'', label:'Grille SERA (entretien)', ia:true}",
-              'habitus': "{key:'habitus', icon:'🎓', num:'', label:'Habitus (Bourdieu)', ia:true}",
+              'habitus': "{key:'habitus', icon:'🧳', num:'', label:'Habitus (Bourdieu)', ia:true}",
               'parcours': "{key:'parcours', icon:'🛤️', num:'', label:'Parcours et établi'}",
               'angles': "{key:'angles', icon:'👁️', num:'', label:'Angles morts (dit / non-dit)', ia:true}"}
 import re as _re
@@ -613,7 +613,7 @@ rep("  }\n];\nlet activeSkill", ("  },\n  {\n    id:'skill-habitus',\n    name:'
   "4) PISTES : trois questions ouvertes pour rendre visible l'évidence sans humilier, et une petite action qui change une règle du jeu. "
   "Règles : décrire des dispositions et des positions, jamais la valeur des personnes ; pas de fatalisme ; ne pas réduire une personne à son origine sociale ; ne jamais nommer de personne ; poser une question si le contexte manque ; "
   "signaler toute souffrance, violence ou discrimination, qui sort de l'exercice et demande d'orienter vers les relais compétents. Réponds en français, en Markdown structuré, 400 mots maximum, ton mesuré.\"\n  }\n];\nlet activeSkill"))
-rep("const skillIcons = {", "const skillIcons = {'skill-habitus':'🎓',")
+rep("const skillIcons = {", "const skillIcons = {'skill-habitus':'🧳',")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',

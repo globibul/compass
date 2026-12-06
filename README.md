@@ -6,7 +6,7 @@ recadrage, acteurs, boucles systémiques, ateliers, avec des agents IA (Claude).
 - `compass/` : l'application, mise en ligne telle quelle.
 - [DEPLOIEMENT.md](DEPLOIEMENT.md) : mise en ligne automatique sur l'hébergeur (Gandi) par SFTP, même mécanisme que le dépôt `yoga`, et réglage de la clé Anthropic.
 
-Version : **V33.2026.12.05.16.47** (numéro de l'artefact)
+Version : **V35.2026.12.06.02.14** (numéro de l'artefact)
 
 ## Contenu du dossier `compass/`
 
@@ -66,6 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V35.2026.12.06.02.14 (artefact), site du 06/12 à 15h14 | Mise à jour depuis l'artefact V35 : nouveaux écrans **20 — Territoire HEC** (SERA et apports du programme, avec tableaux) et **21 — Pouvoir et capitaux** (Crozier et Bourdieu : se bat / se meut, avec tableaux) ; rangés dans le menu (La demande ; Acteurs) et placés sur la carte (Pouvoir et capitaux dans l'espace commun Crozier / Bourdieu, Territoire HEC sur Bourdieu) ; icône 🧳 pour l'exercice Habitus |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 02h06 | Nouvel exercice **Habitus — lire ce qui va de soi** (territoire Bourdieu, repère 🎓 sur la carte) : image de la boucle conditions d'existence → habitus → pratiques, six blocs (situation, ce qui va de soi, trajectoires et capitaux, champ et décalages, habitus de l'intervenant, pistes), règles de prudence, agent IA « Habitus », enregistrement dans le sujet actif ; menu (Acteurs) |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 02h01 | Menu : « Parcours et établi » ajouté aussi sous « Carte des territoires » (Écouter et comprendre) ; il reste en tête d'Activer |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h59 | Nouvelle page **Activer — le parcours et l'établi** (bouton « 3 · Activer » et tête du menu Activer) : un chemin sinueux en 4 étapes (arriver et cadrer, écouter et comprendre, mettre en mouvement, suivre et clore) avec 12 **modalités d'intervention** ; un **établi** avec 11 outils de **mise en mouvement** (boucles à gauche, relations à droite) ; pour chacun une fiche et une **check-list avant / pendant / après** (première version à valider), cochée par sujet actif, copiable, avec lien vers l'outil de Boussole ; liste de boutons sur téléphone. Icône 👁️ pour Angles morts |
