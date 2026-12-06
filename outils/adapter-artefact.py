@@ -196,6 +196,20 @@ html[data-mode="dark"] .cm-bg{fill:#3A332A}
 .cm-loop{border:1.5px solid var(--line); border-radius:14px; padding:7px 12px; background:var(--panel); color:var(--ink); font:inherit; font-size:.92rem; cursor:pointer; text-align:left}
 .cm-loop b{display:inline-block; min-width:22px; text-align:center; border-radius:8px; color:#fff; margin-right:4px} .cm-loop.R b{background:#C08552} .cm-loop.B b{background:#6F8C8A}
 .cm-loop.on{border-color:#C08552; box-shadow:0 0 0 2px #C08552}
+.ca-card{padding:12px}
+.ca-c{fill:var(--panel); stroke:var(--brand); stroke-width:2.5} .ca-c2{fill:none; stroke:var(--brand); stroke-width:1.5}
+.ca-actor{cursor:grab} .ca-actor.on .ca-c{stroke-width:5} .ca-actor.from .ca-c{stroke:#7F8F5B; stroke-width:6}
+.ca-name{font-size:13px; font-weight:700; fill:var(--ink); pointer-events:none}
+.ca-link{cursor:pointer} .ca-hit{fill:none; stroke:transparent; stroke-width:16}
+.ca-l{fill:none; stroke:var(--ink); stroke-width:1.8} .ca-l.on{stroke:var(--brand)}
+.ca-fort{stroke-width:6} .ca-faible{stroke-dasharray:6 6} .ca-conflit{stroke:var(--accent2); stroke-width:2.5} .ca-bar{stroke:var(--accent2); stroke-width:2.5}
+.ca-arrhead{fill:var(--ink)} .ca-star{fill:var(--accent2)} .ca-diam{fill:var(--panel); stroke:var(--accent2); stroke-width:2} .ca-q{font-size:12px; font-weight:700; fill:var(--accent2)}
+.ca-note{font-size:12px; fill:var(--ink); paint-order:stroke; stroke:var(--panel); stroke-width:3px} .ca-pos{font-size:20px; font-weight:800; fill:var(--ink)}
+.ca-posp{fill:#3F7A3A} .ca-posm{fill:#A6452F} .ca-empty{font-size:16px; fill:var(--muted)}
+.ca-edit{display:block} .ca-et{margin:0 0 6px} .ca-edit .chips{margin:4px 0 8px}
+.ca-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-bottom:8px} .ca-grid input{width:100%}
+@media (max-width:700px){ .ca-grid{grid-template-columns:1fr} }
+#caLinkBtn.on{background:#7F8F5B; color:#fff; border-color:#7F8F5B}
 .pc-arts{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:14px; margin-top:10px}
 .pa-card{border:1px solid var(--line); border-radius:18px; padding:12px 14px; background:var(--panel); display:flex; flex-direction:column; gap:4px}
 .pa-card h4{margin:4px 0 0; font-size:1rem} .pa-card p{margin:0 0 6px; font-size:.92rem} .pa-sous{color:var(--muted); font-style:italic}
@@ -700,6 +714,14 @@ html[data-style][data-style] #screen-home.active{gap:12px 14px}
 html[data-style][data-style] .case-item{padding:12px 16px}
 """
 rep("</style>\n</head>\n<body>", COMPACT + "</style>\n</head>\n<body>")
+
+# 3 septdecies. Cartes des acteurs : éditeur (renommer, tailles, liens, enjeux, Ctrl+Z / Ctrl+Y) ----
+_adir2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'carte-acteurs')
+rep('      <details class="book-box"><summary>🔣 Description des symboles</summary>',
+    open(os.path.join(_adir2, 'section.html'), encoding='utf-8').read() + '      <details class="book-box"><summary>🔣 Description des symboles</summary>')
+rep('/* ============ INIT ============ */',
+    open(os.path.join(_adir2, 'carte-acteurs.js'), encoding='utf-8').read() + '/* ============ INIT ============ */')
+rep("  el.style.display = on ? 'block' : 'none';\n  if(!on) return;\n", "  el.style.display = on ? 'block' : 'none';\n  if(!on) return;\n  caRenderPage();\n")
 
 # 4. Navigation -------------------------------------------------------------------
 rep('    <label for="activeCaseSelect">Sujet actif</label>',

@@ -374,6 +374,20 @@ html[data-mode="dark"] .cm-bg{fill:#3A332A}
 .cm-loop{border:1.5px solid var(--line); border-radius:14px; padding:7px 12px; background:var(--panel); color:var(--ink); font:inherit; font-size:.92rem; cursor:pointer; text-align:left}
 .cm-loop b{display:inline-block; min-width:22px; text-align:center; border-radius:8px; color:#fff; margin-right:4px} .cm-loop.R b{background:#C08552} .cm-loop.B b{background:#6F8C8A}
 .cm-loop.on{border-color:#C08552; box-shadow:0 0 0 2px #C08552}
+.ca-card{padding:12px}
+.ca-c{fill:var(--panel); stroke:var(--brand); stroke-width:2.5} .ca-c2{fill:none; stroke:var(--brand); stroke-width:1.5}
+.ca-actor{cursor:grab} .ca-actor.on .ca-c{stroke-width:5} .ca-actor.from .ca-c{stroke:#7F8F5B; stroke-width:6}
+.ca-name{font-size:13px; font-weight:700; fill:var(--ink); pointer-events:none}
+.ca-link{cursor:pointer} .ca-hit{fill:none; stroke:transparent; stroke-width:16}
+.ca-l{fill:none; stroke:var(--ink); stroke-width:1.8} .ca-l.on{stroke:var(--brand)}
+.ca-fort{stroke-width:6} .ca-faible{stroke-dasharray:6 6} .ca-conflit{stroke:var(--accent2); stroke-width:2.5} .ca-bar{stroke:var(--accent2); stroke-width:2.5}
+.ca-arrhead{fill:var(--ink)} .ca-star{fill:var(--accent2)} .ca-diam{fill:var(--panel); stroke:var(--accent2); stroke-width:2} .ca-q{font-size:12px; font-weight:700; fill:var(--accent2)}
+.ca-note{font-size:12px; fill:var(--ink); paint-order:stroke; stroke:var(--panel); stroke-width:3px} .ca-pos{font-size:20px; font-weight:800; fill:var(--ink)}
+.ca-posp{fill:#3F7A3A} .ca-posm{fill:#A6452F} .ca-empty{font-size:16px; fill:var(--muted)}
+.ca-edit{display:block} .ca-et{margin:0 0 6px} .ca-edit .chips{margin:4px 0 8px}
+.ca-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-bottom:8px} .ca-grid input{width:100%}
+@media (max-width:700px){ .ca-grid{grid-template-columns:1fr} }
+#caLinkBtn.on{background:#7F8F5B; color:#fff; border-color:#7F8F5B}
 .pc-arts{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:14px; margin-top:10px}
 .pa-card{border:1px solid var(--line); border-radius:18px; padding:12px 14px; background:var(--panel); display:flex; flex-direction:column; gap:4px}
 .pa-card h4{margin:4px 0 0; font-size:1rem} .pa-card p{margin:0 0 6px; font-size:.92rem} .pa-sous{color:var(--muted); font-style:italic}
@@ -1284,6 +1298,37 @@ html[data-style][data-style] .case-item{padding:12px 16px}
         <svg viewBox="0 0 640 430" role="img" aria-label="Carte des acteurs fictive : Direction, Manager, Équipe, Fonction support et Client" style="width:100%;max-width:640px;display:block;margin:0 auto"><defs><marker id="actArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs><path d="M320 120V180" fill="none" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#actArr)"/><path d="M270 255L175 305" fill="none" stroke="var(--ink)" stroke-width="6" /><path d="M375 215l18 -12 4 14 18 -12 4 14 18 -12 4 12 20 -9" fill="none" stroke="var(--accent2)" stroke-width="2.5" /><path d="M365 258L475 322" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="6 6"/><path d="M212 336L464 340" fill="none" stroke="var(--ink)" stroke-width="1.8" /><path d="M334 327l-8 20M348 327l-8 20" fill="none" stroke="var(--accent2)" stroke-width="2.5" /><circle cx="320" cy="75" r="44" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.5"/><text x="320" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Direction</text><path transform="translate(384 48)" d="M0-9L2.6-2.8 9-2.8 3.9 1.4 5.6 8 0 4.2-5.6 8-3.9 1.4-9-2.8-2.6-2.8Z" fill="var(--accent2)"/><text x="398" y="52" text-anchor="start" font-size="11" font-weight="400" fill="var(--ink)">E : délai</text><text x="264" y="79" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">+</text><circle cx="320" cy="235" r="52" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.5"/><text x="320" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Manager</text><path d="M262 178L274 190L262 202L250 190Z" fill="var(--panel)" stroke="var(--accent2)" stroke-width="2"/><text x="262" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent2)">?</text><text x="246" y="194" text-anchor="end" font-size="11" font-weight="400" fill="var(--ink)">arbitrages</text><text x="320" y="305" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">0</text><circle cx="150" cy="335" r="62" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.5"/><circle cx="150" cy="335" r="56" fill="none" stroke="var(--brand)" stroke-width="1.5"/><text x="150" y="339" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Équipe</text><path transform="translate(66 282)" d="M0-9L2.6-2.8 9-2.8 3.9 1.4 5.6 8 0 4.2-5.6 8-3.9 1.4-9-2.8-2.6-2.8Z" fill="var(--accent2)"/><text x="66" y="265" text-anchor="middle" font-size="11" font-weight="400" fill="var(--ink)">E : charge</text><text x="150" y="418" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">−</text><circle cx="495" cy="185" r="40" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.5"/><text x="495" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Fonction</text><text x="495" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">support</text><path d="M548 138L560 150L548 162L536 150Z" fill="var(--panel)" stroke="var(--accent2)" stroke-width="2"/><text x="548" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent2)">?</text><text x="548" y="128" text-anchor="middle" font-size="11" font-weight="400" fill="var(--ink)">règles</text><text x="495" y="246" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">−</text><circle cx="500" cy="340" r="36" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.5"/><text x="500" y="344" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Client</text><path transform="translate(556 310)" d="M0-9L2.6-2.8 9-2.8 3.9 1.4 5.6 8 0 4.2-5.6 8-3.9 1.4-9-2.8-2.6-2.8Z" fill="var(--accent2)"/><text x="556" y="293" text-anchor="middle" font-size="11" font-weight="400" fill="var(--ink)">E : qualité</text><text x="500" y="398" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">+</text></svg>
         <p class="bk-note">Une carte est une hypothèse à un instant donné, pas le portrait des personnes.</p>
       </details>
+      <!-- ===== ÉDITEUR DE LA CARTE DES ACTEURS (ajouté par le site : outils/carte-acteurs/) ===== -->
+      <div class="card ca-card" id="caEditor">
+        <h3 class="pc-h">✏️ Ma carte des acteurs <small>dessiner, renommer, annuler (Ctrl+Z)</small></h3>
+        <div class="cm-tools" role="toolbar" aria-label="Outils de la carte des acteurs">
+          <button class="btn small" onclick="caAdd(false)">＋ Acteur</button>
+          <button class="btn small" onclick="caAdd(true)">＋ Groupe</button>
+          <button class="btn ghost small" id="caLinkBtn" aria-pressed="false" onclick="caToggleLink()">🔗 Relier</button>
+          <button class="btn ghost small" id="caUndoBtn" onclick="caUndo()" title="Annuler (Ctrl+Z)">↶ Annuler</button>
+          <button class="btn ghost small" id="caRedoBtn" onclick="caRedo()" title="Rétablir (Ctrl+Y ou Ctrl+Maj+Z)">↷ Rétablir</button>
+          <span class="cm-sep"></span>
+          <button class="btn ghost small" onclick="caExample()">Exemple fictif</button>
+          <button class="btn ghost small" onclick="caExport()">⬇ Image (SVG)</button>
+          <button class="btn ghost small" id="caReset" onclick="caClear()">Vider</button>
+        </div>
+        <p class="cm-status" id="caStatus" aria-live="polite"></p>
+        <div class="cm-wrap"><svg id="caSvg" viewBox="0 0 1000 560" class="cm-svg" role="application" aria-label="Carte des acteurs à éditer">
+          <defs>
+            <marker id="caArr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ca-arrhead"/></marker>
+          </defs>
+          <rect width="1000" height="560" class="cm-bg" onpointerdown="caBgDown(event)"/>
+          <g id="caLayer"></g>
+        </svg></div>
+        <div id="caEdit" class="cm-edit ca-edit"></div>
+        <div class="row-btns">
+          <button class="btn small" onclick="caToInput()">Ajouter la carte à la description de l'agent ↓</button>
+          <button class="btn ghost small" onclick="caCopy()">📋 Copier la description</button>
+        </div>
+        <textarea id="caOut" class="md-box" rows="6" readonly style="display:none;margin-top:10px"></textarea>
+        <p class="hint" style="margin-top:6px">Toucher un acteur pour le modifier (double-clic : renommer). Glisser pour le déplacer. Suppr efface la sélection, Échap annule « Relier ». La carte est gardée pour le sujet actif ; elle reste une hypothèse.</p>
+      </div>
+
       <details class="book-box"><summary>🔣 Description des symboles</summary>
         <table class="act-leg"><tbody><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><circle cx="30" cy="14" r="11" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.5"/></svg></td><td><strong>Cercle</strong></td><td>Un acteur (un rôle de préférence). La taille traduit le poids perçu dans la situation.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><circle cx="30" cy="14" r="13" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.5"/><circle cx="30" cy="14" r="7" fill="none" stroke="var(--brand)" stroke-width="1.5"/></svg></td><td><strong>Double cercle</strong></td><td>Un groupe : équipe, service, comité.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><path d="M6 14H54" fill="none" stroke="var(--ink)" stroke-width="6" /></svg></td><td><strong>Trait épais</strong></td><td>Alliance ou coopération forte.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><path d="M6 14H54" fill="none" stroke="var(--ink)" stroke-width="1.8" /></svg></td><td><strong>Trait simple</strong></td><td>Relation de travail.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><path d="M6 14H54" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="6 6"/></svg></td><td><strong>Pointillés</strong></td><td>Lien faible, occasionnel ou incertain.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><path d="M5 18l8-9 7 10 8-10 7 10 8-10 8 8" fill="none" stroke="var(--accent2)" stroke-width="2.5" /></svg></td><td><strong>Zigzag</strong></td><td>Tension ou conflit.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><path d="M6 14H50" fill="none" stroke="var(--ink)" stroke-width="1.8" /><path d="M45 8l11 6-11 6z" fill="var(--ink)"/></svg></td><td><strong>Flèche</strong></td><td>Sens de l'influence.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><path d="M6 14H54" fill="none" stroke="var(--ink)" stroke-width="1.8" /><path d="M31 5l-6 18M39 5l-6 18" fill="none" stroke="var(--accent2)" stroke-width="2.5" /></svg></td><td><strong>Deux barres</strong></td><td>Rupture : on ne se parle plus.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><path transform="translate(30 14)" d="M0-9L2.6-2.8 9-2.8 3.9 1.4 5.6 8 0 4.2-5.6 8-3.9 1.4-9-2.8-2.6-2.8Z" fill="var(--accent2)"/></svg></td><td><strong>Étoile + E</strong></td><td>Enjeu : ce que l'acteur peut gagner ou perdre.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><path d="M30 2L42 14L30 26L18 14Z" fill="var(--panel)" stroke="var(--accent2)" stroke-width="2"/><text x="30" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent2)">?</text></svg></td><td><strong>Losange ?</strong></td><td>Zone d'incertitude que l'acteur maîtrise (Crozier).</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><text x="30" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">+  0  −</text></svg></td><td><strong>+ 0 −</strong></td><td>Position observée face au changement : favorable, hésitant, opposé.</td></tr><tr><td><svg viewBox="0 0 60 28" width="60" height="28" aria-hidden="true"><circle cx="15" cy="14" r="7" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.5"/><circle cx="45" cy="14" r="7" fill="var(--panel)" stroke="var(--brand)" stroke-width="2.5"/></svg></td><td><strong>Distance</strong></td><td>Proximité ou éloignement perçus.</td></tr></tbody></table>
         <p class="bk-note">Convention proposée pour Boussole, pas une norme établie. Convenez de la légende avec le groupe avant de dessiner.</p>
@@ -5395,6 +5440,7 @@ function renderActorPage(name){
   const on = name === 'skill-run' && !!activeSkill && activeSkill.id.indexOf('skill-stakeholder') === 0;
   el.style.display = on ? 'block' : 'none';
   if(!on) return;
+  caRenderPage();
   actorMode = activeSkill.id;
   document.getElementById('actorModeText').classList.toggle('on', actorMode === 'skill-stakeholders');
   document.getElementById('actorModeImg').classList.toggle('on', actorMode === 'skill-stakeholder-image');
@@ -7019,6 +7065,196 @@ function cmHowtoInit(){
   document.addEventListener('keydown', cmKey_);
 }
 async function renderCartographie(){ cmHowtoInit(); await cmLoad(); cmRender(); }
+
+/* ============ ÉDITEUR DE LA CARTE DES ACTEURS (ajouté par le site : outils/carte-acteurs/) ============ */
+const CA_LINKS = {simple:'Relation de travail', fort:'Alliance forte', faible:'Lien faible', conflit:'Tension ou conflit', rupture:'Rupture'};
+const CA_ARROWS = {none:'Sans flèche', ab:'A → B', ba:'B → A', both:'A ↔ B'};
+const CA_POS = {'+':'Favorable', '0':'Hésitant', '-':'Opposé', '':'Non observé'};
+const CA_R = [0, 30, 42, 56];
+const CA_EMPTY = () => ({actors:[], links:[]});
+let ca = CA_EMPTY(), caKey = null, caSel = null, caLinkMode = false, caLinkFrom = null, caDrag = null, caTimer = null, caClearTimer = null;
+let caPast = [], caFuture = [], caTyping = false, caLast = null;
+
+const caId = () => Math.random().toString(36).slice(2, 9);
+function caStoreKey(){ return 'acteurs:' + (activeCaseId || 'aucun'); }
+async function caLoad(){ const k = caStoreKey(); if(caKey === k) return; const v = await storeGet(k); ca = Object.assign(CA_EMPTY(), (v && typeof v === 'object') ? v : {}); caKey = k; caSel = null; caPast = []; caFuture = []; }
+function caSave(){ clearTimeout(caTimer); const k = caKey, d = JSON.parse(JSON.stringify(ca)); caTimer = setTimeout(() => storeSet(k, d), 250); }
+/* Historique : un instantané avant chaque modification ; Ctrl+Z revient en arrière, Ctrl+Y rétablit. */
+function caPush(){ caPast.push(JSON.stringify(ca)); if(caPast.length > 80) caPast.shift(); caFuture = []; }
+function caUndo(){ if(!caPast.length){ showToast('Rien à annuler'); return; } caFuture.push(JSON.stringify(ca)); ca = JSON.parse(caPast.pop()); caFix(); caSave(); caRender(); }
+function caRedo(){ if(!caFuture.length){ showToast('Rien à rétablir'); return; } caPast.push(JSON.stringify(ca)); ca = JSON.parse(caFuture.pop()); caFix(); caSave(); caRender(); }
+function caFix(){ if(caSel && !caFind(caSel.type, caSel.id)) caSel = null; caLinkFrom = null; caTyping = false; }
+function caFind(type, id){ return (type === 'actor' ? ca.actors : ca.links).find(x => x.id === id); }
+function caName(id){ const a = ca.actors.find(x => x.id === id); return a ? (a.nom || 'acteur') : '?'; }
+function caHasContent(){ return ca.actors.length > 0; }
+
+function caAdd(groupe){
+  caPush(); const n = ca.actors.length;
+  const a = {id:caId(), nom:groupe ? 'Groupe ' + (n + 1) : 'Acteur ' + (n + 1), x:150 + (n * 181) % 700, y:120 + (n * 113) % 330, t:2, g:!!groupe, pos:'', enjeu:'', incert:''};
+  ca.actors.push(a); caSel = {type:'actor', id:a.id}; caSave(); caRender();
+  setTimeout(() => { const i = document.getElementById('caName'); if(i){ i.focus(); i.select(); } }, 30);
+}
+function caToggleLink(){ caLinkMode = !caLinkMode; caLinkFrom = null; caRender(); }
+function caStatusRender(){
+  const s = document.getElementById('caStatus'); if(!s) return;
+  const b = document.getElementById('caLinkBtn'); b.setAttribute('aria-pressed', caLinkMode); b.classList.toggle('on', caLinkMode);
+  document.getElementById('caUndoBtn').disabled = !caPast.length; document.getElementById('caRedoBtn').disabled = !caFuture.length;
+  s.textContent = caLinkMode ? (caLinkFrom ? 'Relier : touche l’acteur d’arrivée (depuis « ' + caName(caLinkFrom) + ' »).' : 'Relier : touche un premier acteur.')
+    : (ca.actors.length ? ca.actors.length + ' acteur' + (ca.actors.length > 1 ? 's' : '') + ', ' + ca.links.length + ' lien' + (ca.links.length > 1 ? 's' : '') + '.' : 'Commence par ＋ Acteur ou par l’exemple fictif.');
+}
+
+/* Géométrie */
+function caRad(a){ return CA_R[a.t || 2]; }
+function caEnds(l){
+  const a = ca.actors.find(x => x.id === l.a), b = ca.actors.find(x => x.id === l.b); if(!a || !b) return null;
+  const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+  const pa = caRad(a) + 5, pb = caRad(b) + 5;
+  return {x1:a.x + ux * pa, y1:a.y + uy * pa, x2:b.x - ux * pb, y2:b.y - uy * pb, ux, uy, len:Math.max(0, d - pa - pb)};
+}
+function caLinkSvg(l){
+  const E = caEnds(l); if(!E || E.len < 4) return '';
+  const on = caSel && caSel.id === l.id, cls = 'ca-l ca-' + l.type + (on ? ' on' : '');
+  const ms = (l.f === 'ba' || l.f === 'both') ? ' marker-start="url(#caArr)"' : '', me = (l.f === 'ab' || l.f === 'both') ? ' marker-end="url(#caArr)"' : '';
+  let d = `M${E.x1.toFixed(1)},${E.y1.toFixed(1)} L${E.x2.toFixed(1)},${E.y2.toFixed(1)}`, extra = '';
+  if(l.type === 'conflit'){
+    const n = Math.max(4, Math.floor(E.len / 12)), px = -E.uy, py = E.ux; d = `M${E.x1.toFixed(1)},${E.y1.toFixed(1)}`;
+    for(let i = 1; i < n; i++){ const t = i / n, o = (i % 2 ? 7 : -7); d += ` L${(E.x1 + (E.x2 - E.x1) * t + px * o).toFixed(1)},${(E.y1 + (E.y2 - E.y1) * t + py * o).toFixed(1)}`; }
+    d += ` L${E.x2.toFixed(1)},${E.y2.toFixed(1)}`;
+  }
+  if(l.type === 'rupture'){
+    const mx = (E.x1 + E.x2) / 2, my = (E.y1 + E.y2) / 2, px = -E.uy, py = E.ux;
+    extra = [-5, 5].map(o => { const cx = mx + E.ux * o, cy = my + E.uy * o; return `<path d="M${(cx - px * 11).toFixed(1)},${(cy - py * 11).toFixed(1)} L${(cx + px * 11).toFixed(1)},${(cy + py * 11).toFixed(1)}" class="ca-bar"/>`; }).join('');
+  }
+  return `<g class="ca-link" onpointerdown="caLinkDown(event,'${l.id}')"><path d="${d}" class="ca-hit"/><path d="${d}" class="${cls}"${ms}${me}/>${extra}</g>`;
+}
+function caActorSvg(a){
+  const r = caRad(a), on = caSel && caSel.id === a.id, from = caLinkFrom === a.id;
+  const lines = caWrap(a.nom || '', a.t === 1 ? 9 : a.t === 3 ? 15 : 12);
+  const txt = lines.map((t, i) => `<text x="${a.x}" y="${(a.y + 5 + (i - (lines.length - 1) / 2) * 15).toFixed(1)}" text-anchor="middle" class="ca-name">${escapeHtml(t)}</text>`).join('');
+  const pos = a.pos ? `<text x="${a.x}" y="${a.y + r + 22}" text-anchor="middle" class="ca-pos ca-pos${a.pos === '-' ? 'm' : a.pos === '+' ? 'p' : 'z'}">${a.pos === '-' ? '−' : a.pos}</text>` : '';
+  const enj = a.enjeu ? `<path transform="translate(${a.x + r * 0.78} ${a.y - r * 0.78})" d="M0-9L2.6-2.8 9-2.8 3.9 1.4 5.6 8 0 4.2-5.6 8-3.9 1.4-9-2.8-2.6-2.8Z" class="ca-star"/><text x="${a.x + r * 0.78 + 13}" y="${a.y - r * 0.78 + 4}" class="ca-note">E : ${escapeHtml(caShort(a.enjeu))}</text>` : '';
+  const unc = a.incert ? `<path d="M${a.x - r * 0.8} ${a.y - r * 0.8 - 12}l12 12-12 12-12-12z" class="ca-diam"/><text x="${a.x - r * 0.8}" y="${a.y - r * 0.8 + 4}" text-anchor="middle" class="ca-q">?</text><text x="${a.x - r * 0.8 - 16}" y="${a.y - r * 0.8 + 4}" text-anchor="end" class="ca-note">${escapeHtml(caShort(a.incert))}</text>` : '';
+  return `<g class="ca-actor${on ? ' on' : ''}${from ? ' from' : ''}" onpointerdown="caDown(event,'${a.id}')">
+    <circle cx="${a.x}" cy="${a.y}" r="${r}" class="ca-c"/>${a.g ? `<circle cx="${a.x}" cy="${a.y}" r="${r - 6}" class="ca-c2"/>` : ''}${txt}</g>${pos}${enj}${unc}`;
+}
+function caShort(t){ t = t.trim(); return t.length > 22 ? t.slice(0, 21) + '…' : t; }
+function caWrap(t, n){ const w = t.split(/\s+/), L = []; let cur = ''; w.forEach(x => { if((cur + ' ' + x).trim().length > n && cur){ L.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if(cur) L.push(cur); return L.slice(0, 3); }
+
+function caRender(){
+  const g = document.getElementById('caLayer'); if(!g) return;
+  g.innerHTML = ca.links.map(caLinkSvg).join('') + ca.actors.map(caActorSvg).join('')
+    + (ca.actors.length ? '' : '<text x="500" y="285" text-anchor="middle" class="ca-empty">Ajoute un premier acteur, ou charge l’exemple fictif</text>');
+  caStatusRender(); caEditRender();
+}
+function caEditRender(){
+  const el = document.getElementById('caEdit'); if(!el) return;
+  const it = caSel && caFind(caSel.type, caSel.id);
+  if(!it){ el.innerHTML = ''; return; }
+  const chips = (obj, cur, fn) => (Array.isArray(obj) ? obj : Object.entries(obj)).map(([k, l]) => `<button class="chip${cur === k ? ' on' : ''}" aria-pressed="${cur === k}" onclick="${fn}('${k}')">${l}</button>`).join('');
+  if(caSel.type === 'link'){
+    el.innerHTML = `<p class="ca-et">Lien <strong>${escapeHtml(caName(it.a))}</strong> — <strong>${escapeHtml(caName(it.b))}</strong> (A — B)</p>
+      <div class="chips">${chips(CA_LINKS, it.type, 'caSetLink')}</div><div class="chips">${chips(CA_ARROWS, it.f || 'none', 'caSetArrow')}</div>
+      <button class="btn ghost small" onclick="caDelete()">Supprimer le lien</button>`; return; }
+  el.innerHTML = `<div class="ca-grid">
+    <div><label class="field-label" for="caName">Nom (un rôle de préférence)</label><input type="text" id="caName" maxlength="40" value="${escapeHtml(it.nom)}" onfocus="caTyping=false" oninput="caSetField('nom', this.value)"></div>
+    <div><span class="field-label">Taille (poids perçu)</span><div class="chips">${chips([['1', 'Petit'], ['2', 'Moyen'], ['3', 'Grand']], String(it.t), 'caSetSize')}</div></div>
+    <div><span class="field-label">Forme</span><div class="chips">${chips([['0', 'Acteur (cercle)'], ['1', 'Groupe (double cercle)']], it.g ? '1' : '0', 'caSetGroup')}</div></div>
+    <div><span class="field-label">Position face au changement</span><div class="chips">${chips([['+', 'Favorable'], ['0', 'Hésitant'], ['-', 'Opposé'], ['', 'Non observé']], it.pos || '', 'caSetPos')}</div></div>
+    <div><label class="field-label" for="caEnjeu">★ Enjeu : ce qu'il peut gagner ou perdre</label><input type="text" id="caEnjeu" maxlength="60" value="${escapeHtml(it.enjeu || '')}" onfocus="caTyping=false" oninput="caSetField('enjeu', this.value)"></div>
+    <div><label class="field-label" for="caIncert">◇ Zone d'incertitude qu'il maîtrise (Crozier)</label><input type="text" id="caIncert" maxlength="60" value="${escapeHtml(it.incert || '')}" onfocus="caTyping=false" oninput="caSetField('incert', this.value)"></div>
+  </div><button class="btn ghost small" onclick="caDelete()">Supprimer l'acteur</button>`;
+}
+function caSetField(k, v){ const it = caFind('actor', caSel.id); if(!it) return; if(!caTyping){ caPush(); caTyping = true; } it[k] = v; caSave(); document.getElementById('caLayer').innerHTML = ca.links.map(caLinkSvg).join('') + ca.actors.map(caActorSvg).join(''); caStatusRender(); }
+function caMut(fn){ const it = caFind(caSel.type, caSel.id); if(!it) return; caPush(); fn(it); caSave(); caRender(); }
+function caSetSize(v){ caMut(a => a.t = +v); }
+function caSetGroup(v){ caMut(a => a.g = v === '1'); }
+function caSetPos(v){ caMut(a => a.pos = v); }
+function caSetLink(v){ caMut(l => l.type = v); }
+function caSetArrow(v){ caMut(l => l.f = v); }
+function caRenameFocus(id){ caSel = {type:'actor', id}; caDrag = null; caRender(); setTimeout(() => { const i = document.getElementById('caName'); if(i){ i.focus(); i.select(); } }, 0); }
+function caDelete(){
+  if(!caSel) return; caPush(); const {type, id} = caSel;
+  if(type === 'actor'){ ca.actors = ca.actors.filter(a => a.id !== id); ca.links = ca.links.filter(l => l.a !== id && l.b !== id); }
+  else ca.links = ca.links.filter(l => l.id !== id);
+  caSel = null; caSave(); caRender();
+}
+
+/* Souris et doigt */
+function caPt(ev){ const svg = document.getElementById('caSvg'), p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function caDown(ev, id){
+  ev.stopPropagation(); ev.preventDefault(); caTyping = false;
+  if(caLinkMode){
+    if(!caLinkFrom){ caLinkFrom = id; caRender(); return; }
+    if(caLinkFrom !== id && !ca.links.some(l => (l.a === caLinkFrom && l.b === id) || (l.a === id && l.b === caLinkFrom))){ caPush(); const l = {id:caId(), a:caLinkFrom, b:id, type:'simple', f:'none'}; ca.links.push(l); caSel = {type:'link', id:l.id}; caSave(); }
+    caLinkFrom = null; caRender(); return;
+  }
+  const now = Date.now(); if(caLast && caLast.id === id && now - caLast.t < 400){ caLast = null; caRenameFocus(id); return; } caLast = {id, t:now};
+  const a = caFind('actor', id), p = caPt(ev);
+  caSel = {type:'actor', id}; caDrag = {id, dx:p.x - a.x, dy:p.y - a.y, snap:JSON.stringify(ca), moved:false};
+  document.getElementById('caSvg').setPointerCapture(ev.pointerId); caRender();
+}
+function caLinkDown(ev, id){ ev.stopPropagation(); caTyping = false; caSel = {type:'link', id}; caRender(); }
+function caMove(ev){
+  if(!caDrag) return; const a = caFind('actor', caDrag.id); if(!a) return; const p = caPt(ev);
+  if(!caDrag.moved){ caPast.push(caDrag.snap); caFuture = []; caDrag.moved = true; }
+  const r = caRad(a); a.x = Math.max(r, Math.min(1000 - r, p.x - caDrag.dx)); a.y = Math.max(r, Math.min(560 - r, p.y - caDrag.dy));
+  document.getElementById('caLayer').innerHTML = ca.links.map(caLinkSvg).join('') + ca.actors.map(caActorSvg).join('');
+}
+function caUp(){ if(caDrag && caDrag.moved){ caSave(); caStatusRender(); } caDrag = null; }
+function caBgDown(){ caTyping = false; caLinkFrom = null; caSel = null; caRender(); }
+function caKeys(ev){
+  const pg = document.getElementById('actorPage'); if(!pg || pg.style.display === 'none' || !document.getElementById('screen-skill-run').classList.contains('active')) return;
+  const inField = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
+  const mod = ev.ctrlKey || ev.metaKey, k = ev.key.toLowerCase();
+  if(mod && !inField && k === 'z' && !ev.shiftKey){ ev.preventDefault(); caUndo(); return; }
+  if(mod && !inField && (k === 'y' || (k === 'z' && ev.shiftKey))){ ev.preventDefault(); caRedo(); return; }
+  if(inField) return;
+  if((ev.key === 'Delete' || ev.key === 'Backspace') && caSel){ ev.preventDefault(); caDelete(); }
+  if(ev.key === 'Escape'){ caLinkMode = false; caLinkFrom = null; caSel = null; caRender(); }
+}
+
+function caText(){
+  const L = ['CARTE DES ACTEURS (dessinée) — Boussole ' + document.getElementById('versionTag').textContent];
+  ca.actors.forEach(a => L.push('- ' + a.nom + (a.g ? ' (groupe)' : '') + ' ; poids ' + ['', 'faible', 'moyen', 'fort'][a.t || 2] + ' ; position : ' + CA_POS[a.pos || ''].toLowerCase()
+    + (a.enjeu ? ' ; enjeu : ' + a.enjeu : '') + (a.incert ? ' ; zone d’incertitude : ' + a.incert : '')));
+  if(ca.links.length) L.push('Liens :'); ca.links.forEach(l => { const s = l.f === 'ab' ? ' → ' : l.f === 'ba' ? ' ← ' : l.f === 'both' ? ' ↔ ' : ' — '; L.push('- ' + caName(l.a) + s + caName(l.b) + ' : ' + CA_LINKS[l.type].toLowerCase()); });
+  L.push('Carte d’hypothèses, à vérifier avec les personnes concernées.');
+  return L.join('\n');
+}
+async function caCopy(){ if(!caHasContent()){ showToast('La carte est vide'); return; } await uCopy(caText(), 'caOut'); }
+function caToInput(){
+  if(!caHasContent()){ showToast('La carte est vide'); return; }
+  const i = document.getElementById('skillInput'); i.value = (i.value.trim() ? i.value.trim() + '\n\n' : '') + caText(); i.scrollIntoView({block:'center'}); updateTabs(); showToast('Carte ajoutée à la description');
+}
+function caExport(){
+  if(!caHasContent()){ showToast('La carte est vide'); return; }
+  const svg = document.getElementById('caSvg').cloneNode(true); svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  const css = `.cm-bg{fill:#FBF7F0}.ca-c{fill:#fff;stroke:#1B365D;stroke-width:2.5}.ca-c2{fill:none;stroke:#1B365D;stroke-width:1.5}.ca-name{font:700 13px sans-serif;fill:#1C1F22}.ca-l{fill:none;stroke:#1C1F22;stroke-width:1.8}.ca-fort{stroke-width:6}.ca-faible{stroke-dasharray:6 6}.ca-conflit{stroke:#C0582F;stroke-width:2.5}.ca-rupture{stroke-width:1.8}.ca-bar{stroke:#C0582F;stroke-width:2.5}.ca-hit{display:none}.ca-arrhead{fill:#1C1F22}.ca-star{fill:#C0582F}.ca-note{font:12px sans-serif;fill:#1C1F22}.ca-diam{fill:#fff;stroke:#C0582F;stroke-width:2}.ca-q{font:700 12px sans-serif;fill:#C0582F}.ca-pos{font:800 20px sans-serif;fill:#1C1F22}`;
+  const st = document.createElementNS('http://www.w3.org/2000/svg', 'style'); st.textContent = css; svg.insertBefore(st, svg.firstChild);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type:'image/svg+xml'}));
+  a.download = 'carte-acteurs.svg'; document.body.appendChild(a); a.click(); a.remove(); showToast('Image enregistrée (carte-acteurs.svg)');
+}
+function caExample(){
+  if(caHasContent() && !confirm('Remplacer la carte en cours par l\'exemple fictif ? (Ctrl+Z pour revenir)')) return;
+  caPush();
+  const A = (nom, x, y, t, g, pos, enjeu, incert) => ({id:caId(), nom, x, y, t, g, pos, enjeu:enjeu || '', incert:incert || ''});
+  const act = [A('Direction', 500, 95, 2, false, '+', 'délai'), A('Manager', 500, 270, 3, false, '0', '', 'arbitrages'), A('Équipe', 240, 390, 3, true, '-', 'charge'),
+    A('Fonction support', 790, 230, 2, false, '-', '', 'règles'), A('Client', 790, 420, 2, false, '+', 'qualité')];
+  const L = (a, b, type, f) => ({id:caId(), a:act[a].id, b:act[b].id, type, f});
+  ca = {actors:act, links:[L(0, 1, 'simple', 'ab'), L(1, 2, 'fort', 'none'), L(1, 3, 'conflit', 'none'), L(2, 4, 'simple', 'none'), L(2, 3, 'faible', 'none'), L(0, 3, 'rupture', 'none')]};
+  caSel = null; caSave(); caRender(); showToast('Exemple fictif chargé');
+}
+function caClear(){
+  const b = document.getElementById('caReset');
+  if(!caClearTimer){ b.textContent = 'Confirmer : vider'; caClearTimer = setTimeout(() => { caClearTimer = null; b.textContent = 'Vider'; }, 4000); return; }
+  clearTimeout(caClearTimer); caClearTimer = null; b.textContent = 'Vider';
+  caPush(); ca = CA_EMPTY(); caSel = null; caSave(); caRender(); showToast('Carte vidée (Ctrl+Z pour revenir)');
+}
+let caInit = false;
+async function caRenderPage(){
+  if(!caInit){ caInit = true; const svg = document.getElementById('caSvg'); svg.addEventListener('pointermove', caMove); svg.addEventListener('pointerup', caUp); svg.addEventListener('pointercancel', caUp); document.addEventListener('keydown', caKeys); }
+  await caLoad(); caRender();
+}
 
 /* ============ INIT ============ */
 renderCrozierForm();

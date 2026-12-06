@@ -1,0 +1,31 @@
+      <!-- ===== ÉDITEUR DE LA CARTE DES ACTEURS (ajouté par le site : outils/carte-acteurs/) ===== -->
+      <div class="card ca-card" id="caEditor">
+        <h3 class="pc-h">✏️ Ma carte des acteurs <small>dessiner, renommer, annuler (Ctrl+Z)</small></h3>
+        <div class="cm-tools" role="toolbar" aria-label="Outils de la carte des acteurs">
+          <button class="btn small" onclick="caAdd(false)">＋ Acteur</button>
+          <button class="btn small" onclick="caAdd(true)">＋ Groupe</button>
+          <button class="btn ghost small" id="caLinkBtn" aria-pressed="false" onclick="caToggleLink()">🔗 Relier</button>
+          <button class="btn ghost small" id="caUndoBtn" onclick="caUndo()" title="Annuler (Ctrl+Z)">↶ Annuler</button>
+          <button class="btn ghost small" id="caRedoBtn" onclick="caRedo()" title="Rétablir (Ctrl+Y ou Ctrl+Maj+Z)">↷ Rétablir</button>
+          <span class="cm-sep"></span>
+          <button class="btn ghost small" onclick="caExample()">Exemple fictif</button>
+          <button class="btn ghost small" onclick="caExport()">⬇ Image (SVG)</button>
+          <button class="btn ghost small" id="caReset" onclick="caClear()">Vider</button>
+        </div>
+        <p class="cm-status" id="caStatus" aria-live="polite"></p>
+        <div class="cm-wrap"><svg id="caSvg" viewBox="0 0 1000 560" class="cm-svg" role="application" aria-label="Carte des acteurs à éditer">
+          <defs>
+            <marker id="caArr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ca-arrhead"/></marker>
+          </defs>
+          <rect width="1000" height="560" class="cm-bg" onpointerdown="caBgDown(event)"/>
+          <g id="caLayer"></g>
+        </svg></div>
+        <div id="caEdit" class="cm-edit ca-edit"></div>
+        <div class="row-btns">
+          <button class="btn small" onclick="caToInput()">Ajouter la carte à la description de l'agent ↓</button>
+          <button class="btn ghost small" onclick="caCopy()">📋 Copier la description</button>
+        </div>
+        <textarea id="caOut" class="md-box" rows="6" readonly style="display:none;margin-top:10px"></textarea>
+        <p class="hint" style="margin-top:6px">Toucher un acteur pour le modifier (double-clic : renommer). Glisser pour le déplacer. Suppr efface la sélection, Échap annule « Relier ». La carte est gardée pour le sujet actif ; elle reste une hypothèse.</p>
+      </div>
+
