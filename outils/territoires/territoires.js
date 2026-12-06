@@ -173,7 +173,7 @@ function openTerritoires(focus){ if(focus) trSel = focus; tabClick('territoires'
 function trHowtoInit(){
   const d = document.getElementById('trHowto'); if(!d || d.dataset.init) return;
   d.dataset.init = '1';
-  try{ if(localStorage.getItem('boussole:tr-howto') === 'ferme') d.open = false; }catch(e){}
+  try{ if(localStorage.getItem('boussole:tr-howto') === 'ouvert') d.open = true; }catch(e){}
   d.addEventListener('toggle', () => { try{ localStorage.setItem('boussole:tr-howto', d.open ? 'ouvert' : 'ferme'); }catch(e){} });
 }
 function renderTerritoires(){ trHowtoInit(); trRender(); }

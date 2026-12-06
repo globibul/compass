@@ -66,6 +66,7 @@ Puis ouvrir http://localhost:8000. Pour l'IA, créer `compass/api/config.php` (j
 
 | Version | Changements |
 |---|---|
+| V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h27 | Carte des territoires : « Comment lire cette carte ? » replié par défaut (le choix de la personne reste mémorisé) |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h26 | Nouvel exercice **Angles morts — ce qui est dit, ce qui n'est pas dit** (territoire Inconnu) : image de l'iceberg, quatre blocs (dit ; non-dit en hypothèses : sujets évités, absents, chiffres, émotions, règles implicites, surprises ; angle mort de l'observateur ; question ouverte pour vérifier), règles de prudence, synthèse, agent IA « Angles morts », enregistrement dans le sujet actif ; menu (Relire) et repère sur la carte |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h18 | Carte des territoires : nouveau territoire **Inconnu** (terra incognita) en bas à droite, en pointillés et sans courbes de niveau, avec sa mini-fiche ; Jung décalé, boussole de la carte déplacée dans la mer |
 | V33.2026.12.05.16.47 (artefact), site du 06/12 à 01h15 | Nouvel exercice **Grille SERA** (Sens, Énergie, Relations, Apprentissages), repris de la présentation « Avancer ensemble » : image des 4 dimensions reliées, 10 questions d'entretien avec fait observé et hypothèse séparés, lecture ressource / tension / à explorer, synthèse, agent IA « SERA », enregistrement dans le sujet actif ; menu (La demande) et repère sur la carte des territoires |
